@@ -212,10 +212,7 @@ function Compare() {
   // pair reads the same here and there.
   const odds = useMemo(() => matchExpectations(matches), [matches]);
 
-  const sorted = useMemo(
-    () => [...players].toSorted((a, b) => a.name.localeCompare(b.name)),
-    [players],
-  );
+  const sorted = useMemo(() => players.toSorted((a, b) => a.name.localeCompare(b.name)), [players]);
 
   const [aId, setAId] = useState<string>(() => params.get("a") ?? "");
   const [bId, setBId] = useState<string>(() => params.get("b") ?? "");

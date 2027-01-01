@@ -21,7 +21,7 @@ export const calculatePlayerRanks = (players: Rankable[]): Record<string, number
   const activePlayers = players.filter((player) => player.played > 0);
 
   // Sort by points (descending), then games played (descending if points are equal), then wins
-  const sortedPlayers = [...activePlayers].toSorted((a, b) => {
+  const sortedPlayers = activePlayers.toSorted((a, b) => {
     if (b.points !== a.points) {
       return b.points - a.points;
     }
@@ -72,7 +72,7 @@ export const sortPlayersByRank = <T extends Rankable>(players: T[]): T[] => {
   const activePlayers = players.filter((player) => player.played > 0);
 
   // Sort by points, then games played, then wins
-  return [...activePlayers].toSorted((a, b) => {
+  return activePlayers.toSorted((a, b) => {
     if (b.points !== a.points) {
       return b.points - a.points;
     }

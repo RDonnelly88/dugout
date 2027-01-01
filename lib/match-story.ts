@@ -180,7 +180,7 @@ export function currentRuns({
 }
 
 const newestFirst = (matches: Match[]) =>
-  [...matches].toSorted((x, y) => new Date(y.date).getTime() - new Date(x.date).getTime());
+  matches.toSorted((x, y) => new Date(y.date).getTime() - new Date(x.date).getTime());
 
 /** Whoever is top of the ladder once `matches` are counted, among `who`. */
 function leaderOf(matches: Match[], who: (playerId: string) => boolean): string | undefined {

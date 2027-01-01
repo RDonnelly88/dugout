@@ -41,7 +41,7 @@ export type Sortable = {
 export function orderPlayers<T extends Sortable>(players: T[], sort: PlayerSort): T[] {
   const byName = (a: T, b: T) => a.name.localeCompare(b.name);
 
-  return [...players].toSorted((a, b) => {
+  return players.toSorted((a, b) => {
     switch (sort) {
       case "name":
         return byName(a, b);

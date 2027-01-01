@@ -93,7 +93,7 @@ const Results = () => {
   }, [results, shown]);
 
   const allPlayed = matches.filter((m) => outcomeOf(m) !== null).length;
-  const sortedSeasons = [...seasons].toSorted((a, b) => time(b.startDate) - time(a.startDate));
+  const sortedSeasons = seasons.toSorted((a, b) => time(b.startDate) - time(a.startDate));
 
   return (
     <div className="page-container animate-slide-up">

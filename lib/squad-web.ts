@@ -42,7 +42,7 @@ export function squadWeb(
     else map.set(id, [night]);
   };
 
-  const ordered = [...matches].toSorted(
+  const ordered = matches.toSorted(
     (x, y) => new Date(x.date).getTime() - new Date(y.date).getTime(),
   );
 

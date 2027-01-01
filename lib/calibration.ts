@@ -61,7 +61,7 @@ export function calibration(
   // A ledger's nights run oldest first; the bands are cut by odds.
   const time = (night: Night) => new Date(night.date).getTime();
   nights.sort((x, y) => time(x) - time(y));
-  const ranked = [...nights].toSorted((x, y) => x.expected - y.expected);
+  const ranked = nights.toSorted((x, y) => x.expected - y.expected);
   const count = Math.max(1, Math.min(BANDS, Math.floor(ranked.length / XW.minGames)));
   const bands = Array.from({ length: count }, (_, i) => {
     const slice = ranked.slice(
@@ -71,7 +71,7 @@ export function calibration(
     return {
       from: slice[0]?.expected ?? 0.5,
       to: slice.at(-1)?.expected ?? 0.5,
-      ledger: ledger([...slice].toSorted((x, y) => time(x) - time(y))),
+      ledger: ledger(slice.toSorted((x, y) => time(x) - time(y))),
     };
   });
 

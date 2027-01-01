@@ -76,7 +76,7 @@ const Seasons = () => {
       .filter((c) => c.seasonId === seasonId && c.rank <= 3)
       .toSorted((a, b) => a.rank - b.rank);
 
-  const ordered = [...seasons].toSorted((a, b) => time(b.startDate) - time(a.startDate));
+  const ordered = seasons.toSorted((a, b) => time(b.startDate) - time(a.startDate));
   const running = ordered.find((s) => !s.isFinished);
   const finished = ordered.filter((s) => s.isFinished);
 
