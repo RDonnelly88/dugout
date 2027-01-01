@@ -1,8 +1,9 @@
-import React from 'react';
-import { Search } from 'lucide-react';
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
+import { Search } from "lucide-react";
+import React from "react";
+
 import ActiveFilter from "@/components/players/ActiveFilter";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import { usePermission } from "@/lib/permission-utils";
 
 interface PlayerSelectionFiltersProps {
@@ -26,30 +27,30 @@ const PlayerSelectionFilters = ({
   totalCount,
   filteredCount,
   selectedCount,
-  hiddenSelectedCount
+  hiddenSelectedCount,
 }: PlayerSelectionFiltersProps) => {
   // Only somebody who can change players gets the switches to explain.
   const { canManage: can, ready } = usePermission();
   const canManage = ready && can();
   return (
     <div className="space-y-3">
-      <div className="flex flex-col sm:flex-row gap-2 items-start sm:items-center justify-between">
-        <div className="relative flex-1 min-w-0 max-w-xs">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+      <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
+        <div className="relative max-w-xs min-w-0 flex-1">
+          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Search players..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 h-9"
+            className="h-9 pl-9"
           />
         </div>
-        
+
         <ActiveFilter
           value={showActiveOnly ? "active" : "all"}
           onChange={(scope) => setShowActiveOnly(scope === "active")}
         />
       </div>
-      
+
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <Badge variant="secondary" className="text-xs">
           {selectedCount} of {totalCount} playing
@@ -65,7 +66,9 @@ const PlayerSelectionFilters = ({
           </Badge>
         )}
         {canManage && (
-          <span className="ml-auto hidden sm:inline">The switch on each row marks a player active.</span>
+          <span className="ml-auto hidden sm:inline">
+            The switch on each row marks a player active.
+          </span>
         )}
       </div>
     </div>

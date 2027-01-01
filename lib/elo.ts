@@ -1,7 +1,8 @@
-import { ELO, RECENT_MATCHES } from "./config";
-import { rollResults, type Result } from "./recent-results";
-import { outcomeOf } from "./match-result";
 import type { Match, RecentResult } from "@/types";
+
+import { ELO, RECENT_MATCHES } from "./config";
+import { outcomeOf } from "./match-result";
+import { rollResults, type Result } from "./recent-results";
 
 interface RatingPoint {
   matchId: string;
@@ -120,8 +121,7 @@ export function expectedScore(a: number, b: number): number {
   return 1 / (1 + 10 ** ((b - a) / 400));
 }
 
-const mean = (xs: number[]) =>
-  xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : ELO.start;
+const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : ELO.start);
 
 /**
  * What one game did to one player, worked out on the night and never again:
@@ -191,10 +191,7 @@ function replay(matches: Match[]): Map<string, PlayerRating> {
 
   const played = matches
     .filter(
-      (m) =>
-        outcomeOf(m) !== null &&
-        m.teamA.players.length > 0 &&
-        m.teamB.players.length > 0
+      (m) => outcomeOf(m) !== null && m.teamA.players.length > 0 && m.teamB.players.length > 0,
     )
     // Oldest first: each night is settled on what came before it.
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
@@ -250,7 +247,7 @@ function replay(matches: Match[]): Map<string, PlayerRating> {
     const ratingA = mean(sideA.map(at));
     const ratingB = mean(sideB.map(at));
     const gamesBefore = new Map(
-      [...sideA, ...sideB].map((id) => [id, appearances[index.get(id)!].length])
+      [...sideA, ...sideB].map((id) => [id, appearances[index.get(id)!].length]),
     );
 
     const lineUp = [...sideA, ...sideB];
@@ -261,16 +258,15 @@ function replay(matches: Match[]): Map<string, PlayerRating> {
     // gives up K × 0.7.
     const delta = ELO.k * (actualA - expectedScore(ratingA, ratingB));
     for (const playerId of sideA) contributions[index.get(playerId)!].push({ night, delta });
-    for (const playerId of sideB) contributions[index.get(playerId)!].push({ night, delta: -delta });
+    for (const playerId of sideB)
+      contributions[index.get(playerId)!].push({ night, delta: -delta });
 
     // Where everybody stands after it: tonight's verdict at full weight, and
     // every older game a match further faded, played tonight or not.
     const next = Float64Array.from(ids, (_, i) => ratingAt(contributions[i], night));
 
-    const resultA: Result =
-      actualA === 1 ? "win" : actualA === 0.5 ? "draw" : "loss";
-    const resultB: Result =
-      actualA === 1 ? "loss" : actualA === 0.5 ? "draw" : "win";
+    const resultA: Result = actualA === 1 ? "win" : actualA === 0.5 ? "draw" : "loss";
+    const resultB: Result = actualA === 1 ? "loss" : actualA === 0.5 ? "draw" : "win";
     const resultOf = new Map<string, Result>([
       ...sideA.map((id) => [id, resultA] as const),
       ...sideB.map((id) => [id, resultB] as const),

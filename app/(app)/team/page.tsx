@@ -1,25 +1,32 @@
 "use client";
 
-
-import { useTeam } from "@/contexts/TeamContext";
-import { supabase } from "@/lib/supabase-browser";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useQuery } from "@tanstack/react-query";
-import { TeamMember } from "@/types/team";
-import TeamMembersTable from "@/components/team/TeamMembersTable";
-import InviteMemberForm from "@/components/team/InviteMemberForm";
-import TeamSwitcher from "@/components/team/TeamSwitcher";
-import JoinTeamForm from "@/components/team/JoinTeamForm";
-import TeamShareCard from "@/components/team/TeamShareCard";
-import SideNamesCard from "@/components/team/SideNamesCard";
+import { PlusCircle, Users, UserPlus } from "lucide-react";
+import { useState, useEffect } from "react";
+
 import PageHeader from "@/components/PageHeader";
-import { useToast } from "@/hooks/use-toast";
+import InviteMemberForm from "@/components/team/InviteMemberForm";
+import JoinTeamForm from "@/components/team/JoinTeamForm";
+import SideNamesCard from "@/components/team/SideNamesCard";
+import TeamMembersTable from "@/components/team/TeamMembersTable";
+import TeamShareCard from "@/components/team/TeamShareCard";
+import TeamSwitcher from "@/components/team/TeamSwitcher";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useState, useEffect } from "react";
-import { PlusCircle, Users, UserPlus } from "lucide-react";
+import { useTeam } from "@/contexts/TeamContext";
+import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/lib/supabase-browser";
+import { TeamMember } from "@/types/team";
 
 const TeamManagement = () => {
   const { currentTeam, userRole, inviteToTeam, createTeam } = useTeam();
@@ -29,41 +36,47 @@ const TeamManagement = () => {
   const [newTeamName, setNewTeamName] = useState("");
   const [isCreatingTeam, setIsCreatingTeam] = useState(false);
 
-  const { data: teamMembers = [], isLoading, refetch } = useQuery({
+  const {
+    data: teamMembers = [],
+    isLoading,
+    refetch,
+  } = useQuery({
     queryKey: ["teamMembers", currentTeam?.id],
     queryFn: async () => {
       if (!currentTeam) return [];
-      
+
       try {
-        
         // First try using the RPC function which has been tested to work
         try {
-          const { data: rpcData, error: rpcError } = await supabase
-            .rpc('get_team_members', { team_id_param: currentTeam.id });
-            
+          const { data: rpcData, error: rpcError } = await supabase.rpc("get_team_members", {
+            team_id_param: currentTeam.id,
+          });
+
           if (rpcError) {
             console.error("Error in RPC function:", rpcError);
             throw rpcError;
           }
-          
-          
-          return (rpcData || []).map((member: any) => ({
-            id: member.id,
-            user_id: member.user_id,
-            team_id: member.team_id,
-            role: member.role,
-            created_at: member.created_at,
-            username: member.username,
-            avatar_url: member.avatar_url,
-            profile: {
-              username: member.username,
-              avatar_url: member.avatar_url
-            }
-          } as TeamMember));
+
+          return (rpcData || []).map(
+            (member: any) =>
+              ({
+                id: member.id,
+                user_id: member.user_id,
+                team_id: member.team_id,
+                role: member.role,
+                created_at: member.created_at,
+                username: member.username,
+                avatar_url: member.avatar_url,
+                profile: {
+                  username: member.username,
+                  avatar_url: member.avatar_url,
+                },
+              }) as TeamMember,
+          );
         } catch (rpcError) {
           console.error("Failed to use RPC function, falling back to direct query:", rpcError);
         }
-        
+
         // Fallback to direct query if the RPC function fails
         const { data, error } = await supabase
           .from("team_members")
@@ -76,35 +89,37 @@ const TeamManagement = () => {
           `)
           .eq("team_id", currentTeam.id)
           .order("created_at", { ascending: true });
-        
+
         if (error) {
           console.error("Error in direct query:", error);
           throw error;
         }
-        
+
         // For direct query, separately fetch the profile data if needed
-        const userIds = data?.map(member => member.user_id) || [];
-        
+        const userIds = data?.map((member) => member.user_id) || [];
+
         const { data: profilesData, error: profilesError } = await supabase
           .from("profiles")
           .select("id, username, avatar_url")
           .in("id", userIds);
-          
+
         if (profilesError) {
           console.error("Error fetching profiles:", profilesError);
         }
-        
+
         // Create a map of user_id to profile for easy lookup
-        const profilesMap = (profilesData || []).reduce((acc, profile) => {
-          acc[profile.id] = profile;
-          return acc;
-        }, {} as Record<string, any>);
-        
-        
+        const profilesMap = (profilesData || []).reduce(
+          (acc, profile) => {
+            acc[profile.id] = profile;
+            return acc;
+          },
+          {} as Record<string, any>,
+        );
+
         // Map team members with their profiles
-        return (data || []).map(member => {
+        return (data || []).map((member) => {
           const profile = profilesMap[member.user_id];
-          
+
           return {
             id: member.id,
             user_id: member.user_id,
@@ -114,10 +129,12 @@ const TeamManagement = () => {
             // Fix the TypeScript errors by ensuring we check if profile exists before accessing properties
             username: profile ? profile.username : undefined,
             avatar_url: profile ? profile.avatar_url : undefined,
-            profile: profile ? {
-              username: profile.username,
-              avatar_url: profile.avatar_url
-            } : undefined
+            profile: profile
+              ? {
+                  username: profile.username,
+                  avatar_url: profile.avatar_url,
+                }
+              : undefined,
           } as TeamMember;
         });
       } catch (error) {
@@ -141,12 +158,12 @@ const TeamManagement = () => {
 
   const handleCreateTeam = async () => {
     if (!newTeamName.trim()) return;
-    
+
     setIsCreatingTeam(true);
-    
+
     try {
       const { error } = await createTeam(newTeamName);
-      
+
       if (error) {
         console.error("Team creation error:", error);
         toast({
@@ -161,7 +178,7 @@ const TeamManagement = () => {
           title: "Team created",
           description: `Team "${newTeamName}" has been created successfully`,
         });
-        
+
         setTimeout(() => refetch(), 500);
       }
     } catch (error: any) {
@@ -179,7 +196,7 @@ const TeamManagement = () => {
   // One dialog for the page, opened from wherever "Create a team" is offered.
   const createDialog = (
     <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-      <DialogContent className="sm:max-w-md bg-surface border-border">
+      <DialogContent className="border-border bg-surface sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-foreground">Create a team</DialogTitle>
           <DialogDescription className="text-muted-foreground">
@@ -188,13 +205,15 @@ const TeamManagement = () => {
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label htmlFor="team-name" className="text-muted-foreground">Team name</Label>
+            <Label htmlFor="team-name" className="text-muted-foreground">
+              Team name
+            </Label>
             <Input
               id="team-name"
               placeholder="Monday five-a-side"
               value={newTeamName}
               onChange={(e) => setNewTeamName(e.target.value)}
-              className="bg-surface-2/50 border-border focus:border-accent/50 focus:ring-accent/20"
+              className="border-border bg-surface-2/50 focus:border-accent/50 focus:ring-accent/20"
             />
           </div>
         </div>
@@ -202,7 +221,11 @@ const TeamManagement = () => {
           <Button type="button" variant="outline" onClick={() => setIsCreateDialogOpen(false)}>
             Cancel
           </Button>
-          <Button type="button" onClick={handleCreateTeam} disabled={!newTeamName.trim() || isCreatingTeam}>
+          <Button
+            type="button"
+            onClick={handleCreateTeam}
+            disabled={!newTeamName.trim() || isCreatingTeam}
+          >
             {isCreatingTeam ? "Creating..." : "Create team"}
           </Button>
         </DialogFooter>
@@ -270,7 +293,11 @@ const TeamManagement = () => {
                     <UserPlus className="h-4 w-4 text-accent" />
                     Invite somebody
                   </h4>
-                  <InviteMemberForm currentTeam={currentTeam} inviteToTeam={inviteToTeam} refetch={refetch} />
+                  <InviteMemberForm
+                    currentTeam={currentTeam}
+                    inviteToTeam={inviteToTeam}
+                    refetch={refetch}
+                  />
                 </div>
               )}
             </CardContent>
@@ -284,7 +311,9 @@ const TeamManagement = () => {
           <Card>
             <CardHeader>
               <CardTitle>Other teams</CardTitle>
-              <CardDescription>Switch to another squad, start one, or join one by its ID.</CardDescription>
+              <CardDescription>
+                Switch to another squad, start one, or join one by its ID.
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <TeamSwitcher />

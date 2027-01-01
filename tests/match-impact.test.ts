@@ -1,15 +1,10 @@
 import { describe, expect, it } from "vitest";
+
 import { matchImpact } from "@/lib/match-impact";
 import type { Match } from "@/types";
 
 let counter = 0;
-function match(
-  a: string[],
-  b: string[],
-  scoreA: number,
-  scoreB: number,
-  date?: string
-): Match {
+function match(a: string[], b: string[], scoreA: number, scoreB: number, date?: string): Match {
   // The number is taken here rather than in the default date, so a caller
   // passing a date of their own still gets an id of their own. Sharing one
   // made four matches indistinguishable to anything that looks a result up
@@ -26,8 +21,6 @@ function match(
     updatedAt: on,
   };
 }
-
-
 
 describe("matchImpact", () => {
   it("reports what the winners gained and the losers lost", () => {

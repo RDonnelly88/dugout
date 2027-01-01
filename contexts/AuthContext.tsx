@@ -1,10 +1,11 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import type { AuthError, User } from "@supabase/supabase-js";
-import { supabase } from "@/lib/supabase-browser";
+import { useRouter } from "next/navigation";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/lib/supabase-browser";
 
 type AuthContextType = {
   user: User | null;

@@ -1,5 +1,6 @@
-import { ledger, nightsFor, type Ledger } from "./expected-wins";
 import type { Match } from "@/types";
+
+import { ledger, nightsFor, type Ledger } from "./expected-wins";
 
 /** The most players a line-up can be asked about at once: a full side. */
 export const LINEUP_MAX = 5;
@@ -34,7 +35,7 @@ export function lineupReport(
   matches: Match[],
   odds: Map<string, number>,
   playerIds: string[],
-  candidates: string[]
+  candidates: string[],
 ): LineupReport {
   const ids = [...new Set(playerIds)].slice(0, LINEUP_MAX);
   const sheet = (together: string[], without: string[] = []) =>
@@ -49,7 +50,7 @@ export function lineupReport(
           playerId,
           ledger: sheet(
             ids.filter((id) => id !== playerId),
-            [playerId]
+            [playerId],
           ),
         }));
 
@@ -66,7 +67,7 @@ export function lineupReport(
             (a, b) =>
               Number(a.ledger.verdict === "early") - Number(b.ledger.verdict === "early") ||
               b.ledger.above - a.ledger.above ||
-              b.ledger.played - a.ledger.played
+              b.ledger.played - a.ledger.played,
           );
 
   return { together, without, alone, additions };

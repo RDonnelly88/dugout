@@ -1,13 +1,13 @@
-import { supabaseServer } from "@/lib/supabase-server";
-import { mapSupabaseMatchToMatch } from "@/lib/supabase-utils";
-import { shareCard, type ShareTables } from "@/lib/share-card";
-import { cardFonts, matchCardImage } from "@/lib/share-card-image";
+import { SIDE_NAMES } from "@/lib/config";
 import { computeRatings } from "@/lib/elo";
-import { recentResults } from "@/lib/recent-results";
 import { sideOf } from "@/lib/match-result";
 import { nightContext } from "@/lib/match-story";
+import { recentResults } from "@/lib/recent-results";
 import { pointValues, type LeagueRow } from "@/lib/season-positions";
-import { SIDE_NAMES } from "@/lib/config";
+import { shareCard, type ShareTables } from "@/lib/share-card";
+import { cardFonts, matchCardImage } from "@/lib/share-card-image";
+import { supabaseServer } from "@/lib/supabase-server";
+import { mapSupabaseMatchToMatch } from "@/lib/supabase-utils";
 import type { Match } from "@/types";
 
 /**
@@ -56,18 +56,11 @@ function ladderThatNight(played: Match[], match: Match) {
   };
 }
 
-export async function GET(
-  _request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const supabase = await supabaseServer();
 
-  const { data: row } = await supabase
-    .from("matches")
-    .select("*")
-    .eq("id", id)
-    .maybeSingle();
+  const { data: row } = await supabase.from("matches").select("*").eq("id", id).maybeSingle();
 
   if (!row) return new Response("Not found", { status: 404 });
 
@@ -81,23 +74,18 @@ export async function GET(
   // The league table comes back whole rather than cut to the rows the card
   // draws, because every place beside a name is read off its order and the
   // players in a match are not the players at the top of it.
-  const [{ data: team }, { data: squad }, { data: history }, { data: table }] =
-    await Promise.all([
-      supabase
-        .from("teams")
-        .select("side_a_name, side_b_name")
-        .eq("id", row.team_id)
-        .maybeSingle(),
-      supabase.from("players").select("id, name, is_active").eq("team_id", row.team_id),
-      supabase.from("matches").select("*").eq("team_id", row.team_id),
-      row.season_id
-        ? supabase
-            .from("season_player_stats")
-            .select("points, wins, draws, season_name")
-            .eq("season_id", row.season_id)
-            .order("points", { ascending: false })
-        : Promise.resolve({ data: null }),
-    ]);
+  const [{ data: team }, { data: squad }, { data: history }, { data: table }] = await Promise.all([
+    supabase.from("teams").select("side_a_name, side_b_name").eq("id", row.team_id).maybeSingle(),
+    supabase.from("players").select("id, name, is_active").eq("team_id", row.team_id),
+    supabase.from("matches").select("*").eq("team_id", row.team_id),
+    row.season_id
+      ? supabase
+          .from("season_player_stats")
+          .select("points, wins, draws, season_name")
+          .eq("season_id", row.season_id)
+          .order("points", { ascending: false })
+      : Promise.resolve({ data: null }),
+  ]);
 
   const names = new Map((squad ?? []).map((player) => [player.id, player.name]));
   const nameOf = (playerId: string) => names.get(playerId);
@@ -114,13 +102,17 @@ export async function GET(
   // the history to the final whistle and nothing later. A match missing from
   // the history leaves the card with the result and no tables rather than
   // with tables that are wrong.
-  const night = nightContext(match, (history ?? []).map(mapSupabaseMatchToMatch), pointValues(view));
+  const night = nightContext(
+    match,
+    (history ?? []).map(mapSupabaseMatchToMatch),
+    pointValues(view),
+  );
   const { played } = night;
   const { points, changes, ranked } = ladderThatNight(played, match);
   // The window ends on the match being shared, so the run beside a name
   // includes the game the card is about.
   const results = new Map(
-    [...recentResults(played)].map(([playerId, run]) => [playerId, run.results])
+    [...recentResults(played)].map(([playerId, run]) => [playerId, run.results]),
   );
 
   const named = (rows: LeagueRow[]) =>
@@ -131,7 +123,9 @@ export async function GET(
     changes,
     played,
     chanceA: night.chanceA,
-    active: new Set((squad ?? []).filter((player) => player.is_active !== false).map((player) => player.id)),
+    active: new Set(
+      (squad ?? []).filter((player) => player.is_active !== false).map((player) => player.id),
+    ),
     results,
     ladder: ranked.map((rating) => ({
       playerId: rating.playerId,
@@ -139,7 +133,9 @@ export async function GET(
       rating: rating.rating,
     })),
     season: night.season,
-    ...(night.table ? { standings: named(night.table.after), previous: named(night.table.before) } : {}),
+    ...(night.table
+      ? { standings: named(night.table.after), previous: named(night.table.before) }
+      : {}),
     seasonName: table?.[0]?.season_name ?? undefined,
   };
 
@@ -150,7 +146,7 @@ export async function GET(
       B: team?.side_b_name?.trim() || SIDE_NAMES.B,
     },
     nameOf,
-    tables
+    tables,
   );
 
   if (!card) {

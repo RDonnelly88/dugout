@@ -1,15 +1,10 @@
 import { describe, expect, it } from "vitest";
+
 import { recentResults } from "@/lib/recent-results";
 import type { Match } from "@/types";
 
 let n = 0;
-function match(
-  a: string[],
-  b: string[],
-  scoreA: number,
-  scoreB: number,
-  date: string
-): Match {
+function match(a: string[], b: string[], scoreA: number, scoreB: number, date: string): Match {
   n++;
   return {
     id: `m${n}`,
@@ -38,7 +33,7 @@ describe("recentResults", () => {
     // count — being good in March is not playing well now.
     const fixtures = [
       ...Array.from({ length: 10 }, (_, i) =>
-        match(["a"], ["b"], 5, 0, `2026-01-${String(i + 1).padStart(2, "0")}`)
+        match(["a"], ["b"], 5, 0, `2026-01-${String(i + 1).padStart(2, "0")}`),
       ),
       match(["a"], ["b"], 0, 5, "2026-02-01"),
       match(["a"], ["b"], 0, 5, "2026-02-02"),
@@ -106,11 +101,7 @@ describe("recent results over the squad's window, not the player's", () => {
     ];
 
     // Newest first.
-    expect(recentResults(fixtures, 3).get("a")!.results).toEqual([
-      "loss",
-      "dnp",
-      "win",
-    ]);
+    expect(recentResults(fixtures, 3).get("a")!.results).toEqual(["loss", "dnp", "win"]);
   });
 
   it("has nothing to say about somebody absent for the whole window", () => {

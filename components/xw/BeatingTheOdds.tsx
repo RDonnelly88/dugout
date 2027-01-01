@@ -1,32 +1,27 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { Target } from "lucide-react";
-import { getMatches } from "@/lib/db";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+
+import PlayerAvatar from "@/components/players/PlayerAvatar";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control";
+import LuckBar from "@/components/xw/LuckBar";
+import Verdict from "@/components/xw/Verdict";
 import { useTeam } from "@/contexts/TeamContext";
 import { RECENT_MATCHES } from "@/lib/config";
+import { getMatches } from "@/lib/db";
 import { matchExpectations, playerLedgers, signedWins } from "@/lib/expected-wins";
 import { withinTimeline, type Timeline } from "@/lib/timeline";
-import PlayerAvatar from "@/components/players/PlayerAvatar";
-import Verdict from "@/components/xw/Verdict";
-import LuckBar from "@/components/xw/LuckBar";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@/components/ui/segmented-control";
 import type { Player } from "@/types";
 
 const STRETCHES: Record<string, { label: string; timeline: Timeline }> = {
-  recent: { label: `Last ${RECENT_MATCHES}`, timeline: { kind: "recent", matches: RECENT_MATCHES } },
+  recent: {
+    label: `Last ${RECENT_MATCHES}`,
+    timeline: { kind: "recent", matches: RECENT_MATCHES },
+  },
   all: { label: "All time", timeline: { kind: "all" } },
 };
 
@@ -72,8 +67,8 @@ export default function BeatingTheOdds({ players }: { players: Player[] }) {
               Beating the odds
             </CardTitle>
             <CardDescription>
-              Wins against expected wins (xW): what each player&apos;s sides were given
-              before kick-off, added up. A draw counts a half.
+              Wins against expected wins (xW): what each player&apos;s sides were given before
+              kick-off, added up. A draw counts a half.
             </CardDescription>
           </div>
           <SegmentedControl
@@ -83,7 +78,11 @@ export default function BeatingTheOdds({ players }: { players: Player[] }) {
             className="h-10"
           >
             {Object.entries(STRETCHES).map(([key, { label }]) => (
-              <SegmentedControlItem key={key} value={key} className="h-full px-3 text-xs font-medium">
+              <SegmentedControlItem
+                key={key}
+                value={key}
+                className="h-full px-3 text-xs font-medium"
+              >
                 {label}
               </SegmentedControlItem>
             ))}
@@ -128,7 +127,10 @@ export default function BeatingTheOdds({ players }: { players: Player[] }) {
                   >
                     {signedWins(ledger.above)}
                   </span>
-                  <Verdict verdict={ledger.verdict} className="hidden justify-center sm:inline-flex" />
+                  <Verdict
+                    verdict={ledger.verdict}
+                    className="hidden justify-center sm:inline-flex"
+                  />
                 </Link>
               </li>
             ))}

@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import {
   DndContext,
   DragOverlay,
@@ -12,13 +11,15 @@ import {
   type DragEndEvent,
   type DragStartEvent,
 } from "@dnd-kit/core";
-import { useReducedMotion } from "motion/react";
 import { ArrowLeftRight, Check, X } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import { useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { useSideNames } from "@/hooks/useSideNames";
 import { usePlayerRatings } from "@/hooks/usePlayerRatings";
-import { createPortal } from "react-dom";
+import { useSideNames } from "@/hooks/useSideNames";
 import {
   assign,
   dragged,
@@ -30,11 +31,11 @@ import {
   type Slot,
 } from "@/lib/team-picker";
 import type { Player } from "@/types";
-import PlayerChip from "./PlayerChip";
-import DropZone from "./DropZone";
 
-const mean = (xs: number[]) =>
-  xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : undefined;
+import DropZone from "./DropZone";
+import PlayerChip from "./PlayerChip";
+
+const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : undefined);
 
 /**
  * Sorting the players into two sides by hand.
@@ -75,7 +76,7 @@ export default function ManualPicker({
     useSensor(TouchSensor, {
       activationConstraint: { delay: 200, tolerance: 8 },
     }),
-    useSensor(KeyboardSensor)
+    useSensor(KeyboardSensor),
   );
 
   const inSlot = (slot: Slot) => occupants(board, slot, players);
@@ -88,7 +89,7 @@ export default function ManualPicker({
       side.flatMap((p) => {
         const rating = ratingFor(p.id)?.rating;
         return rating === undefined ? [] : [rating];
-      })
+      }),
     );
 
   const move = (ids: Iterable<string>, slot: Slot) => {
@@ -104,8 +105,7 @@ export default function ManualPicker({
       return next;
     });
 
-  const onDragStart = (event: DragStartEvent) =>
-    setCarrying(String(event.active.id));
+  const onDragStart = (event: DragStartEvent) => setCarrying(String(event.active.id));
 
   const onDragEnd = (event: DragEndEvent) => {
     setCarrying(null);
@@ -116,17 +116,12 @@ export default function ManualPicker({
 
   const carried = useMemo(
     () => (carrying ? dragged(carrying, picked) : new Set<string>()),
-    [carrying, picked]
+    [carrying, picked],
   );
   const carriedPlayer = players.find((p) => p.id === carrying);
 
   const zone = (slot: Slot, title: string, side: Player[]) => (
-    <DropZone
-      slot={slot}
-      title={title}
-      count={side.length}
-      meanRating={averageOf(side)}
-    >
+    <DropZone slot={slot} title={title} count={side.length} meanRating={averageOf(side)}>
       {side.map((player) => (
         <PlayerChip
           key={player.id}
@@ -145,21 +140,13 @@ export default function ManualPicker({
 
   return (
     <div>
-      <DialogTitle className="text-center text-xl font-bold">
-        Pick the teams
-      </DialogTitle>
+      <DialogTitle className="text-center text-xl font-bold">Pick the teams</DialogTitle>
       <DialogDescription className="mt-1 text-center text-sm text-muted-foreground">
-        Nobody is on a side yet. Tap to pick players out and send them across,
-        or drag them over.
+        Nobody is on a side yet. Tap to pick players out and send them across, or drag them over.
       </DialogDescription>
 
       <div className="mt-4 flex justify-center">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setBoard(swapSides)}
-          className="gap-2"
-        >
+        <Button variant="outline" size="sm" onClick={() => setBoard(swapSides)} className="gap-2">
           <ArrowLeftRight className="h-4 w-4" />
           Swap the sides over
         </Button>
@@ -188,21 +175,17 @@ export default function ManualPicker({
             <DragOverlay dropAnimation={reduced ? null : undefined}>
               {carriedPlayer && (
                 <div className="rounded-lg border border-accent bg-surface p-2 text-sm shadow-lg">
-                  {carried.size > 1
-                    ? `${carried.size} players`
-                    : carriedPlayer.name}
+                  {carried.size > 1 ? `${carried.size} players` : carriedPlayer.name}
                 </div>
               )}
             </DragOverlay>,
-            document.body
+            document.body,
           )}
       </DndContext>
 
       {picked.size > 0 && (
         <div className="sticky bottom-0 mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface/95 p-3 backdrop-blur">
-          <span className="text-sm font-medium">
-            {picked.size} picked out
-          </span>
+          <span className="text-sm font-medium">{picked.size} picked out</span>
           <div className="ml-auto flex flex-wrap gap-2">
             <Button size="sm" onClick={() => move(picked, "A")}>
               Send to {sides.A}
@@ -210,18 +193,10 @@ export default function ManualPicker({
             <Button size="sm" onClick={() => move(picked, "B")}>
               Send to {sides.B}
             </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => move(picked, "bench")}
-            >
+            <Button size="sm" variant="outline" onClick={() => move(picked, "bench")}>
               Bench
             </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setPicked(new Set())}
-            >
+            <Button size="sm" variant="ghost" onClick={() => setPicked(new Set())}>
               Clear
             </Button>
           </div>
@@ -238,9 +213,7 @@ export default function ManualPicker({
           Use these teams
         </Button>
         {!usable(board) && (
-          <p className="text-xs text-muted-foreground">
-            Both sides need at least one player.
-          </p>
+          <p className="text-xs text-muted-foreground">Both sides need at least one player.</p>
         )}
         <Button variant="ghost" size="sm" onClick={onCancel} className="gap-2">
           <X className="h-4 w-4" />

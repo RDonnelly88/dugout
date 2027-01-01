@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+
 import { readAvatar } from "@/lib/avatars";
 import { cn } from "@/lib/utils";
 
@@ -50,7 +51,7 @@ export default function PlayerAvatar({
       className={cn(
         "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-surface-2 text-muted-foreground",
         s.box,
-        className
+        className,
       )}
       // The name is already beside every use of this, so the picture is
       // decorative and announcing it again is noise.
@@ -61,7 +62,7 @@ export default function PlayerAvatar({
       ) : avatar.kind === "icon" ? (
         <avatar.Icon className={cn(s.glyph, "text-accent")} />
       ) : (
-        <span className={cn("font-semibold uppercase text-foreground", s.text)}>
+        <span className={cn("font-semibold text-foreground uppercase", s.text)}>
           {name.trim().charAt(0) || "?"}
         </span>
       )}

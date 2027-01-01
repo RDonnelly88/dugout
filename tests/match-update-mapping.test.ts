@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { mapMatchUpdateToSupabase } from "@/lib/supabase-utils";
 
 /**
@@ -14,7 +15,7 @@ describe("mapMatchUpdateToSupabase", () => {
   it("writes the result of a match recorded without a score", () => {
     expect(mapMatchUpdateToSupabase({ status: "completed", outcome: "a" })).toEqual({
       status: "completed",
-      outcome: "a"
+      outcome: "a",
     });
   });
 
@@ -24,7 +25,7 @@ describe("mapMatchUpdateToSupabase", () => {
 
   it("writes the notes", () => {
     expect(mapMatchUpdateToSupabase({ notes: "Rain stopped play" })).toEqual({
-      notes: "Rain stopped play"
+      notes: "Rain stopped play",
     });
   });
 
@@ -32,15 +33,18 @@ describe("mapMatchUpdateToSupabase", () => {
     const teamA = { name: "Bibs", players: ["a"], score: 3 };
     const teamB = { name: "No bibs", players: ["b"], score: 1 };
 
-    expect(
-      mapMatchUpdateToSupabase({ teamA, teamB, seasonId: "s1", date: "2026-08-24" })
-    ).toEqual({ team_a: teamA, team_b: teamB, season_id: "s1", date: "2026-08-24" });
+    expect(mapMatchUpdateToSupabase({ teamA, teamB, seasonId: "s1", date: "2026-08-24" })).toEqual({
+      team_a: teamA,
+      team_b: teamB,
+      season_id: "s1",
+      date: "2026-08-24",
+    });
   });
 
   /** An edit says what changed. Everything else is left as it stands. */
   it("writes nothing for a field it was not given", () => {
     expect(mapMatchUpdateToSupabase({ status: "completed" })).toEqual({
-      status: "completed"
+      status: "completed",
     });
   });
 });

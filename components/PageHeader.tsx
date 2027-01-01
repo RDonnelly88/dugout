@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+
 import { useTeam } from "@/contexts/TeamContext";
 
 /**
@@ -40,7 +41,7 @@ export default function PageHeader({
         <div className="min-w-0">
           {/* The team's name is already in the bar above on a phone. */}
           {kicker && (
-            <p className={`page-kicker mb-3 ${eyebrow ? "" : "hidden md:block"}`}>{kicker}</p>
+            <p className={`mb-3 page-kicker ${eyebrow ? "" : "hidden md:block"}`}>{kicker}</p>
           )}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h1 className="page-title">{title}</h1>
@@ -49,9 +50,7 @@ export default function PageHeader({
           {subtitle && <p className="page-subtitle">{subtitle}</p>}
         </div>
 
-        {actions && (
-          <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>
-        )}
+        {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
       </div>
 
       {children && <div className="mt-4">{children}</div>}

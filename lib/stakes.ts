@@ -46,7 +46,7 @@ const TOOK: Record<Result, number> = { win: 1, draw: 0.5, loss: 0 };
 export function matchStakes(
   ratings: Map<string, PlayerRating>,
   teamA: string[],
-  teamB: string[]
+  teamB: string[],
 ): MatchStakes | null {
   if (teamA.length === 0 || teamB.length === 0) return null;
 

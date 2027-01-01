@@ -1,6 +1,7 @@
-import React, { useId } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getSeasons } from "@/lib/db";
+import React, { useId } from "react";
+
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -8,8 +9,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
 import { useTeam } from "@/contexts/TeamContext";
+import { getSeasons } from "@/lib/db";
 
 interface SeasonSelectProps {
   value: string | undefined;
@@ -22,15 +23,16 @@ const SeasonSelect = ({ value, onChange, label = "Season" }: SeasonSelectProps) 
   const id = useId();
 
   const { data: seasons = [], isLoading } = useQuery({
-    queryKey: ['seasons', currentTeam?.id],
+    queryKey: ["seasons", currentTeam?.id],
     queryFn: getSeasons,
-    enabled: !!currentTeam
+    enabled: !!currentTeam,
   });
 
   // Find current season if not already selected
-  const currentSeason = !value && seasons.length > 0
-    ? seasons.find(season => season.isCurrent) || seasons[0]
-    : undefined;
+  const currentSeason =
+    !value && seasons.length > 0
+      ? seasons.find((season) => season.isCurrent) || seasons[0]
+      : undefined;
 
   // Initialize with current season if not set
   React.useEffect(() => {

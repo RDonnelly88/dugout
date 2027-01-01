@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+
 import { cn } from "@/lib/utils";
 
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -17,13 +18,7 @@ const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
  * Whole, non-negative numbers only — it is for scores, not ratings, which
  * have `Counter`.
  */
-export default function RollingNumber({
-  value,
-  className,
-}: {
-  value: number;
-  className?: string;
-}) {
+export default function RollingNumber({ value, className }: { value: number; className?: string }) {
   const reduced = useReducedMotion();
   const target = Math.max(0, Math.round(value));
   const [shown, setShown] = useState<number | null>(null);

@@ -16,10 +16,7 @@
  * disagree on first paint.
  */
 export function supportsWebAuthn(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.PublicKeyCredential === "function"
-  );
+  return typeof window !== "undefined" && typeof window.PublicKeyCredential === "function";
 }
 
 /**
@@ -37,7 +34,7 @@ export function supportsWebAuthn(): boolean {
  */
 export function passkeyErrorMessage(
   error: { code?: string; message: string },
-  context: "sign-in" | "enrolment"
+  context: "sign-in" | "enrolment",
 ): string {
   switch (error.code) {
     case "ERROR_CEREMONY_ABORTED":

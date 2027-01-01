@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+
+import { XW } from "@/lib/config";
 import {
   ledger,
   matchExpectations,
@@ -7,7 +9,6 @@ import {
   signedWins,
   type Night,
 } from "@/lib/expected-wins";
-import { XW } from "@/lib/config";
 import type { Match } from "@/types";
 
 let counter = 0;
@@ -127,9 +128,7 @@ describe("ledger", () => {
   });
 
   it("puts a run near the odds down to luck", () => {
-    const sheet = ledger(
-      Array.from({ length: 10 }, (_, i) => night(i % 2 === 0 ? 1 : 0, 0.5))
-    );
+    const sheet = ledger(Array.from({ length: 10 }, (_, i) => night(i % 2 === 0 ? 1 : 0, 0.5)));
     expect(sheet.verdict).toBe("luck");
   });
 

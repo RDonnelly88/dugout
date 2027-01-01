@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+
 import type { Ledger } from "@/lib/expected-wins";
 import { cn } from "@/lib/utils";
 
@@ -27,10 +28,7 @@ export default function LuckBar({
   const good = ledger.above >= 0;
 
   return (
-    <div
-      aria-hidden
-      className={cn("relative h-3 w-full rounded-full bg-surface-2", className)}
-    >
+    <div aria-hidden className={cn("relative h-3 w-full rounded-full bg-surface-2", className)}>
       <div
         className="absolute inset-y-0 rounded-full bg-border/70"
         style={{ left: `${50 - band}%`, right: `${50 - band}%` }}
@@ -40,7 +38,7 @@ export default function LuckBar({
         <motion.div
           className={cn(
             "absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-surface",
-            good ? "bg-win" : "bg-loss"
+            good ? "bg-win" : "bg-loss",
           )}
           // The same start whatever the motion setting, which the server
           // cannot know; reduced motion moves it at once.

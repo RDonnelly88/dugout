@@ -1,12 +1,13 @@
+import type { Match } from "@/types";
+
+import type { ChemistryEntry } from "./chemistry";
 import { ELO } from "./config";
 import { computeRatings } from "./elo";
 import { matchExpectations, type Ledger } from "./expected-wins";
-import { highlightsFor, longestRun } from "./player-highlights";
-import type { ChemistryEntry } from "./chemistry";
 import { outcomeOf, sideOf } from "./match-result";
+import { highlightsFor, longestRun } from "./player-highlights";
 import { ratingSeries } from "./rating-series";
 import { seasonPositions, type PointValues } from "./season-positions";
-import type { Match } from "@/types";
 
 /**
  * One player's season, told as a story.
@@ -82,7 +83,7 @@ export function seasonWrapped(
   matches: Match[],
   seasonId: string,
   playerId: string,
-  values: PointValues | null
+  values: PointValues | null,
 ): Wrapped | null {
   const season = matches
     .filter((m) => m.seasonId === seasonId && outcomeOf(m) !== null)
@@ -118,9 +119,7 @@ export function seasonWrapped(
     const start = time(season[0].date);
     const end = time(season.at(-1)!.date);
     const before = series.filter((point) => time(point.date) < start).at(-1);
-    const during = series.filter(
-      (point) => time(point.date) >= start && time(point.date) <= end
-    );
+    const during = series.filter((point) => time(point.date) >= start && time(point.date) <= end);
     if (during.length === 0) return null;
     const peak = during.reduce((best, point) => (point.rating > best.rating ? point : best));
     return {

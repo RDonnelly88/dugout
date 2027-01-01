@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { User } from "@supabase/supabase-js";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useState } from "react";
+
+import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { TeamProvider } from "@/contexts/TeamContext";
-import { Toaster } from "@/components/ui/toaster";
 
 /**
  * The client-side provider stack, mounted once in the root layout.
@@ -29,7 +30,7 @@ export function Providers({
             staleTime: 1000 * 60 * 5,
           },
         },
-      })
+      }),
   );
 
   return (

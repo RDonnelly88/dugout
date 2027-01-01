@@ -1,17 +1,16 @@
 "use client";
 
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-
 import React, { useEffect } from "react";
 
-import { ArrowLeft } from "lucide-react";
+import SeasonForm from "@/components/seasons/SeasonForm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import SeasonForm from "@/components/seasons/SeasonForm";
+import { useToast } from "@/hooks/use-toast";
 import { useCreateSeason } from "@/hooks/useCreateSeason";
 import { usePermission } from "@/lib/permission-utils";
-import { useToast } from "@/hooks/use-toast";
 
 const CreateSeason = () => {
   const { canManage, ready } = usePermission();
@@ -35,16 +34,16 @@ const CreateSeason = () => {
 
   return (
     <div className="page-container animate-slide-up">
-      <div className="flex items-center gap-2 mb-6">
+      <div className="mb-6 flex items-center gap-2">
         <Button variant="ghost" size="sm" asChild>
           <Link href="/seasons">
-            <ArrowLeft className="h-4 w-4 mr-1" />
+            <ArrowLeft className="mr-1 h-4 w-4" />
             Back to Seasons
           </Link>
         </Button>
       </div>
 
-      <Card className="max-w-md mx-auto">
+      <Card className="mx-auto max-w-md">
         <CardHeader>
           <CardTitle>Create Season</CardTitle>
           <CardDescription>
@@ -52,10 +51,7 @@ const CreateSeason = () => {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <SeasonForm 
-            onSubmit={handleSubmit} 
-            isSubmitting={createSeasonMutation.isPending} 
-          />
+          <SeasonForm onSubmit={handleSubmit} isSubmitting={createSeasonMutation.isPending} />
         </CardContent>
       </Card>
     </div>

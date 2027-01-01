@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
 import { RotateCw } from "lucide-react";
+import { useEffect } from "react";
+
+import { Button } from "@/components/ui/button";
 
 /**
  * Catches anything that throws while rendering a route. The `error` object is
@@ -21,19 +22,17 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="text-center glass-card p-8 rounded-xl max-w-md w-full">
-        <h1 className="page-title mb-2">Something went wrong</h1>
-        <p className="text-muted-foreground mb-6">
+    <div className="flex min-h-screen items-center justify-center p-4">
+      <div className="glass-card w-full max-w-md rounded-xl p-8 text-center">
+        <h1 className="mb-2 page-title">Something went wrong</h1>
+        <p className="mb-6 text-muted-foreground">
           That page failed to load. Trying again often clears it.
         </p>
         {error.digest && (
-          <p className="text-xs text-muted-foreground mb-6 font-mono">
-            {error.digest}
-          </p>
+          <p className="mb-6 font-mono text-xs text-muted-foreground">{error.digest}</p>
         )}
         <Button onClick={reset} className="w-full">
-          <RotateCw className="h-4 w-4 mr-2" />
+          <RotateCw className="mr-2 h-4 w-4" />
           Try again
         </Button>
       </div>

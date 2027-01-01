@@ -80,8 +80,7 @@ export function readAvatar(image: string | null | undefined): Avatar {
   if (image.startsWith(ICON_PREFIX)) {
     // Annotated, because the index signature claims every key resolves and a
     // stored name from an older list does not.
-    const Icon: LucideIcon | undefined =
-      AVATAR_ICONS[image.slice(ICON_PREFIX.length)];
+    const Icon: LucideIcon | undefined = AVATAR_ICONS[image.slice(ICON_PREFIX.length)];
     // An unknown name is a value from an older list; fall through to the
     // default rather than rendering an empty circle.
     // An explicit comparison, not a truthiness test: TypeScript reads

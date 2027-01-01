@@ -1,12 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+
 import { env } from "@/lib/env";
 
 /** The only paths reachable without a session. Everything else redirects. */
 const PUBLIC_PATHS = ["/login", "/auth/callback"];
 
 /**
-* Refreshes the Supabase session on every request and gates the private routes.
+ * Refreshes the Supabase session on every request and gates the private routes.
  *
  * Next 16 renamed the `middleware` file convention to `proxy`, with a default
  * export in place of a named `middleware` function.
@@ -34,12 +35,10 @@ export default async function proxy(request: NextRequest) {
         setAll: (all) => {
           all.forEach(({ name, value }) => request.cookies.set(name, value));
           response = NextResponse.next({ request });
-          all.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, options)
-          );
+          all.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
         },
       },
-    }
+    },
   );
 
   // `getUser()` rather than `getSession()`: it revalidates the token against
@@ -50,9 +49,7 @@ export default async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
-  const isPublic = PUBLIC_PATHS.some(
-    (p) => pathname === p || pathname.startsWith(`${p}/`)
-  );
+  const isPublic = PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();

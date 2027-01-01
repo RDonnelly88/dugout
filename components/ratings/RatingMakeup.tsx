@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import { format, parseISO } from "date-fns";
 import { ChevronDown } from "lucide-react";
-import { ELO } from "@/lib/config";
-import { fadingSummary, ratingBreakdown } from "@/lib/ratings-guide";
-import { displayRating, gameWeight, type PlayerRating } from "@/lib/elo";
-import RatingWaterfall, { type WaterfallScale } from "@/components/ratings/RatingWaterfall";
+import { useState } from "react";
+
 import ResultStrip from "@/components/players/ResultStrip";
+import RatingWaterfall, { type WaterfallScale } from "@/components/ratings/RatingWaterfall";
+import { ELO } from "@/lib/config";
+import { displayRating, gameWeight, type PlayerRating } from "@/lib/elo";
+import { fadingSummary, ratingBreakdown } from "@/lib/ratings-guide";
 import { cn } from "@/lib/utils";
 
 /** Enough to see the fade at work without a phone's worth of scrolling. */
@@ -69,7 +70,7 @@ export default function RatingMakeup({
     <div className="space-y-3 text-sm">
       <RatingWaterfall summary={sum} rating={rating.rating} scale={scale} />
 
-      <p className="font-semibold tabular">
+      <p className="tabular font-semibold">
         {ELO.start} {sum.all.now < 0 ? "−" : "+"} {Math.abs(Math.round(sum.all.now))} ={" "}
         {displayRating(rating.rating)}, {first}&apos;s rating today
       </p>
@@ -103,17 +104,17 @@ export default function RatingMakeup({
       {full && open && (
         <>
           <div className="rounded-xl border border-border bg-surface-2/40 p-3">
-            <div className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-x-3 gap-y-2 tabular">
-              <span className="text-[11px] uppercase tracking-wide text-muted-foreground">
+            <div className="tabular grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-x-3 gap-y-2">
+              <span className="text-[11px] tracking-wide text-muted-foreground uppercase">
                 Game
               </span>
-              <span className="text-right text-[11px] uppercase tracking-wide text-muted-foreground">
+              <span className="text-right text-[11px] tracking-wide text-muted-foreground uppercase">
                 Night
               </span>
-              <span className="text-right text-[11px] uppercase tracking-wide text-muted-foreground">
+              <span className="text-right text-[11px] tracking-wide text-muted-foreground uppercase">
                 Now
               </span>
-              <span className="text-right text-[11px] uppercase tracking-wide text-muted-foreground">
+              <span className="text-right text-[11px] tracking-wide text-muted-foreground uppercase">
                 Next
               </span>
 

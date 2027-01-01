@@ -1,13 +1,13 @@
+import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 
-import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
-import { updateMatch, getMatch } from "@/lib/db";
-import { useToast } from "@/hooks/use-toast";
-import { Player, Match, MatchStatus } from "@/types";
 import { useTeam } from "@/contexts/TeamContext";
+import { useToast } from "@/hooks/use-toast";
 import { useSideNames } from "@/hooks/useSideNames";
+import { updateMatch, getMatch } from "@/lib/db";
 import { outcomeOf, resolveOutcome, type Outcome } from "@/lib/match-result";
+import { Player, Match, MatchStatus } from "@/types";
 
 export const useEditMatch = (matchId: string) => {
   const [teamA, setTeamA] = useState<string[]>([]);
@@ -29,9 +29,9 @@ export const useEditMatch = (matchId: string) => {
 
   // Fetch the match data
   const { data: match, isLoading } = useQuery({
-    queryKey: ['match', matchId, currentTeam?.id],
+    queryKey: ["match", matchId, currentTeam?.id],
     queryFn: () => getMatch(matchId),
-    enabled: !!matchId && !!currentTeam
+    enabled: !!matchId && !!currentTeam,
   });
 
   // Initialize form with match data
@@ -55,21 +55,21 @@ export const useEditMatch = (matchId: string) => {
 
   const effectiveOutcome = resolveOutcome(teamAScore, teamBScore, outcome);
 
-  const togglePlayer = (team: 'A' | 'B', playerId: string) => {
-    if (team === 'A') {
+  const togglePlayer = (team: "A" | "B", playerId: string) => {
+    if (team === "A") {
       if (teamA.includes(playerId)) {
-        setTeamA(teamA.filter(id => id !== playerId));
+        setTeamA(teamA.filter((id) => id !== playerId));
       } else {
         setTeamA([...teamA, playerId]);
       }
-      setTeamB(teamB.filter(id => id !== playerId));
+      setTeamB(teamB.filter((id) => id !== playerId));
     } else {
       if (teamB.includes(playerId)) {
-        setTeamB(teamB.filter(id => id !== playerId));
+        setTeamB(teamB.filter((id) => id !== playerId));
       } else {
         setTeamB([...teamB, playerId]);
       }
-      setTeamA(teamA.filter(id => id !== playerId));
+      setTeamA(teamA.filter((id) => id !== playerId));
     }
   };
 
@@ -83,7 +83,7 @@ export const useEditMatch = (matchId: string) => {
       toast({
         title: "Not enough players",
         description: "You need at least 2 players to create teams.",
-        variant: "destructive"
+        variant: "destructive",
       });
       return;
     }
@@ -93,7 +93,7 @@ export const useEditMatch = (matchId: string) => {
 
     toast({
       title: "Teams picked",
-      description: `${nextTeamA.length} against ${nextTeamB.length}.`
+      description: `${nextTeamA.length} against ${nextTeamB.length}.`,
     });
   };
 
@@ -101,14 +101,14 @@ export const useEditMatch = (matchId: string) => {
     mutationFn: (matchData: Partial<Match>) => updateMatch(matchId, matchData),
     onSuccess: () => {
       if (currentTeam) {
-        queryClient.invalidateQueries({ queryKey: ['matches', currentTeam.id] });
-        queryClient.invalidateQueries({ queryKey: ['match', matchId, currentTeam.id] });
+        queryClient.invalidateQueries({ queryKey: ["matches", currentTeam.id] });
+        queryClient.invalidateQueries({ queryKey: ["match", matchId, currentTeam.id] });
       }
-      
+
       router.push(`/matches/${matchId}`);
       toast({
         title: "Match updated",
-        description: "The match has been updated successfully."
+        description: "The match has been updated successfully.",
       });
     },
     onError: () => {
@@ -117,7 +117,7 @@ export const useEditMatch = (matchId: string) => {
         description: "Failed to update the match. Please try again.",
         variant: "destructive",
       });
-    }
+    },
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -167,19 +167,19 @@ export const useEditMatch = (matchId: string) => {
       teamA: {
         name: sides.A,
         players: teamA,
-        score: bothScores ? teamAScore : undefined
+        score: bothScores ? teamAScore : undefined,
       },
       teamB: {
         name: sides.B,
         players: teamB,
-        score: bothScores ? teamBScore : undefined
+        score: bothScores ? teamBScore : undefined,
       },
       date: date.toISOString(),
       status: status,
       outcome: status === "completed" ? effectiveOutcome : null,
       seasonId: seasonId === "none" ? undefined : seasonId,
       teamId: currentTeam.id,
-      notes: notes || undefined
+      notes: notes || undefined,
     };
 
     updateMatchMutation.mutate(matchData);
@@ -207,6 +207,6 @@ export const useEditMatch = (matchId: string) => {
     togglePlayer,
     randomizeTeams,
     updateMatchMutation,
-    handleSubmit
+    handleSubmit,
   };
 };

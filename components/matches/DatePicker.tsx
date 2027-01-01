@@ -1,10 +1,11 @@
-import { useId } from "react";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
+import { useId } from "react";
+
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Label } from "@/components/ui/label";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
 interface DatePickerProps {
@@ -31,7 +32,7 @@ const DatePicker = ({ date, setDate, label = "Date" }: DatePickerProps) => {
             variant={"outline"}
             className={cn(
               "w-full justify-start text-left font-normal",
-              !date && "text-muted-foreground"
+              !date && "text-muted-foreground",
             )}
           >
             <CalendarIcon className="mr-2 h-4 w-4" />
@@ -47,7 +48,7 @@ const DatePicker = ({ date, setDate, label = "Date" }: DatePickerProps) => {
             autoFocus
             selected={date}
             onSelect={setDate}
-            className={cn("p-3 pointer-events-auto")}
+            className={cn("pointer-events-auto p-3")}
           />
         </PopoverContent>
       </Popover>

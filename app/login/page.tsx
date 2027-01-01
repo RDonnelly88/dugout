@@ -1,11 +1,6 @@
+import { Dices, Handshake, LineChart, Sparkles, Trophy } from "lucide-react";
 import { Suspense } from "react";
-import {
-  Dices,
-  Handshake,
-  LineChart,
-  Sparkles,
-  Trophy,
-} from "lucide-react";
+
 import LoginForm from "@/components/LoginForm";
 
 const FEATURES = [
@@ -52,12 +47,12 @@ export default function LoginPage() {
           <p className="page-kicker">The Dugout</p>
           {/* Held together: at this size the column would otherwise break
               the name of the game at its hyphens. */}
-          <h1 className="page-title mt-3">
+          <h1 className="mt-3 page-title">
             <span className="whitespace-nowrap">Five-a-side,</span> settled.
           </h1>
           <p className="page-subtitle">
-            Keep the results, split the teams fairly, and put an end to the
-            argument about who is actually any good.
+            Keep the results, split the teams fairly, and put an end to the argument about who is
+            actually any good.
           </p>
 
           <ul className="mt-8 space-y-5">
@@ -66,17 +61,15 @@ export default function LoginPage() {
                 <Icon className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
                 <div>
                   <h2 className="font-medium">{title}</h2>
-                  <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">
-                    {body}
-                  </p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
                 </div>
               </li>
             ))}
           </ul>
 
           <p className="mt-8 text-sm text-muted-foreground">
-            Free, and yours. Create a team, invite whoever you play with, and
-            nobody outside it can see a thing.
+            Free, and yours. Create a team, invite whoever you play with, and nobody outside it can
+            see a thing.
           </p>
         </div>
 

@@ -1,26 +1,27 @@
 "use client";
 
-import { format } from "date-fns";
-import Link from "next/link";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { format } from "date-fns";
 import { Calendar, Edit, MapPin, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+import DeleteMatchDialog from "@/components/matches/DeleteMatchDialog";
+import PageHeader from "@/components/PageHeader";
+import ShareImageButton from "@/components/ShareImageButton";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import DeleteMatchDialog from "@/components/matches/DeleteMatchDialog";
+import { useToast } from "@/hooks/use-toast";
+import { useSideNames } from "@/hooks/useSideNames";
 import { deleteMatch } from "@/lib/db";
 import { usePermission } from "@/lib/permission-utils";
-import { useToast } from "@/hooks/use-toast";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import PageHeader from "@/components/PageHeader";
-import ShareImageButton from "@/components/ShareImageButton";
-import { useSideNames } from "@/hooks/useSideNames";
 import { Match } from "@/types";
 
 interface MatchHeaderProps {
@@ -77,7 +78,10 @@ const MatchHeader = ({ match, isCompleted, onEditClick }: MatchHeaderProps) => {
         <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="flex items-center gap-1.5">
             <Calendar className="h-4 w-4 shrink-0" />
-            {format(match.date.includes("T") ? new Date(match.date) : new Date(`${match.date}T12:00:00`), "EEEE d MMMM yyyy")}
+            {format(
+              match.date.includes("T") ? new Date(match.date) : new Date(`${match.date}T12:00:00`),
+              "EEEE d MMMM yyyy",
+            )}
           </span>
           {match.location && (
             <span className="flex items-center gap-1.5">
@@ -125,7 +129,12 @@ const MatchHeader = ({ match, isCompleted, onEditClick }: MatchHeaderProps) => {
           {admin && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon" className="h-9 w-9" aria-label="Change this match">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="h-9 w-9"
+                  aria-label="Change this match"
+                >
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
@@ -136,7 +145,10 @@ const MatchHeader = ({ match, isCompleted, onEditClick }: MatchHeaderProps) => {
                     Edit match
                   </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setDeleting(true)} className="text-loss focus:text-loss">
+                <DropdownMenuItem
+                  onClick={() => setDeleting(true)}
+                  className="text-loss focus:text-loss"
+                >
                   <Trash2 className="mr-2 h-4 w-4" />
                   Delete match
                 </DropdownMenuItem>

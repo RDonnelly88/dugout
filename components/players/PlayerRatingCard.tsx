@@ -1,22 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
 import { ChevronDown, TrendingUp } from "lucide-react";
-import { usePlayerRatings } from "@/hooks/usePlayerRatings";
+import Link from "next/link";
+import { useState } from "react";
+
+import { awayExplanation } from "@/components/ratings/away";
 import RatingHistoryChart from "@/components/ratings/RatingHistoryChart";
 import RatingMakeup from "@/components/ratings/RatingMakeup";
-import { displayRating } from "@/lib/elo";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { usePlayerRatings } from "@/hooks/usePlayerRatings";
 import { ELO } from "@/lib/config";
-import { awayExplanation } from "@/components/ratings/away";
+import { displayRating } from "@/lib/elo";
 import { cn } from "@/lib/utils";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 
 /**
  * A player's rating, with the shape of how it got there.
@@ -82,10 +77,7 @@ export default function PlayerRatingCard({
         )}
 
         <div className="mt-2">
-          <RatingHistoryChart
-            players={[{ playerId, name: playerName, rating }]}
-            height={200}
-          />
+          <RatingHistoryChart players={[{ playerId, name: playerName, rating }]} height={200} />
         </div>
 
         <button
@@ -97,7 +89,10 @@ export default function PlayerRatingCard({
           How {displayRating(rating.rating)} is made up
           <ChevronDown
             aria-hidden
-            className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", makeup && "rotate-180")}
+            className={cn(
+              "h-4 w-4 shrink-0 text-muted-foreground transition-transform",
+              makeup && "rotate-180",
+            )}
           />
         </button>
         {makeup && (
@@ -107,10 +102,7 @@ export default function PlayerRatingCard({
         )}
 
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-          <Link
-            href="/ratings"
-            className="focus-ring text-xs text-accent hover:underline"
-          >
+          <Link href="/ratings" className="focus-ring text-xs text-accent hover:underline">
             See the whole table
           </Link>
           <Link

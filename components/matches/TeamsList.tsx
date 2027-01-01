@@ -1,16 +1,10 @@
 "use client";
 
+import { Users } from "lucide-react";
 import Link from "next/link";
 
-import { Users } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import PlayerAvatar from "@/components/players/PlayerAvatar";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useSideNames } from "@/hooks/useSideNames";
 import { Match, Player } from "@/types";
 
@@ -36,11 +30,7 @@ const TeamsList = ({ match, players, getPlayerName }: TeamsListProps) => {
 
   const byId = new Map(players.map((player) => [player.id, player]));
 
-  const side = (
-    key: "A" | "B",
-    playerIds: string[],
-    tone: { border: string; hover: string }
-  ) => (
+  const side = (key: "A" | "B", playerIds: string[], tone: { border: string; hover: string }) => (
     <Card>
       <CardHeader className="pb-3 sm:pb-3">
         <CardTitle className="flex items-center gap-2">
@@ -53,9 +43,7 @@ const TeamsList = ({ match, players, getPlayerName }: TeamsListProps) => {
       </CardHeader>
       <CardContent>
         {playerIds.length === 0 ? (
-          <p className="py-4 text-center text-sm text-muted-foreground">
-            Nobody on this side.
-          </p>
+          <p className="py-4 text-center text-sm text-muted-foreground">Nobody on this side.</p>
         ) : (
           <ul className="space-y-2">
             {playerIds.map((playerId) => {
@@ -66,11 +54,7 @@ const TeamsList = ({ match, players, getPlayerName }: TeamsListProps) => {
                     href={`/players/${playerId}`}
                     className={`focus-ring flex items-center gap-3 rounded-lg border p-3 transition-colors ${tone.border} ${tone.hover}`}
                   >
-                    <PlayerAvatar
-                      name={name}
-                      image={byId.get(playerId)?.image}
-                      size="sm"
-                    />
+                    <PlayerAvatar name={name} image={byId.get(playerId)?.image} size="sm" />
                     <span className="truncate font-medium">{name}</span>
                   </Link>
                 </li>

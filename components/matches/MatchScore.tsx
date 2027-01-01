@@ -1,16 +1,17 @@
 "use client";
 
+import { UseMutationResult } from "@tanstack/react-query";
 import { Check, Trophy } from "lucide-react";
+
+import RollingNumber from "@/components/RollingNumber";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import Stamp from "@/components/ui/stamp";
-import RollingNumber from "@/components/RollingNumber";
-import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
+import Stamp from "@/components/ui/stamp";
 import { useSideNames } from "@/hooks/useSideNames";
 import { outcomeOf, type Outcome } from "@/lib/match-result";
+import { cn } from "@/lib/utils";
 import { Match } from "@/types";
-import { UseMutationResult } from "@tanstack/react-query";
 
 interface MatchScoreProps {
   match: Match;
@@ -56,8 +57,7 @@ const MatchScore = ({
   if (isCompleted && !isEditing) {
     const settled = outcomeOf(match);
     const hasScore =
-      typeof match.teamA?.score === "number" &&
-      typeof match.teamB?.score === "number";
+      typeof match.teamA?.score === "number" && typeof match.teamB?.score === "number";
 
     // A function rather than a component: declared in here, a component would
     // be a new type every render and remount the board, re-rolling the score.
@@ -68,7 +68,7 @@ const MatchScore = ({
           <h3
             className={cn(
               "max-w-full truncate rounded-full px-4 py-1 text-lg font-bold md:text-xl",
-              won && "bg-win/10 text-win glow-win"
+              won && "bg-win/10 text-win glow-win",
             )}
           >
             {nameFor(which)}
@@ -78,7 +78,7 @@ const MatchScore = ({
               value={which === "a" ? match.teamA.score! : match.teamB.score!}
               className={cn(
                 "scoreboard text-7xl md:text-8xl",
-                settled !== "draw" && !won && "text-muted-foreground"
+                settled !== "draw" && !won && "text-muted-foreground",
               )}
             />
           )}
@@ -87,12 +87,12 @@ const MatchScore = ({
     };
 
     return (
-      <div className="grain bezel relative mb-4 overflow-hidden rounded-xl bg-surface-2/40 px-4 pb-6 pt-14 text-center md:pt-8">
+      <div className="relative mb-4 overflow-hidden rounded-xl bg-surface-2/40 grain px-4 pt-14 pb-6 text-center bezel md:pt-8">
         {/* The whistle has gone. Said again in words below, for anyone the
             stamp is hidden from. */}
         <Stamp
           ink={settled === "draw" ? "draw" : "win"}
-          className="absolute right-3 top-3 text-xs md:right-5 md:top-4"
+          className="absolute top-3 right-3 text-xs md:top-4 md:right-5"
         >
           Full time
         </Stamp>
@@ -102,7 +102,9 @@ const MatchScore = ({
           <span
             className={cn(
               "text-muted-foreground",
-              hasScore ? "scoreboard self-center pt-10 text-5xl md:text-6xl" : "self-center text-2xl"
+              hasScore
+                ? "self-center pt-10 scoreboard text-5xl md:text-6xl"
+                : "self-center text-2xl",
             )}
           >
             {hasScore ? "–" : "v"}
@@ -125,8 +127,7 @@ const MatchScore = ({
   }
 
   if (isEditing) {
-    const scored =
-      teamAScore !== undefined && teamBScore !== undefined;
+    const scored = teamAScore !== undefined && teamBScore !== undefined;
 
     const options: { key: Outcome; label: string }[] = [
       { key: "a", label: `${sides.A} won` },
@@ -136,7 +137,7 @@ const MatchScore = ({
 
     return (
       <div className="mb-4 rounded-xl bg-surface-2/40 p-6">
-        <h3 className="section-title mb-4 text-center">How did it go?</h3>
+        <h3 className="mb-4 text-center section-title">How did it go?</h3>
 
         <fieldset className="grid gap-2 sm:grid-cols-3">
           <legend className="sr-only">The result</legend>
@@ -175,7 +176,7 @@ const MatchScore = ({
                 value={teamAScore ?? ""}
                 onChange={(e) =>
                   onScoreChange.teamA(
-                    e.target.value === "" ? undefined : parseInt(e.target.value, 10)
+                    e.target.value === "" ? undefined : parseInt(e.target.value, 10),
                   )
                 }
                 className="tabular mt-1 text-center text-lg font-bold"
@@ -194,7 +195,7 @@ const MatchScore = ({
                 value={teamBScore ?? ""}
                 onChange={(e) =>
                   onScoreChange.teamB(
-                    e.target.value === "" ? undefined : parseInt(e.target.value, 10)
+                    e.target.value === "" ? undefined : parseInt(e.target.value, 10),
                   )
                 }
                 className="tabular mt-1 text-center text-lg font-bold"
@@ -202,9 +203,7 @@ const MatchScore = ({
             </div>
           </div>
           <p className="mt-2 text-center text-xs text-muted-foreground">
-            {scored
-              ? "The score sets the result."
-              : "Leave it blank and the result still counts."}
+            {scored ? "The score sets the result." : "Leave it blank and the result still counts."}
           </p>
         </div>
 

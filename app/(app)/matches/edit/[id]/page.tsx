@@ -1,28 +1,28 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
+import { ArrowLeft } from "lucide-react";
 import { useRouter, useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { useQuery } from "@tanstack/react-query";
-import { getPlayers } from "@/lib/db";
+import DatePicker from "@/components/matches/DatePicker";
+import MatchStakes from "@/components/matches/MatchStakes";
+import SeasonSelect from "@/components/matches/SeasonSelect";
+import TeamRandomizer from "@/components/matches/TeamRandomizer";
+import TeamSelection from "@/components/matches/TeamSelection";
+import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { ArrowLeft } from "lucide-react";
-import TeamSelection from "@/components/matches/TeamSelection";
-import TeamRandomizer from "@/components/matches/TeamRandomizer";
-import MatchStakes from "@/components/matches/MatchStakes";
-import DatePicker from "@/components/matches/DatePicker";
-import SeasonSelect from "@/components/matches/SeasonSelect";
-import { useEditMatch } from "@/hooks/useEditMatch";
-import { usePermission } from "@/lib/permission-utils";
-import { useToast } from "@/hooks/use-toast";
+import { Textarea } from "@/components/ui/textarea";
 import { useTeam } from "@/contexts/TeamContext";
+import { useToast } from "@/hooks/use-toast";
+import { useEditMatch } from "@/hooks/useEditMatch";
 import { useSideNames } from "@/hooks/useSideNames";
-import PageHeader from "@/components/PageHeader";
+import { getPlayers } from "@/lib/db";
+import { usePermission } from "@/lib/permission-utils";
 
 const EditMatch = () => {
   const sides = useSideNames();
@@ -31,13 +31,13 @@ const EditMatch = () => {
   const router = useRouter();
   const { toast } = useToast();
   const { currentTeam } = useTeam();
-  
-  const { 
+
+  const {
     match,
     isLoading: isLoadingMatch,
-    teamA, 
-    teamB, 
-    date, 
+    teamA,
+    teamB,
+    date,
     seasonId,
     setOutcome,
     effectiveOutcome,
@@ -51,12 +51,12 @@ const EditMatch = () => {
     setTeamBScore,
     setStatus,
     setNotes,
-    togglePlayer, 
+    togglePlayer,
     randomizeTeams,
-    updateMatchMutation, 
-    handleSubmit 
+    updateMatchMutation,
+    handleSubmit,
   } = useEditMatch(id!);
-  
+
   const [selectedPlayers, setSelectedPlayers] = useState<string[]>([]);
 
   useEffect(() => {
@@ -74,17 +74,17 @@ const EditMatch = () => {
   }, [ready, canManage, router, toast]);
 
   const { data: players = [] } = useQuery({
-    queryKey: ['players', currentTeam?.id],
+    queryKey: ["players", currentTeam?.id],
     queryFn: getPlayers,
     enabled: ready && canManage(),
     select: (data) => {
       if (currentTeam) {
-        return data.filter(player => player.teamId === currentTeam.id);
+        return data.filter((player) => player.teamId === currentTeam.id);
       }
       return data;
-    }
+    },
   });
-  
+
   // Initialize selected players
   useEffect(() => {
     if (match) {
@@ -100,13 +100,13 @@ const EditMatch = () => {
   if (isLoadingMatch) {
     return (
       <div className="page-container">
-        <div className="flex items-center gap-2 mb-6">
+        <div className="mb-6 flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => router.back()}>
-            <ArrowLeft className="h-4 w-4 mr-1" />
+            <ArrowLeft className="mr-1 h-4 w-4" />
             Back
           </Button>
         </div>
-        <div className="sheen rounded-xl h-[600px]"></div>
+        <div className="sheen h-[600px] rounded-xl"></div>
       </div>
     );
   }
@@ -114,15 +114,17 @@ const EditMatch = () => {
   if (!match) {
     return (
       <div className="page-container">
-        <div className="flex items-center gap-2 mb-6">
+        <div className="mb-6 flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => router.back()}>
-            <ArrowLeft className="h-4 w-4 mr-1" />
+            <ArrowLeft className="mr-1 h-4 w-4" />
             Back
           </Button>
         </div>
         <div className="p-6 text-center">
           <h2 className="text-xl font-medium">Match not found</h2>
-          <p className="text-muted-foreground mt-2">The match you're trying to edit doesn't exist.</p>
+          <p className="mt-2 text-muted-foreground">
+            The match you're trying to edit doesn't exist.
+          </p>
         </div>
       </div>
     );
@@ -130,9 +132,9 @@ const EditMatch = () => {
 
   return (
     <div className="page-container animate-slide-up">
-      <div className="flex items-center gap-2 mb-6">
+      <div className="mb-6 flex items-center gap-2">
         <Button variant="ghost" size="sm" onClick={() => router.back()}>
-          <ArrowLeft className="h-4 w-4 mr-1" />
+          <ArrowLeft className="mr-1 h-4 w-4" />
           Back
         </Button>
       </div>
@@ -142,17 +144,17 @@ const EditMatch = () => {
       <Card className="neo-glassmorphism border-accent/30 shadow-accent/10">
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-8">
-            <div className="bg-card/50 rounded-xl overflow-hidden shadow-lg border border-accent/30 p-4">
-              <TeamRandomizer 
-                players={players} 
+            <div className="overflow-hidden rounded-xl border border-accent/30 bg-card/50 p-4 shadow-lg">
+              <TeamRandomizer
+                players={players}
                 onRandomize={randomizeTeams}
                 onSelectionChange={handlePlayerSelectionChange}
                 disabled={updateMatchMutation.isPending}
               />
             </div>
-            
+
             <div className="match-teams-container">
-              <TeamSelection 
+              <TeamSelection
                 teamA={teamA}
                 teamB={teamB}
                 players={players}
@@ -167,7 +169,7 @@ const EditMatch = () => {
               <MatchStakes teamA={teamA} teamB={teamB} players={players} />
             )}
 
-            <div className="space-y-6 bg-card/50 rounded-xl p-6 border border-accent/30">
+            <div className="space-y-6 rounded-xl border border-accent/30 bg-card/50 p-6">
               <div className="flex items-center justify-between">
                 <Label htmlFor="match-completed" className="text-base font-semibold">
                   Match Completed
@@ -188,11 +190,11 @@ const EditMatch = () => {
                       somebody who remembered it 6–4. */}
                   <fieldset className="grid gap-2 sm:grid-cols-3">
                     <legend className="sr-only">Who won</legend>
-                    {([
+                    {[
                       { key: "a" as const, label: `${sides.A} won` },
                       { key: "draw" as const, label: "Draw" },
                       { key: "b" as const, label: `${sides.B} won` },
-                    ]).map(({ key, label }) => (
+                    ].map(({ key, label }) => (
                       <button
                         key={key}
                         type="button"
@@ -220,7 +222,7 @@ const EditMatch = () => {
                         value={teamAScore ?? ""}
                         onChange={(e) =>
                           setTeamAScore(
-                            e.target.value === "" ? undefined : parseInt(e.target.value, 10)
+                            e.target.value === "" ? undefined : parseInt(e.target.value, 10),
                           )
                         }
                         className="tabular mt-1"
@@ -236,7 +238,7 @@ const EditMatch = () => {
                         value={teamBScore ?? ""}
                         onChange={(e) =>
                           setTeamBScore(
-                            e.target.value === "" ? undefined : parseInt(e.target.value, 10)
+                            e.target.value === "" ? undefined : parseInt(e.target.value, 10),
                           )
                         }
                         className="tabular mt-1"
@@ -244,8 +246,8 @@ const EditMatch = () => {
                     </div>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Leave the score blank and the result still counts. Fill both
-                    in and the score decides it.
+                    Leave the score blank and the result still counts. Fill both in and the score
+                    decides it.
                   </p>
                 </div>
               )}
@@ -253,10 +255,7 @@ const EditMatch = () => {
 
             <div className="flex gap-4">
               <DatePicker date={date} setDate={setDate} />
-              <SeasonSelect 
-                value={seasonId} 
-                onChange={setSeasonId}
-              />
+              <SeasonSelect value={seasonId} onChange={setSeasonId} />
             </div>
 
             <div className="space-y-2">
@@ -271,9 +270,9 @@ const EditMatch = () => {
               />
             </div>
 
-            <Button 
-              type="submit" 
-              className="w-full btn-gradient"
+            <Button
+              type="submit"
+              className="btn-gradient w-full"
               disabled={updateMatchMutation.isPending}
             >
               {updateMatchMutation.isPending ? "Updating..." : "Update Match"}

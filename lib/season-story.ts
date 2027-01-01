@@ -1,5 +1,6 @@
-import { outcomeOf, type Outcome } from "./match-result";
 import type { Match } from "@/types";
+
+import { outcomeOf, type Outcome } from "./match-result";
 
 export interface StoryNight {
   matchId: string;
@@ -34,7 +35,7 @@ export function seasonNights(
     finished: boolean;
     /** Each night's story by match id, for the nights between. */
     stories?: Map<string, string[]>;
-  }
+  },
 ): StoryNight[] {
   const played = season
     .filter((m) => outcomeOf(m) !== null)
@@ -50,7 +51,7 @@ export function seasonNights(
   add(played[0], "Opening night");
   add(
     played.find((m) => m.id === upsetMatchId),
-    "Result of the season"
+    "Result of the season",
   );
   add(played.at(-1), finished ? "Final night" : "Latest night");
 

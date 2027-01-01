@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { computeRatings } from "@/lib/elo";
+
 import { ELO } from "@/lib/config";
+import { computeRatings } from "@/lib/elo";
 import { matchStakes } from "@/lib/stakes";
 import type { Match } from "@/types";
 
@@ -42,8 +43,18 @@ describe("matchStakes", () => {
       const after = computeRatings([...history, match(teamA, teamB, score[0], score[1])]);
       for (const stake of stakes.players) {
         // The first side's result is the second side's opposite.
-        const theirs = stake.side === "a" ? result : result === "win" ? "loss" : result === "loss" ? "win" : "draw";
-        expect(after.get(stake.playerId)!.rating - stake.rating).toBeCloseTo(stake.change[theirs], 9);
+        const theirs =
+          stake.side === "a"
+            ? result
+            : result === "win"
+              ? "loss"
+              : result === "loss"
+                ? "win"
+                : "draw";
+        expect(after.get(stake.playerId)!.rating - stake.rating).toBeCloseTo(
+          stake.change[theirs],
+          9,
+        );
       }
     }
   });

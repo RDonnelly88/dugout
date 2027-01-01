@@ -31,12 +31,12 @@ Each player carries a hidden strength that only weights the scorelines, so the
 table settles into an order rather than everyone converging on half their
 games. Nothing stores it and the app never sees it.
 
-| Service | URL |
-|---|---|
-| API | http://127.0.0.1:54331 |
-| Postgres | `postgresql://postgres:postgres@127.0.0.1:54332/postgres` |
-| Studio | http://127.0.0.1:54333 |
-| Mail catcher | http://127.0.0.1:54334 |
+| Service      | URL                                                       |
+| ------------ | --------------------------------------------------------- |
+| API          | http://127.0.0.1:54331                                    |
+| Postgres     | `postgresql://postgres:postgres@127.0.0.1:54332/postgres` |
+| Studio       | http://127.0.0.1:54333                                    |
+| Mail catcher | http://127.0.0.1:54334                                    |
 
 Those are shifted off the CLI's defaults in `supabase/config.toml` so this
 stack can run alongside another local Supabase project. On the defaults the
@@ -68,14 +68,14 @@ CI runs the same four plus a build. Run `npm run build` yourself if you've
 touched routes, `proxy.ts`, or anything else Next resolves at build time —
 several classes of error only appear there.
 
-| Command | What it does |
-|---|---|
-| `npm run typecheck` | `tsc --noEmit`, strict |
-| `npm run lint` | oxlint |
-| `npm run knip` | unused files, exports and dependencies |
-| `npm run test` | vitest, over the pure logic in `lib/` |
-| `npm run build` | production build, including route collection |
-| `npm run types:db` | regenerate `lib/database.types.ts` from the linked project |
+| Command             | What it does                                               |
+| ------------------- | ---------------------------------------------------------- |
+| `npm run typecheck` | `tsc --noEmit`, strict                                     |
+| `npm run lint`      | oxlint                                                     |
+| `npm run knip`      | unused files, exports and dependencies                     |
+| `npm run test`      | vitest, over the pure logic in `lib/`                      |
+| `npm run build`     | production build, including route collection               |
+| `npm run types:db`  | regenerate `lib/database.types.ts` from the linked project |
 
 Lint currently reports warnings but no errors — unused imports and missing
 effect dependencies inherited from the generated code. They don't fail the

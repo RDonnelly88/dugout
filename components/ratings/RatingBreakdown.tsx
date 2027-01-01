@@ -1,10 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { displayRating, type PlayerRating } from "@/lib/elo";
+
 import PlayerAvatar from "@/components/players/PlayerAvatar";
 import RatingMakeup from "@/components/ratings/RatingMakeup";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { displayRating, type PlayerRating } from "@/lib/elo";
 import type { Player } from "@/types";
 
 /**
@@ -27,7 +34,7 @@ export default function RatingBreakdown({
       players
         .filter((p) => (ratings.get(p.id)?.games ?? 0) > 0)
         .sort((a, b) => ratings.get(b.id)!.rating - ratings.get(a.id)!.rating),
-    [players, ratings]
+    [players, ratings],
   );
   const [picked, setPicked] = useState<string | null>(null);
 
@@ -62,9 +69,9 @@ export default function RatingBreakdown({
 
       <p className="text-muted-foreground">
         {first} is on{" "}
-        <span className="font-medium text-foreground tabular">{displayRating(rating.rating)}</span>.
-        Every game of theirs is worth something fixed on the night it was played, and a little
-        less with each match since, however long ago. Here is all of it added up.
+        <span className="tabular font-medium text-foreground">{displayRating(rating.rating)}</span>.
+        Every game of theirs is worth something fixed on the night it was played, and a little less
+        with each match since, however long ago. Here is all of it added up.
       </p>
 
       <RatingMakeup key={player.id} rating={rating} name={player.name} />

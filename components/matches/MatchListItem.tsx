@@ -1,20 +1,16 @@
-import React from "react";
-import Link from "next/link";
 import { format, parseISO } from "date-fns";
 import { ChevronRight } from "lucide-react";
-import { Match } from "@/types";
+import Link from "next/link";
+import React from "react";
+
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { usePlayerNames } from "@/hooks/usePlayerNames";
 import { useSideNames } from "@/hooks/useSideNames";
-import { outcomeOf } from "@/lib/match-result";
 import { displayRating } from "@/lib/elo";
 import type { SideSwing } from "@/lib/match-impact";
+import { outcomeOf } from "@/lib/match-result";
 import { cn } from "@/lib/utils";
-import { usePlayerNames } from "@/hooks/usePlayerNames";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Match } from "@/types";
 
 interface MatchListItemProps {
   match: Match;
@@ -48,9 +44,7 @@ function Swing({ side }: { side: SideSwing }) {
     <span className="tabular mt-0.5 flex items-center gap-1 text-[11px] text-muted-foreground">
       {displayRating(side.before)}
       <span
-        className={
-          change > 0 ? "text-win" : change < 0 ? "text-loss" : "text-muted-foreground"
-        }
+        className={change > 0 ? "text-win" : change < 0 ? "text-loss" : "text-muted-foreground"}
       >
         {change > 0 ? "+" : change < 0 ? "−" : "±"}
         {Math.abs(change)}
@@ -87,7 +81,7 @@ function Lineup({
               // Two lines on a phone, where one holds barely two names; one line
               // from there up, where it holds the lot.
               "line-clamp-2 w-full text-[11px] leading-tight text-muted-foreground sm:line-clamp-1",
-              align === "end" ? "text-right" : "text-left"
+              align === "end" ? "text-right" : "text-left",
             )}
           >
             {playerIds.map(shortName).join(", ")}
@@ -115,11 +109,7 @@ function matchDate(value: string): Date {
  * browser could not render the page in one piece — a list is for scanning, and
  * the detail is a tap away.
  */
-const MatchListItem = ({
-  match,
-  swing,
-  viewpoint,
-}: MatchListItemProps) => {
+const MatchListItem = ({ match, swing, viewpoint }: MatchListItemProps) => {
   const sides = useSideNames();
   // A result is a result whether or not anyone wrote the score down.
   const winner = outcomeOf(match);
@@ -149,7 +139,7 @@ const MatchListItem = ({
         href={`/matches/${match.id}`}
         className={cn(
           "focus-ring flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 transition-colors hover:border-border-strong sm:gap-4 sm:px-4",
-          result && ["border-l-4", RESULT_STYLE[result].row]
+          result && ["border-l-4", RESULT_STYLE[result].row],
         )}
       >
         <time
@@ -165,7 +155,7 @@ const MatchListItem = ({
               className={cn(
                 "w-full truncate text-right text-sm sm:text-base",
                 left.strong ? "font-semibold" : "text-muted-foreground",
-                result && RESULT_STYLE[result].name
+                result && RESULT_STYLE[result].name,
               )}
             >
               {left.name}
@@ -177,7 +167,7 @@ const MatchListItem = ({
           {/* Who won, not what it finished. Most results carry no score at
               all, and the ones that do were rarely the point — the list is for
               scanning who beat whom. The score is on the match itself. */}
-          <span className="shrink-0 text-xs uppercase tracking-wider text-muted-foreground">
+          <span className="shrink-0 text-xs tracking-wider text-muted-foreground uppercase">
             {verb}
           </span>
 
@@ -196,7 +186,7 @@ const MatchListItem = ({
           <span
             className={cn(
               "shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold capitalize",
-              RESULT_STYLE[result].pill
+              RESULT_STYLE[result].pill,
             )}
           >
             <span className="sm:hidden">{RESULT_LETTER[result]}</span>
@@ -205,14 +195,11 @@ const MatchListItem = ({
         ) : winner === "draw" ? (
           <span className="hidden shrink-0 text-xs text-draw sm:block">Draw</span>
         ) : !played ? (
-          <span className="hidden shrink-0 text-xs text-muted-foreground sm:block">
-            Not played
-          </span>
+          <span className="hidden shrink-0 text-xs text-muted-foreground sm:block">Not played</span>
         ) : null}
 
         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
       </Link>
-
     </li>
   );
 };

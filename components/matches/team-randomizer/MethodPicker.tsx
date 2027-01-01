@@ -1,10 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { Dices, Hand, ListOrdered, Scale } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+
 import type { Split } from "@/lib/team-balance";
-import type { PickMethod } from "./pick-method";
 import type { Player } from "@/types";
+
+import type { PickMethod } from "./pick-method";
 
 function eloGap(difference: number): string {
   if (difference < 0.05) return "dead even";
@@ -113,9 +115,7 @@ export default function MethodPicker({
             <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
               {blurb}
             </span>
-            {split && gap && (
-              <span className="eyebrow mt-2 block">{gap(split.difference)}</span>
-            )}
+            {split && gap && <span className="eyebrow mt-2 block">{gap(split.difference)}</span>}
           </motion.button>
         );
       })}

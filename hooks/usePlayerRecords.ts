@@ -1,7 +1,8 @@
-import { useCallback, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getPlayerRecords, emptyRecord } from "@/lib/player-stats";
+import { useCallback, useMemo } from "react";
+
 import { useTeam } from "@/contexts/TeamContext";
+import { getPlayerRecords, emptyRecord } from "@/lib/player-stats";
 import type { PlayerRecord } from "@/types";
 
 /**
@@ -25,14 +26,13 @@ export const usePlayerRecords = () => {
 
   const byId = useMemo(
     () => new Map<string, PlayerRecord>(data.map((r) => [r.playerId, r])),
-    [data]
+    [data],
   );
 
   const recordFor = useCallback(
     /** Never undefined: an unplayed player is a record of zeroes. */
-    (playerId: string, playerName = "") =>
-      byId.get(playerId) ?? emptyRecord(playerId, playerName),
-    [byId]
+    (playerId: string, playerName = "") => byId.get(playerId) ?? emptyRecord(playerId, playerName),
+    [byId],
   );
 
   return { records: data, byId, recordFor, isLoading };

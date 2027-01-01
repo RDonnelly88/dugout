@@ -24,10 +24,7 @@ export interface PodiumPlace {
  * first there is genuinely no second, and inventing one would contradict the
  * league table on the season's own page.
  */
-export function podium(
-  champions: SeasonChampion[],
-  places: number = 3
-): PodiumPlace[] {
+export function podium(champions: SeasonChampion[], places: number = 3): PodiumPlace[] {
   const byRank = new Map<number, SeasonChampion[]>();
 
   for (const champion of champions) {

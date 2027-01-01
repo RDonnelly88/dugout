@@ -38,10 +38,7 @@ export interface Sortable {
  * sorts last rather than as nought: a player with no games has not been
  * measured, which is a different thing from having been measured badly.
  */
-export function orderPlayers<T extends Sortable>(
-  players: T[],
-  sort: PlayerSort
-): T[] {
+export function orderPlayers<T extends Sortable>(players: T[], sort: PlayerSort): T[] {
   const byName = (a: T, b: T) => a.name.localeCompare(b.name);
 
   return [...players].sort((a, b) => {

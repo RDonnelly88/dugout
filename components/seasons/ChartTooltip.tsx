@@ -1,5 +1,7 @@
 import React from "react";
+
 import PlayerAvatar from "@/components/players/PlayerAvatar";
+
 import type { ChartLine } from "./PositionLineChart";
 
 interface ChartTooltipProps {
@@ -36,11 +38,15 @@ const ChartTooltip: React.FC<ChartTooltipProps> = ({ active, payload, label, lin
                 className="h-2 w-2 shrink-0 rounded-full"
                 style={{ backgroundColor: line.colour }}
               />
-              <PlayerAvatar name={line.player?.name ?? "Unknown"} image={line.player?.image} size="xs" />
+              <PlayerAvatar
+                name={line.player?.name ?? "Unknown"}
+                image={line.player?.image}
+                size="xs"
+              />
               <span className="font-medium">{line.player?.name ?? "Unknown"}</span>
               <span className="tabular ml-auto pl-3 text-muted-foreground">#{position}</span>
             </li>
-          ) : null
+          ) : null,
         )}
       </ul>
     </div>

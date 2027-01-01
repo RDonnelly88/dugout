@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { initials, shareCard } from "@/lib/share-card";
 import type { Match, RecentResult } from "@/types";
 
@@ -36,7 +37,7 @@ describe("shareCard", () => {
         teamB: { name: "No bibs", players: ["p2"], score: 4 },
       }),
       sides,
-      nameOf
+      nameOf,
     )!;
 
     expect(card.headline).toBe("No bibs win 4–1");
@@ -49,7 +50,7 @@ describe("shareCard", () => {
         teamB: { name: "No bibs", players: ["p2"] },
       }),
       sides,
-      nameOf
+      nameOf,
     )!;
 
     expect(card.headline).toBe("Bibs win it");
@@ -64,7 +65,7 @@ describe("shareCard", () => {
         teamB: { name: "No bibs", players: ["p2"], score: 2 },
       }),
       sides,
-      nameOf
+      nameOf,
     )!;
 
     expect(card.headline).toBe("Honours even, 2–2");
@@ -103,7 +104,7 @@ describe("shareCard", () => {
 
   it("carries the pitch when there is one", () => {
     expect(shareCard(match({ location: "Powerleague" }), sides, nameOf)!.location).toBe(
-      "Powerleague"
+      "Powerleague",
     );
     expect(shareCard(match({ location: "" }), sides, nameOf)!.location).toBeUndefined();
   });
@@ -134,7 +135,7 @@ describe("the blurb", () => {
         teamB: { name: "No bibs", players: ["p2"], score: b },
       }),
       sides,
-      nameOf
+      nameOf,
     )!.blurb;
 
   it("says how it felt rather than repeating the score", () => {
@@ -156,7 +157,7 @@ describe("the blurb", () => {
         teamB: { name: "No bibs", players: ["p2"] },
       }),
       sides,
-      nameOf
+      nameOf,
     )!;
 
     expect(card.blurb).toBe("Bibs win it");
@@ -204,7 +205,7 @@ describe("what the night was worth", () => {
 
     expect(card.story).toContain("An upset: the winners had a 30% chance");
     expect(shareCard(match(), sides, nameOf)!.story).toEqual(
-      expect.not.arrayContaining(["An upset: the winners had a 30% chance"])
+      expect.not.arrayContaining(["An upset: the winners had a 30% chance"]),
     );
   });
 });
@@ -252,9 +253,7 @@ describe("the tables under the result", () => {
 
   it("carries the season's own name over its table", () => {
     const card = shareCard(match(), sides, nameOf, {
-      standings: [
-        { playerId: "p1", name: "Ross Donnelly", points: 26, played: 11, wins: 8 },
-      ],
+      standings: [{ playerId: "p1", name: "Ross Donnelly", points: 26, played: 11, wins: 8 }],
       seasonName: "Winter 2026",
     })!;
 
@@ -387,11 +386,7 @@ describe("the tables under the result", () => {
 
     const card = shareCard(match(), sides, nameOf, { standings: jumbled })!;
 
-    expect(card.standings.map((row) => row.name)).toEqual([
-      "Chris",
-      "Ross Donnelly",
-      "Sam",
-    ]);
+    expect(card.standings.map((row) => row.name)).toEqual(["Chris", "Ross Donnelly", "Sam"]);
     expect(card.a.players[0].rank).toBe(2);
   });
 });
@@ -480,4 +475,3 @@ describe("the odds and the squad as it is", () => {
     ]);
   });
 });
-

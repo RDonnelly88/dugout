@@ -1,23 +1,33 @@
 "use client";
 
-import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import {
+  ArrowRight,
+  CloudRain,
+  Flame,
+  Shield,
+  Sparkles,
+  TrendingUp,
+  Users,
+  Zap,
+} from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { ArrowRight, CloudRain, Flame, Shield, Sparkles, TrendingUp, Users, Zap } from "lucide-react";
-import { seasonWrap } from "@/lib/season-wrap";
-import { seasonNights } from "@/lib/season-story";
-import { matchStory, nightContext } from "@/lib/match-story";
-import { outcomeOf } from "@/lib/match-result";
-import { displayRating } from "@/lib/elo";
-import { getMatches } from "@/lib/db";
-import { useTeam } from "@/contexts/TeamContext";
-import { usePointValues } from "@/hooks/usePointValues";
-import { ppg } from "@/lib/measure";
+import { useMemo } from "react";
+
 import PlayerAvatar from "@/components/players/PlayerAvatar";
-import Stamp from "@/components/ui/stamp";
 import SeasonNights from "@/components/seasons/SeasonNights";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Stamp from "@/components/ui/stamp";
+import { useTeam } from "@/contexts/TeamContext";
+import { usePointValues } from "@/hooks/usePointValues";
+import { getMatches } from "@/lib/db";
+import { displayRating } from "@/lib/elo";
+import { outcomeOf } from "@/lib/match-result";
+import { matchStory, nightContext } from "@/lib/match-story";
+import { ppg } from "@/lib/measure";
+import { seasonNights } from "@/lib/season-story";
+import { seasonWrap } from "@/lib/season-wrap";
 import type { Match, Player } from "@/types";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -85,13 +95,7 @@ function Award({
   );
 }
 
-function Named({
-  player,
-  detail,
-}: {
-  player: Player | undefined;
-  detail: React.ReactNode;
-}) {
+function Named({ player, detail }: { player: Player | undefined; detail: React.ReactNode }) {
   return (
     <div className="flex items-center gap-2">
       <PlayerAvatar name={player?.name ?? "Unknown"} image={player?.image} size="sm" />
@@ -139,10 +143,7 @@ export default function SeasonWrap({
 
   const values = usePointValues();
   const wrap = useMemo(() => seasonWrap(history, season, values), [history, season, values]);
-  const byId = useMemo(
-    () => new Map(players.map((player) => [player.id, player])),
-    [players]
-  );
+  const byId = useMemo(() => new Map(players.map((player) => [player.id, player])), [players]);
   // Each night told as the share card told it at the time: the runs, the
   // milestones, the new names at the top. A few lines a night, so the season
   // reads as a diary rather than a list of everything.
@@ -163,14 +164,14 @@ export default function SeasonWrap({
           lines: NIGHT_LINES,
           // A run when it starts and at every five, not every week it grows.
           worth: (n) => n === RUN_STARTS || n % 5 === 0,
-        })
+        }),
       );
     }
     return told;
   }, [season, history, values, byId]);
   const nights = useMemo(
     () => seasonNights(season, { upsetMatchId: wrap.upset?.matchId, finished, stories }),
-    [season, wrap.upset?.matchId, finished, stories]
+    [season, wrap.upset?.matchId, finished, stories],
   );
 
   const awards = [
@@ -182,7 +183,7 @@ export default function SeasonWrap({
         <Named
           player={byId.get(wrap.climber.playerId)}
           detail={`Up ${Math.round(wrap.climber.change)} across the season, ${displayRating(
-            wrap.climber.from
+            wrap.climber.from,
           )} to ${displayRating(wrap.climber.to)}`}
         />
       ),
@@ -240,13 +241,12 @@ export default function SeasonWrap({
           </div>
           <div className="min-w-0">
             <p className="truncate font-semibold">
-              {wrap.partnership.playerIds
-                .map((id) => byId.get(id)?.name ?? "Unknown")
-                .join(" & ")}
+              {wrap.partnership.playerIds.map((id) => byId.get(id)?.name ?? "Unknown").join(" & ")}
             </p>
             <p className="text-xs text-muted-foreground">
               {wrap.partnership.wins}W {wrap.partnership.draws}D {wrap.partnership.losses}L in{" "}
-              {wrap.partnership.played} games together · {ppg(wrap.partnership.pointsPerGame)} pts a game
+              {wrap.partnership.played} games together · {ppg(wrap.partnership.pointsPerGame)} pts a
+              game
             </p>
           </div>
         </div>
@@ -260,7 +260,7 @@ export default function SeasonWrap({
         <Named
           player={byId.get(wrap.everPresent.playerId)}
           detail={`${wrap.everPresent.played} of ${wrap.matches} nights, ${pct(
-            wrap.everPresent.share
+            wrap.everPresent.share,
           )}`}
         />
       ),
@@ -292,13 +292,12 @@ export default function SeasonWrap({
             {wrap.upset.expected < 0.5 ? (
               <>
                 {wrap.upset.drawn ? "Held" : "Beat"} a side the table gave them{" "}
-                <span className="tabular">{pct(wrap.upset.expected)}</span>{" "}
-                against
+                <span className="tabular">{pct(wrap.upset.expected)}</span> against
               </>
             ) : (
               <>
-                The closest the table came to being wrong, and it still had
-                them at <span className="tabular">{pct(wrap.upset.expected)}</span>
+                The closest the table came to being wrong, and it still had them at{" "}
+                <span className="tabular">{pct(wrap.upset.expected)}</span>
               </>
             )}
           </p>
@@ -323,7 +322,7 @@ export default function SeasonWrap({
 
   return (
     // Printed, like the programme a club would hand out at the last game.
-    <Card className="grain overflow-hidden">
+    <Card className="overflow-hidden grain">
       <CardHeader>
         <p className="eyebrow">
           Season review · {wrap.matches} {wrap.matches === 1 ? "night" : "nights"}

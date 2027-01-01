@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useIsSmallScreen } from "@/hooks/useIsSmallScreen";
+
 import {
   Drawer,
   DrawerContent,
@@ -18,6 +18,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { useIsSmallScreen } from "@/hooks/useIsSmallScreen";
 
 /**
  * A panel of extra reading, arriving the way the device expects.

@@ -28,8 +28,14 @@ export interface WaterfallScale {
 function waterfallSteps({ gained, cost, all }: Summary, rating: number) {
   const steps: Step[] = [
     { label: "Everybody starts on", level: ELO.start },
-    { label: `The ${gained.games} ${gained.games === 1 ? "game" : "games"} that gained points, on the night`, delta: gained.night },
-    { label: `The ${cost.games} ${cost.games === 1 ? "game" : "games"} that cost points, on the night`, delta: cost.night },
+    {
+      label: `The ${gained.games} ${gained.games === 1 ? "game" : "games"} that gained points, on the night`,
+      delta: gained.night,
+    },
+    {
+      label: `The ${cost.games} ${cost.games === 1 ? "game" : "games"} that cost points, on the night`,
+      delta: cost.night,
+    },
     { label: "Faded off what was gained since", delta: gained.faded },
     { label: "Faded off what was lost since, given back", delta: cost.faded },
     { label: "Rating today", level: rating },
@@ -86,7 +92,7 @@ export default function RatingWaterfall({
   const x = (value: number) => ((value - (low - pad)) / span) * 100;
 
   return (
-    <div className="space-y-1.5 rounded-xl border border-border bg-surface-2/40 p-3 tabular">
+    <div className="tabular space-y-1.5 rounded-xl border border-border bg-surface-2/40 p-3">
       {drawn.map((step) => {
         const level = step.level !== undefined;
         const up = step.to >= step.from;
@@ -95,7 +101,12 @@ export default function RatingWaterfall({
             key={step.label}
             className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_3.25rem] items-center gap-2 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_3.5rem]"
           >
-            <span className={cn("text-xs leading-tight", level ? "font-semibold" : "text-muted-foreground")}>
+            <span
+              className={cn(
+                "text-xs leading-tight",
+                level ? "font-semibold" : "text-muted-foreground",
+              )}
+            >
               {step.label}
             </span>
             <span className="relative h-5">
@@ -126,7 +137,7 @@ export default function RatingWaterfall({
             <span
               className={cn(
                 "text-right text-sm",
-                level ? "font-semibold" : up ? "text-win" : "text-loss"
+                level ? "font-semibold" : up ? "text-win" : "text-loss",
               )}
             >
               {level

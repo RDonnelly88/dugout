@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { outcomeOf, resolveOutcome, sideOf } from "@/lib/match-result";
 import type { Match } from "@/types";
 
@@ -24,14 +25,14 @@ describe("outcomeOf", () => {
         ...base,
         teamA: { ...base.teamA, score: 5 },
         teamB: { ...base.teamB, score: 2 },
-      })
+      }),
     ).toBe("a");
     expect(
       outcomeOf({
         ...base,
         teamA: { ...base.teamA, score: 2 },
         teamB: { ...base.teamB, score: 2 },
-      })
+      }),
     ).toBe("draw");
   });
 

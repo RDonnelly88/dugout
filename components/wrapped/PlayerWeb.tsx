@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import PlayerAvatar from "@/components/players/PlayerAvatar";
+
 import MinGamesStepper, { MIN_GAMES } from "@/components/MinGamesStepper";
+import PlayerAvatar from "@/components/players/PlayerAvatar";
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control";
 import type { Ledger } from "@/lib/expected-wins";
+import { enoughGames, firmness, lean, pointsPerGame, ppg, tone } from "@/lib/measure";
 import type { PointValues } from "@/lib/season-positions";
 import type { WrappedPartner } from "@/lib/season-wrapped";
-import { enoughGames, firmness, lean, pointsPerGame, ppg, tone } from "@/lib/measure";
 import { cn } from "@/lib/utils";
 import type { Player } from "@/types";
 
@@ -25,7 +26,11 @@ const LABEL = RING + NODE / 2 + 8;
  */
 const px = (value: number) => Math.round(value * 100) / 100;
 
-const STROKE = { ahead: "stroke-win", behind: "stroke-loss", level: "stroke-border-strong" } as const;
+const STROKE = {
+  ahead: "stroke-win",
+  behind: "stroke-loss",
+  level: "stroke-border-strong",
+} as const;
 const TEXT = { ahead: "text-win", behind: "text-loss", level: "text-muted-foreground" } as const;
 
 /**
@@ -82,16 +87,16 @@ export default function PlayerWeb({
   const threshold = gamesOf ? Math.min(minGames, mostAny) : 1;
   const entries = useMemo(
     () => (gamesOf ? all.filter((e) => gamesOf(e.playerId) >= threshold) : all),
-    [all, gamesOf, threshold]
+    [all, gamesOf, threshold],
   );
   const ring = useMemo(
     () =>
       [...entries].sort(
         (x, y) =>
           lean(y.ledger, measure, points, baseline) - lean(x.ledger, measure, points, baseline) ||
-          y.ledger.played - x.ledger.played
+          y.ledger.played - x.ledger.played,
       ),
-    [entries, measure, points, baseline]
+    [entries, measure, points, baseline],
   );
   const most = Math.max(1, ...ring.map((e) => e.ledger.played));
   const [picked, setPicked] = useState<string | null>(null);
@@ -133,20 +138,26 @@ export default function PlayerWeb({
 
         {gamesOf && (
           <>
-            <MinGamesStepper
-              value={threshold}
-              most={mostAny}
-              onChange={setMinGames}
-            />
-            <span className="flex items-center text-xs text-muted-foreground tabular">
+            <MinGamesStepper value={threshold} most={mostAny} onChange={setMinGames} />
+            <span className="tabular flex items-center text-xs text-muted-foreground">
               {ring.length} of {all.length} shown
             </span>
           </>
         )}
       </div>
 
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="mx-auto w-full max-w-[360px] overflow-visible" aria-hidden>
-        <circle cx={CENTRE} cy={CENTRE} r={RING} className="fill-none stroke-border" strokeDasharray="2 5" />
+      <svg
+        viewBox={`0 0 ${SIZE} ${SIZE}`}
+        className="mx-auto w-full max-w-[360px] overflow-visible"
+        aria-hidden
+      >
+        <circle
+          cx={CENTRE}
+          cy={CENTRE}
+          r={RING}
+          className="fill-none stroke-border"
+          strokeDasharray="2 5"
+        />
         {ring.map((entry, i) => {
           const at = seat(i);
           const lit = entry.playerId === selected?.playerId;
@@ -198,7 +209,7 @@ export default function PlayerWeb({
                 aria-pressed={lit}
                 className={cn(
                   "focus-ring m-[3px] block rounded-full",
-                  lit && "ring-2 ring-accent ring-offset-1 ring-offset-surface-2"
+                  lit && "ring-2 ring-accent ring-offset-1 ring-offset-surface-2",
                 )}
               >
                 <PlayerAvatar name={name(entry.playerId)} image={mate?.image} size="xs" />
@@ -207,7 +218,12 @@ export default function PlayerWeb({
           );
         })}
         <foreignObject x={CENTRE - 26} y={CENTRE - 26} width={52} height={52}>
-          <PlayerAvatar name={player.name} image={player.image} size="md" className="ring-4 ring-accent/50" />
+          <PlayerAvatar
+            name={player.name}
+            image={player.image}
+            size="md"
+            className="ring-4 ring-accent/50"
+          />
         </foreignObject>
       </svg>
 
@@ -218,11 +234,15 @@ export default function PlayerWeb({
           {selected.ledger.wins}W {selected.ledger.draws}D {selected.ledger.losses}L
           <br />
           {first(player.id)} took{" "}
-          <span className={cn("font-semibold", TEXT[tone(selected.ledger, measure, points, baseline)])}>
+          <span
+            className={cn("font-semibold", TEXT[tone(selected.ledger, measure, points, baseline)])}
+          >
             {ppg(pointsPerGame(selected.ledger, points))} pts a game
           </span>{" "}
           {side === "with" ? "with them" : "against them"}, and {ppg(baseline)} across {across}.
-          {!enoughGames(selected.ledger) && <span className="opacity-70"> Too few games to say much.</span>}
+          {!enoughGames(selected.ledger) && (
+            <span className="opacity-70"> Too few games to say much.</span>
+          )}
         </p>
       )}
     </div>

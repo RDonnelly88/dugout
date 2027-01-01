@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
 import { cn } from "@/lib/utils";
 
 /**
@@ -55,7 +56,7 @@ export function Rail({
         // A scrolling region has to take focus for a keyboard to scroll it.
         // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
-        className="rail-track focus-ring flex snap-x snap-mandatory gap-3 overflow-x-auto rounded-lg pb-1"
+        className="focus-ring rail-track flex snap-x snap-mandatory gap-3 overflow-x-auto rounded-lg pb-1"
       >
         {children}
       </section>
@@ -63,14 +64,14 @@ export function Rail({
         aria-hidden
         className={cn(
           "pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-card transition-opacity",
-          edges.start && "opacity-0"
+          edges.start && "opacity-0",
         )}
       />
       <div
         aria-hidden
         className={cn(
           "pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-card transition-opacity",
-          edges.end && "opacity-0"
+          edges.end && "opacity-0",
         )}
       />
       {!(edges.start && edges.end) && (

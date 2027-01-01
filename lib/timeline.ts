@@ -1,6 +1,7 @@
+import type { Match } from "@/types";
+
 import { RECENT_MATCHES } from "./config";
 import { outcomeOf } from "./match-result";
-import type { Match } from "@/types";
 
 /**
  * Which stretch of the squad's history a question is about.
@@ -46,7 +47,7 @@ export function withinTimeline(matches: Match[], timeline: Timeline): Match[] {
       return played.filter(
         (m) =>
           (!timeline.from || day(m.date) >= timeline.from) &&
-          (!timeline.to || day(m.date) <= timeline.to)
+          (!timeline.to || day(m.date) <= timeline.to),
       );
   }
 }

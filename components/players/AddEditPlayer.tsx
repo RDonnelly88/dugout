@@ -1,21 +1,19 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter, useParams } from "next/navigation";
-
-import { useEffect } from "react";
-
-import { usePermission } from "@/lib/permission-utils";
-import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
-
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { useRouter, useParams } from "next/navigation";
+import { useEffect } from "react";
+import { useState } from "react";
+
+import PlayerEditForm from "@/components/players/PlayerEditForm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import PlayerEditForm from "@/components/players/PlayerEditForm";
-import { getPlayer } from "@/lib/db";
+import { useToast } from "@/hooks/use-toast";
 import { usePlayerMutation } from "@/hooks/usePlayerMutation";
+import { getPlayer } from "@/lib/db";
+import { usePermission } from "@/lib/permission-utils";
 
 const AddEditPlayer = () => {
   const { canManage, ready } = usePermission();
@@ -41,9 +39,9 @@ const AddEditPlayer = () => {
   const { addPlayerMutation, updatePlayerMutation } = usePlayerMutation();
 
   const { data: player, isLoading } = useQuery({
-    queryKey: ['player', id],
+    queryKey: ["player", id],
     queryFn: () => getPlayer(id!),
-    enabled: !isAddMode && !!id
+    enabled: !isAddMode && !!id,
   });
 
   const [initialValues, setInitialValues] = useState<any>(null);
@@ -72,30 +70,34 @@ const AddEditPlayer = () => {
 
   return (
     <div className="page-container animate-slide-up">
-      <div className="flex items-center gap-2 mb-6">
+      <div className="mb-6 flex items-center gap-2">
         <Button variant="ghost" size="sm" asChild>
           <Link href="/players">
-            <ArrowLeft className="h-4 w-4 mr-1" />
+            <ArrowLeft className="mr-1 h-4 w-4" />
             The squad
           </Link>
         </Button>
       </div>
 
-      <Card className="max-w-2xl mx-auto">
+      <Card className="mx-auto max-w-2xl">
         <CardHeader>
           <CardTitle>{isAddMode ? "Add a player" : "Edit player"}</CardTitle>
           <CardDescription>
-            {isAddMode ? "Somebody new to the squad." : "Their name, face, and whether they are playing at the moment."}
+            {isAddMode
+              ? "Somebody new to the squad."
+              : "Their name, face, and whether they are playing at the moment."}
           </CardDescription>
         </CardHeader>
         <CardContent>
           {(initialValues || isAddMode) && (
             <PlayerEditForm
-              initialValues={initialValues || {
-                name: '',
-                imageUrl: null,
-                isActive: true,
-              }}
+              initialValues={
+                initialValues || {
+                  name: "",
+                  imageUrl: null,
+                  isActive: true,
+                }
+              }
               onSubmit={onSubmit}
               isSubmitting={addPlayerMutation.isPending || updatePlayerMutation.isPending}
             />

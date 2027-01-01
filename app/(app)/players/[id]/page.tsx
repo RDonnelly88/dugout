@@ -1,32 +1,33 @@
 "use client";
 
-import Link from "next/link";
-import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, CalendarDays, Edit, LayoutGrid, Network, Trophy } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import React from "react";
+
+import MatchListItem from "@/components/matches/MatchListItem";
 import PageTabs, { type PageTab } from "@/components/PageTabs";
-import { usePlayerDetail } from "@/hooks/usePlayerDetail";
-import { usePlayerRecords } from "@/hooks/usePlayerRecords";
-import { usePlayerRatings } from "@/hooks/usePlayerRatings";
-import { usePointValues } from "@/hooks/usePointValues";
-import { usePermission } from "@/lib/permission-utils";
-import { useTeam } from "@/contexts/TeamContext";
-import { getPlayers } from "@/lib/db";
 import PlayerHero from "@/components/players/PlayerHero";
 import PlayerHighlights from "@/components/players/PlayerHighlights";
-import PlayerSeasonsList from "@/components/players/PlayerSeasonsList";
 import PlayerRatingCard from "@/components/players/PlayerRatingCard";
-import PlayerWeb from "@/components/wrapped/PlayerWeb";
-import MatchListItem from "@/components/matches/MatchListItem";
+import PlayerSeasonsList from "@/components/players/PlayerSeasonsList";
 import SectionHeading from "@/components/SectionHeading";
+import { Button } from "@/components/ui/button";
+import PlayerWeb from "@/components/wrapped/PlayerWeb";
+import { useTeam } from "@/contexts/TeamContext";
+import { usePlayerDetail } from "@/hooks/usePlayerDetail";
+import { usePlayerRatings } from "@/hooks/usePlayerRatings";
+import { usePlayerRecords } from "@/hooks/usePlayerRecords";
+import { usePointValues } from "@/hooks/usePointValues";
+import { getPlayers } from "@/lib/db";
 import { matchExpectations } from "@/lib/expected-wins";
+import { ratingSwings } from "@/lib/match-impact";
 import { outcomeOf } from "@/lib/match-result";
+import { pointsPerGame, ppg } from "@/lib/measure";
+import { usePermission } from "@/lib/permission-utils";
 import { highlightsFor } from "@/lib/player-highlights";
 import { playerSeasons } from "@/lib/player-seasons";
 import { recentResults } from "@/lib/recent-results";
-import { ratingSwings } from "@/lib/match-impact";
-import { pointsPerGame, ppg } from "@/lib/measure";
 import { cn } from "@/lib/utils";
 import type { RecentResult } from "@/types";
 
@@ -76,36 +77,37 @@ const PlayerDetail = () => {
   const odds = React.useMemo(() => matchExpectations(allMatches), [allMatches]);
   const lastFive: RecentResult[] = React.useMemo(
     () => recentResults(allMatches).get(id)?.results ?? [],
-    [allMatches, id]
+    [allMatches, id],
   );
   const career = React.useMemo(
     () => playerSeasons(allMatches, seasons, id, values),
-    [allMatches, seasons, id, values]
+    [allMatches, seasons, id, values],
   );
 
   const inStretch = React.useMemo(
     () => (stretch === "all" ? allMatches : allMatches.filter((m) => m.seasonId === stretch)),
-    [allMatches, stretch]
+    [allMatches, stretch],
   );
   // Everybody's games in the stretch, for the web's floor on who is drawn.
   const gamesInStretch = React.useMemo(() => {
     const games = new Map<string, number>();
     for (const m of inStretch) {
       if (outcomeOf(m) === null) continue;
-      for (const pid of [...m.teamA.players, ...m.teamB.players]) games.set(pid, (games.get(pid) ?? 0) + 1);
+      for (const pid of [...m.teamA.players, ...m.teamB.players])
+        games.set(pid, (games.get(pid) ?? 0) + 1);
     }
     return games;
   }, [inStretch]);
   const highlights = React.useMemo(
     () => (id ? highlightsFor(inStretch, odds, id, values) : null),
-    [inStretch, odds, id, values]
+    [inStretch, odds, id, values],
   );
   const theirMatches = React.useMemo(
     () =>
       inStretch
         .filter((m) => viewpointOf(m))
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
-    [inStretch, viewpointOf]
+    [inStretch, viewpointOf],
   );
 
   if (isLoading) {
@@ -186,10 +188,10 @@ const PlayerDetail = () => {
                   setShowAllMatches(false);
                 }}
                 className={cn(
-                  "focus-ring whitespace-nowrap rounded-full border px-3 py-1 text-sm transition-colors",
+                  "focus-ring rounded-full border px-3 py-1 text-sm whitespace-nowrap transition-colors",
                   stretch === s.id
                     ? "border-accent bg-accent/15 text-foreground"
-                    : "border-border text-muted-foreground hover:text-foreground"
+                    : "border-border text-muted-foreground hover:text-foreground",
                 )}
               >
                 {s.name}
@@ -214,7 +216,7 @@ const PlayerDetail = () => {
                 }
                 actions={
                   values && (
-                    <span className="text-sm text-muted-foreground tabular">
+                    <span className="tabular text-sm text-muted-foreground">
                       {ppg(pointsPerGame(highlights.record, values))} pts a game
                     </span>
                   )
@@ -235,7 +237,9 @@ const PlayerDetail = () => {
               </div>
             </section>
           ) : (
-            <Empty>{first} has not played {stretch === "all" ? "yet" : `in ${stretchName}`}.</Empty>
+            <Empty>
+              {first} has not played {stretch === "all" ? "yet" : `in ${stretchName}`}.
+            </Empty>
           )}
           <PlayerRatingCard playerId={player.id} playerName={player.name} />
         </div>
@@ -258,9 +262,9 @@ const PlayerDetail = () => {
               }
             />
             <p className="mb-4 text-sm text-muted-foreground">
-              Everybody {first} has played with or against, round them. Green
-              where they took more points a game than their own average, red
-              where fewer; thicker is more games. Tap a face for the numbers.
+              Everybody {first} has played with or against, round them. Green where they took more
+              points a game than their own average, red where fewer; thicker is more games. Tap a
+              face for the numbers.
             </p>
             <div className="rounded-2xl border border-border bg-surface p-4">
               <PlayerWeb
@@ -281,7 +285,9 @@ const PlayerDetail = () => {
 
       {view === "matches" &&
         (theirMatches.length === 0 ? (
-          <Empty>{first} has not played {stretch === "all" ? "yet" : `in ${stretchName}`}.</Empty>
+          <Empty>
+            {first} has not played {stretch === "all" ? "yet" : `in ${stretchName}`}.
+          </Empty>
         ) : (
           <section>
             <SectionHeading kicker={stretchName} title={`Every match · ${theirMatches.length}`} />
@@ -309,7 +315,10 @@ const PlayerDetail = () => {
 
       {view === "seasons" && (
         <section>
-          <SectionHeading kicker="Season by season" title={`${career.length} ${career.length === 1 ? "season" : "seasons"}`} />
+          <SectionHeading
+            kicker="Season by season"
+            title={`${career.length} ${career.length === 1 ? "season" : "seasons"}`}
+          />
           <PlayerSeasonsList playerId={player.id} seasons={career} />
         </section>
       )}

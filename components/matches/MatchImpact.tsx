@@ -1,25 +1,20 @@
 "use client";
 
-import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronUp, Minus, TrendingUp } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { useMemo } from "react";
+
 import PlayerAvatar from "@/components/players/PlayerAvatar";
-import TransitionLink from "@/components/TransitionLink";
 import ResultStrip from "@/components/players/ResultStrip";
-import { getMatches } from "@/lib/db";
+import TransitionLink from "@/components/TransitionLink";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTeam } from "@/contexts/TeamContext";
 import { useSideNames } from "@/hooks/useSideNames";
-import { matchImpact, type SideImpact } from "@/lib/match-impact";
-import { outcomeOf, resultFor } from "@/lib/match-result";
+import { getMatches } from "@/lib/db";
 import { displayRating, expectedScore } from "@/lib/elo";
 import { signedWins } from "@/lib/expected-wins";
+import { matchImpact, type SideImpact } from "@/lib/match-impact";
+import { outcomeOf, resultFor } from "@/lib/match-result";
 import type { Match, Player } from "@/types";
 
 function Change({ value, digits = 0 }: { value: number; digits?: number }) {
@@ -34,9 +29,7 @@ function Change({ value, digits = 0 }: { value: number; digits?: number }) {
   }
   const up = rounded > 0;
   return (
-    <span
-      className={`tabular inline-flex items-center gap-0.5 ${up ? "text-win" : "text-loss"}`}
-    >
+    <span className={`tabular inline-flex items-center gap-0.5 ${up ? "text-win" : "text-loss"}`}>
       {up ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
       {Math.abs(rounded).toFixed(digits)}
     </span>
@@ -126,7 +119,9 @@ function Side({
               >
                 <PlayerAvatar name={player?.name ?? "Unknown"} image={player?.image} size="sm" />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-medium leading-tight">{player?.name ?? "Unknown"}</span>
+                  <span className="block leading-tight font-medium">
+                    {player?.name ?? "Unknown"}
+                  </span>
                   {/* The run they walked in on, with this night ringed on the
                       end of it so the five before stay distinct from the one
                       being read. */}
@@ -139,7 +134,7 @@ function Side({
                   </span>
                 </span>
                 <span className="shrink-0 text-right">
-                  <span className="block font-semibold tabular">{displayRating(entry.after)}</span>
+                  <span className="tabular block font-semibold">{displayRating(entry.after)}</span>
                   <span className="block text-xs">
                     <Change value={entry.change} />
                   </span>
@@ -159,13 +154,7 @@ function Side({
  * Only for a result. A fixture has not moved anything yet, and showing zeroes
  * for it would suggest it had.
  */
-export default function MatchImpact({
-  match,
-  players,
-}: {
-  match: Match;
-  players: Player[];
-}) {
+export default function MatchImpact({ match, players }: { match: Match; players: Player[] }) {
   const { currentTeam } = useTeam();
   const sides = useSideNames();
 
@@ -175,15 +164,9 @@ export default function MatchImpact({
     enabled: !!currentTeam,
   });
 
-  const impact = useMemo(
-    () => matchImpact(matches, match),
-    [matches, match]
-  );
+  const impact = useMemo(() => matchImpact(matches, match), [matches, match]);
 
-  const byId = useMemo(
-    () => new Map(players.map((player) => [player.id, player])),
-    [players]
-  );
+  const byId = useMemo(() => new Map(players.map((player) => [player.id, player])), [players]);
 
   if (!impact) return null;
 
@@ -199,8 +182,8 @@ export default function MatchImpact({
           The sides
         </CardTitle>
         <CardDescription>
-          Who played, the chance the ratings gave each side before kick-off,
-          and what the result did to everybody&apos;s rating.
+          Who played, the chance the ratings gave each side before kick-off, and what the result did
+          to everybody&apos;s rating.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4 sm:grid-cols-2">

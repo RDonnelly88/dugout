@@ -1,8 +1,8 @@
 "use client";
 
 import { Switch } from "@/components/ui/switch";
-import { usePermission } from "@/lib/permission-utils";
 import { useSetActive } from "@/hooks/useSetActive";
+import { usePermission } from "@/lib/permission-utils";
 import { cn } from "@/lib/utils";
 import type { Player } from "@/types";
 
@@ -32,7 +32,10 @@ export default function ActiveSwitch({
   const active = player.isActive !== false;
   return (
     <label
-      className={cn("flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground", className)}
+      className={cn(
+        "flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground",
+        className,
+      )}
       title={active ? `${player.name} is active` : `${player.name} is inactive`}
     >
       {label && <span>Active</span>}

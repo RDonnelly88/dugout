@@ -1,8 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import {
   Home,
   Users,
@@ -16,15 +13,19 @@ import {
   Settings,
   TrendingUp,
 } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+
+import DemoBanner from "@/components/team/DemoBanner";
+import TeamSwitcher from "@/components/team/TeamSwitcher";
+import TeamSelector from "@/components/TeamSelector";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { cn } from "@/lib/utils";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { useTeam } from "@/contexts/TeamContext";
 import { usePermission } from "@/lib/permission-utils";
-import TeamSelector from "@/components/TeamSelector";
-import TeamSwitcher from "@/components/team/TeamSwitcher";
-import DemoBanner from "@/components/team/DemoBanner";
+import { cn } from "@/lib/utils";
 
 /**
  * Where the app goes, in the order people reach for it. The first five are
@@ -78,14 +79,14 @@ function TabBar({ pathname }: { pathname: string }) {
                 href={path}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "focus-ring flex flex-col items-center gap-0.5 pb-2 pt-2.5 text-[11px] font-medium transition-colors",
-                  active ? "text-accent" : "text-muted-foreground hover:text-foreground"
+                  "focus-ring flex flex-col items-center gap-0.5 pt-2.5 pb-2 text-[11px] font-medium transition-colors",
+                  active ? "text-accent" : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <span
                   className={cn(
                     "flex h-7 w-12 items-center justify-center rounded-full transition-colors",
-                    active && "bg-accent/15"
+                    active && "bg-accent/15",
                   )}
                 >
                   <Icon className="h-5 w-5" />
@@ -104,9 +105,9 @@ const navLinkClass = (active: boolean, collapsed = false) =>
   cn(
     "flex items-center space-x-2 py-3 font-medium transition-colors hover:bg-surface-2/50 focus:outline-none",
     active
-      ? "bg-gradient-to-r from-accent/20 to-transparent border-l-2 border-accent text-foreground"
-      : "text-muted-foreground border-l-2 border-transparent",
-    collapsed ? "justify-center px-0" : "px-4"
+      ? "border-l-2 border-accent bg-gradient-to-r from-accent/20 to-transparent text-foreground"
+      : "border-l-2 border-transparent text-muted-foreground",
+    collapsed ? "justify-center px-0" : "px-4",
   );
 
 function QuickActions({ onNavigate }: { onNavigate?: () => void }) {
@@ -117,14 +118,14 @@ function QuickActions({ onNavigate }: { onNavigate?: () => void }) {
           key={action.path}
           asChild
           variant="ghost"
-          className="w-full justify-start font-normal text-muted-foreground hover:bg-surface-2/50 hover:text-foreground group"
+          className="group w-full justify-start font-normal text-muted-foreground hover:bg-surface-2/50 hover:text-foreground"
         >
           <Link
             href={action.path}
             onClick={onNavigate}
             className="flex items-center space-x-2 px-4 py-2"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent/10 group-hover:bg-accent/20 transition-colors">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent/10 transition-colors group-hover:bg-accent/20">
               <Plus className="h-4 w-4 text-accent" />
             </span>
             <span>{action.label}</span>
@@ -145,16 +146,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const showActions = canManage();
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] min-h-screen bg-background text-foreground">
+    <div className="grid min-h-screen grid-cols-1 bg-background text-foreground md:grid-cols-[auto_1fr]">
       {/* Mobile drawer */}
       <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
         <SheetContent
           side="left"
-          className="p-0 bg-surface/95 border-border backdrop-blur-xl shadow-2xl shadow-black/50"
+          className="border-border bg-surface/95 p-0 shadow-2xl shadow-black/50 backdrop-blur-xl"
         >
           <ScrollArea className="h-screen">
             <div className="py-4">
-              <div className="px-4 mb-6">
+              <div className="mb-6 px-4">
                 <TeamSelector />
               </div>
 
@@ -172,9 +173,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
               {currentTeam && showActions && (
                 <>
-                  <div className="border-t border-border my-4" />
+                  <div className="my-4 border-t border-border" />
                   <div className="px-4 py-2">
-                    <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                    <h3 className="mb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                       Actions
                     </h3>
                   </div>
@@ -189,16 +190,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden md:flex flex-col border-r border-border/70 bg-surface/95 backdrop-blur-md transition-all duration-300 overflow-hidden shadow-xl shadow-black/20",
-          isSidebarCollapsed ? "w-16" : "w-64"
+          "hidden flex-col overflow-hidden border-r border-border/70 bg-surface/95 shadow-xl shadow-black/20 backdrop-blur-md transition-all duration-300 md:flex",
+          isSidebarCollapsed ? "w-16" : "w-64",
         )}
       >
-        <div className="flex items-center justify-between h-16 px-4 border-b border-border/70 bg-surface/80">
+        <div className="flex h-16 items-center justify-between border-b border-border/70 bg-surface/80 px-4">
           {isSidebarCollapsed ? <TeamSwitcher variant="minimal" /> : <TeamSelector />}
           <Button
             variant="ghost"
             size="icon"
-            className="text-muted-foreground hover:text-foreground hover:bg-surface-2/70"
+            className="text-muted-foreground hover:bg-surface-2/70 hover:text-foreground"
             onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
             aria-label={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
@@ -225,9 +226,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
             {hasTeam() && showActions && !isSidebarCollapsed && (
               <>
-                <div className="px-4 mt-6 mb-2">
+                <div className="mt-6 mb-2 px-4">
                   <div className="border-t border-border/70 pt-4">
-                    <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                    <h3 className="mb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                       Actions
                     </h3>
                   </div>

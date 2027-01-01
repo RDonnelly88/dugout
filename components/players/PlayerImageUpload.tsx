@@ -1,13 +1,14 @@
-import { useState } from "react";
 import { ImagePlus, X } from "lucide-react";
+import { useState } from "react";
+
+import PlayerAvatar from "@/components/players/PlayerAvatar";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import PlayerAvatar from "@/components/players/PlayerAvatar";
+import { Label } from "@/components/ui/label";
 import { AVATAR_ICON_NAMES, AVATAR_ICONS, toIconValue } from "@/lib/avatars";
 
 interface PlayerImageUploadProps {
@@ -44,7 +45,7 @@ const PlayerImageUpload = ({
               size="icon"
               variant="destructive"
               aria-label="Remove avatar"
-              className="absolute -right-1 -top-1 h-6 w-6 rounded-full"
+              className="absolute -top-1 -right-1 h-6 w-6 rounded-full"
               onClick={() => onImageChange(null)}
             >
               <X className="h-3 w-3" />

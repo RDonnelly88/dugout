@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+
+import type { Ledger } from "@/lib/expected-wins";
 import {
   averagePointsPerGame,
   enoughGames,
@@ -9,7 +11,6 @@ import {
   rankBy,
   tone,
 } from "@/lib/measure";
-import type { Ledger } from "@/lib/expected-wins";
 
 const VALUES = { win: 3, draw: 1 };
 
@@ -22,7 +23,14 @@ const sheet = (wins: number, draws: number, losses: number, above = 0): Ledger =
   expected: wins + draws / 2 - above,
   above,
   luck: 1,
-  verdict: wins + draws + losses < 5 ? "early" : Math.abs(above) > 1 ? (above > 0 ? "above" : "below") : "luck",
+  verdict:
+    wins + draws + losses < 5
+      ? "early"
+      : Math.abs(above) > 1
+        ? above > 0
+          ? "above"
+          : "below"
+        : "luck",
   nights: [],
 });
 
@@ -82,7 +90,7 @@ describe("ranking by a measure", () => {
       ],
       "record",
       VALUES,
-      1.4
+      1.4,
     );
 
     expect(ranked.map((e) => e.id)).toEqual(["steady", "poor", "lucky"]);
@@ -93,7 +101,7 @@ describe("ranking by a measure", () => {
       [entry("won-a-lot", sheet(5, 0, 1, -0.8)), entry("beat-the-odds", sheet(3, 0, 3, 1.2))],
       "odds",
       VALUES,
-      0
+      0,
     );
 
     expect(ranked.map((e) => e.id)).toEqual(["beat-the-odds", "won-a-lot"]);

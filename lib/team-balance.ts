@@ -31,11 +31,7 @@ const EXHAUSTIVE_LIMIT = 20;
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 const mean = (xs: number[]) => (xs.length ? sum(xs) / xs.length : 0);
 
-function describe<T>(
-  teamA: T[],
-  teamB: T[],
-  weightOf: (item: T) => number
-): Split<T> {
+function describe<T>(teamA: T[], teamB: T[], weightOf: (item: T) => number): Split<T> {
   const strengthA = mean(teamA.map(weightOf));
   const strengthB = mean(teamB.map(weightOf));
   return {
@@ -55,7 +51,7 @@ function describe<T>(
 export function randomSplit<T>(
   players: T[],
   weightOf: (item: T) => number = () => 0,
-  random: () => number = Math.random
+  random: () => number = Math.random,
 ): Split<T> {
   const shuffled = [...players];
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -73,10 +69,7 @@ export function randomSplit<T>(
  * and the one whose mean weights are closest wins. Sides differ by at most one
  * player, so an odd number gives the extra body to A.
  */
-function exhaustiveSplit<T>(
-  players: T[],
-  weightOf: (item: T) => number
-): Split<T> {
+function exhaustiveSplit<T>(players: T[], weightOf: (item: T) => number): Split<T> {
   const n = players.length;
   const sizeA = Math.ceil(n / 2);
   const weights = players.map(weightOf);
@@ -120,10 +113,7 @@ function exhaustiveSplit<T>(
  *
  * Not optimal, but close, and it stays quick however many turn up.
  */
-function greedySplit<T>(
-  players: T[],
-  weightOf: (item: T) => number
-): Split<T> {
+function greedySplit<T>(players: T[], weightOf: (item: T) => number): Split<T> {
   const ordered = [...players].sort((a, b) => weightOf(b) - weightOf(a));
   const sizeA = Math.ceil(ordered.length / 2);
 
@@ -134,8 +124,7 @@ function greedySplit<T>(
 
   for (const player of ordered) {
     const toA =
-      teamB.length >= ordered.length - sizeA ||
-      (teamA.length < sizeA && totalA <= totalB);
+      teamB.length >= ordered.length - sizeA || (teamA.length < sizeA && totalA <= totalB);
     if (toA) {
       teamA.push(player);
       totalA += weightOf(player);
@@ -160,7 +149,7 @@ export function splitTeams<T>(
   players: T[],
   method: BalanceMethod,
   weightOf: (item: T) => number,
-  random: () => number = Math.random
+  random: () => number = Math.random,
 ): Split<T> {
   if (players.length < 2) {
     return describe(players, [], weightOf);
@@ -181,14 +170,11 @@ export function splitTeams<T>(
  * The weight plays no part in who goes where. It is only measured, so the
  * gap it leaves can be shown beside the other methods' gaps.
  */
-export function alternateSplit<T>(
-  ordered: T[],
-  weightOf: (item: T) => number
-): Split<T> {
+export function alternateSplit<T>(ordered: T[], weightOf: (item: T) => number): Split<T> {
   return describe(
     ordered.filter((_, i) => i % 2 === 0),
     ordered.filter((_, i) => i % 2 === 1),
-    weightOf
+    weightOf,
   );
 }
 
@@ -203,11 +189,9 @@ export function alternateSplit<T>(
 export function leagueOrder<T extends { id: string }>(
   players: T[],
   standings: Rankable[],
-  fallbackOf: (item: T) => number
+  fallbackOf: (item: T) => number,
 ): T[] {
-  const position = new Map(
-    sortPlayersByRank(standings).map((row, i) => [row.playerId, i])
-  );
+  const position = new Map(sortPlayersByRank(standings).map((row, i) => [row.playerId, i]));
   const inTable = players
     .filter((p) => position.has(p.id))
     .sort((a, b) => position.get(a.id)! - position.get(b.id)!);

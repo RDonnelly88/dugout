@@ -1,8 +1,9 @@
-import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
+
+import { useTeam } from "@/contexts/TeamContext";
 import { getMatches } from "@/lib/db";
 import { recentResults } from "@/lib/recent-results";
-import { useTeam } from "@/contexts/TeamContext";
 import type { RecentResult } from "@/types";
 
 /**
@@ -30,20 +31,14 @@ export const useRecentResults = (seasonId?: string) => {
   // A season's table reads that season's last few nights; everywhere else
   // reads the squad's.
   const runs = useMemo(
-    () =>
-      recentResults(
-        matches,
-        undefined,
-        seasonId ? (m) => m.seasonId === seasonId : undefined
-      ),
-    [matches, seasonId]
+    () => recentResults(matches, undefined, seasonId ? (m) => m.seasonId === seasonId : undefined),
+    [matches, seasonId],
   );
 
   return {
     runs,
     /** Newest first, with `dnp` for the nights they were not there. */
-    resultsFor: (playerId: string): RecentResult[] =>
-      runs.get(playerId)?.results ?? [],
+    resultsFor: (playerId: string): RecentResult[] => runs.get(playerId)?.results ?? [],
     isLoading,
   };
 };

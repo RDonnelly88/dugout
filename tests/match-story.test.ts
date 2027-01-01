@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { currentRuns, matchStory, nightContext } from "@/lib/match-story";
 import type { Match } from "@/types";
 
@@ -10,7 +11,7 @@ function game(
   a: string[],
   b: string[],
   outcome: "a" | "b" | "draw" = "a",
-  score?: [number, number]
+  score?: [number, number],
 ): Match {
   day++;
   const date = new Date(Date.UTC(2026, 0, day)).toISOString().slice(0, 10);
@@ -51,7 +52,9 @@ describe("matchStory", () => {
 
   it("says when the favourites were held to a draw", () => {
     const played = [...warmUp(), game(["ally", "sam"], ["chris", "dan"], "draw")];
-    expect(storyOf(played, { chanceA: 0.3 })).toContain("The favourites had a 70% chance and were held");
+    expect(storyOf(played, { chanceA: 0.3 })).toContain(
+      "The favourites had a 70% chance and were held",
+    );
   });
 
   it("marks a first game", () => {
@@ -226,7 +229,9 @@ describe("matchStory", () => {
     const played = [game(["ally"], ["sam"], "a"), game(["ally"], ["chris"], "a")];
     // Ally tops everybody; with Ally gone from the squad, nobody playing
     // tonight has taken a No. 1 from anybody still in it.
-    expect(storyOf(played, { among: (id) => id !== "ally" }).some((l) => l.includes("No. 1"))).toBe(false);
+    expect(storyOf(played, { among: (id) => id !== "ally" }).some((l) => l.includes("No. 1"))).toBe(
+      false,
+    );
   });
 
   it("says who has become the No. 1 in the ratings", () => {
@@ -244,7 +249,9 @@ describe("matchStory", () => {
       ...Array.from({ length: 10 }, () => game(["ally"], ["sam"], "draw")),
       game(["ally"], ["sam"], "a"),
     ];
-    expect(storyOf(played).some((line) => line.startsWith("A career-high rating for Ally"))).toBe(true);
+    expect(storyOf(played).some((line) => line.startsWith("A career-high rating for Ally"))).toBe(
+      true,
+    );
   });
 
   it("tells no more than the card has room for", () => {
@@ -263,7 +270,11 @@ describe("matchStory", () => {
   });
 
   it("has nothing to say about a match nobody has played", () => {
-    const fixture = { ...game(["ally"], ["sam"]), status: "scheduled" as const, outcome: undefined };
+    const fixture = {
+      ...game(["ally"], ["sam"]),
+      status: "scheduled" as const,
+      outcome: undefined,
+    };
     expect(matchStory({ match: fixture, played: [], nameOf })).toEqual([]);
   });
 });
@@ -294,7 +305,9 @@ describe("nightContext", () => {
   it("has no table without point values or a season", () => {
     const match = game(["ally"], ["sam"], "a");
     expect(nightContext(match, [match], VALUES).table).toBeUndefined();
-    expect(nightContext({ ...match, seasonId: "s1" }, [{ ...match, seasonId: "s1" }], null).table).toBeUndefined();
+    expect(
+      nightContext({ ...match, seasonId: "s1" }, [{ ...match, seasonId: "s1" }], null).table,
+    ).toBeUndefined();
   });
 
   it("has nothing for a match missing from the history", () => {
@@ -321,7 +334,10 @@ describe("currentRuns", () => {
       ...Array.from({ length: 3 }, () => game(["ally"], ["umar"], "a")),
       game(["ally"], ["sam"], "a"),
     ];
-    expect(runsOf(played, ["ally", "umar"])).toEqual(["Ally has won 4 in a row", "Umar has lost 3 in a row"]);
+    expect(runsOf(played, ["ally", "umar"])).toEqual([
+      "Ally has won 4 in a row",
+      "Umar has lost 3 in a row",
+    ]);
   });
 
   it("says who hasn't won in a while, but not of a run of defeats told twice", () => {
@@ -372,7 +388,8 @@ describe("a season told night by night", () => {
       before: { ally: 2, sam: 2, chris: 2, dan: 2, eve: 1 },
       after: { ally: 1, sam: 1, chris: 1, dan: 1, eve: 5 },
     };
-    expect(storyOf(played, { league })).toContain("Ally, Sam, Chris and 1 more go top of the league");
+    expect(storyOf(played, { league })).toContain(
+      "Ally, Sam, Chris and 1 more go top of the league",
+    );
   });
 });
-

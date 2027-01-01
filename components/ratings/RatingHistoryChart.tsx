@@ -1,5 +1,6 @@
 "use client";
 
+import { format, parseISO } from "date-fns";
 import { useId, useMemo } from "react";
 import {
   Area,
@@ -12,11 +13,11 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { format, parseISO } from "date-fns";
-import { useChartTheme } from "@/lib/useChartTheme";
+
+import { ELO } from "@/lib/config";
 import { displayRating, type PlayerRating } from "@/lib/elo";
 import { ratingSeries, type SeriesPoint } from "@/lib/rating-series";
-import { ELO } from "@/lib/config";
+import { useChartTheme } from "@/lib/useChartTheme";
 
 /**
  * What the area under a single line calls itself, so the tooltip can tell it
@@ -24,21 +25,14 @@ import { ELO } from "@/lib/config";
  */
 const FILL = "__fill";
 
-const SERIES_COLOURS = [
-  "accent",
-  "info",
-  "win",
-  "draw",
-  "loss",
-] as const;
+const SERIES_COLOURS = ["accent", "info", "win", "draw", "loss"] as const;
 
 /** What a point on the line was: a result and its swing, or a week away. */
 function describe(point: SeriesPoint): string {
   const moved = Math.round(point.change);
   const swing = `${moved > 0 ? "+" : moved < 0 ? "−" : ""}${Math.abs(moved)}`;
   if (!point.played) return moved === 0 ? "didn't play" : `away ${swing}`;
-  const word =
-    point.result === "win" ? "won" : point.result === "draw" ? "drew" : "lost";
+  const word = point.result === "win" ? "won" : point.result === "draw" ? "drew" : "lost";
   return `${word} ${swing}`;
 }
 
@@ -90,9 +84,7 @@ export default function RatingHistoryChart({
     }
 
     return {
-      data: [...byDate.values()].sort((a, b) =>
-        String(a.date).localeCompare(String(b.date))
-      ),
+      data: [...byDate.values()].sort((a, b) => String(a.date).localeCompare(String(b.date))),
       detail,
     };
   }, [players]);
@@ -173,22 +165,15 @@ export default function RatingHistoryChart({
                     {lines.map((series) => {
                       const point = forDate?.get(String(series.dataKey));
                       return (
-                        <li
-                          key={String(series.dataKey)}
-                          className="flex items-baseline gap-2"
-                        >
+                        <li key={String(series.dataKey)} className="flex items-baseline gap-2">
                           <span
                             className="h-2 w-2 shrink-0 rounded-full"
                             style={{ background: series.color }}
                           />
                           <span className="flex-1">{series.name}</span>
-                          <span className="tabular font-medium">
-                            {series.value}
-                          </span>
+                          <span className="tabular font-medium">{series.value}</span>
                           {point && (
-                            <span className="tabular text-muted-foreground">
-                              {describe(point)}
-                            </span>
+                            <span className="tabular text-muted-foreground">{describe(point)}</span>
                           )}
                         </li>
                       );

@@ -1,15 +1,16 @@
 "use client";
 
-import Link from "next/link";
-import { useMemo } from "react";
-import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { getMatches, getPlayers, getSeason, getSeasonPlayerStats } from "@/lib/db";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useMemo } from "react";
+
+import { wrappedSlides } from "@/components/wrapped/wrappedSlides";
+import WrappedStory from "@/components/wrapped/WrappedStory";
 import { useTeam } from "@/contexts/TeamContext";
+import { getMatches, getPlayers, getSeason, getSeasonPlayerStats } from "@/lib/db";
 import { pointValues } from "@/lib/season-positions";
 import { seasonWrapped } from "@/lib/season-wrapped";
-import WrappedStory from "@/components/wrapped/WrappedStory";
-import { wrappedSlides } from "@/components/wrapped/wrappedSlides";
 
 /**
  * One player's season, as a story to tap through and a picture to send.
@@ -43,7 +44,7 @@ export default function WrappedPage() {
   const values = useMemo(() => pointValues(table), [table]);
   const story = useMemo(
     () => seasonWrapped(matches, id, playerId, values),
-    [matches, id, playerId, values]
+    [matches, id, playerId, values],
   );
 
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
@@ -61,12 +62,15 @@ export default function WrappedPage() {
     return (
       <div className="page-container text-center">
         <h1 className="page-title">Nothing to wrap</h1>
-        <p className="page-subtitle mx-auto mt-2 max-w-sm">
+        <p className="mx-auto page-subtitle mt-2 max-w-sm">
           {player && season
             ? `${player.name} has not played in ${season.name}.`
             : "That season or player could not be found."}
         </p>
-        <Link href={season ? `/seasons/${season.id}` : "/seasons"} className="mt-4 inline-block text-accent underline-offset-4 hover:underline">
+        <Link
+          href={season ? `/seasons/${season.id}` : "/seasons"}
+          className="mt-4 inline-block text-accent underline-offset-4 hover:underline"
+        >
           Back to the season
         </Link>
       </div>

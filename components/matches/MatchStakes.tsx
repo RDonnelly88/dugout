@@ -1,8 +1,9 @@
 "use client";
 
 import { Scale } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
 import PlayerAvatar from "@/components/players/PlayerAvatar";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePlayerRatings } from "@/hooks/usePlayerRatings";
 import { useSideNames } from "@/hooks/useSideNames";
 import { displayRating } from "@/lib/elo";
@@ -79,9 +80,9 @@ export default function MatchStakes({
           What&apos;s at stake
         </CardTitle>
         <CardDescription>
-          What each result would do to everybody&apos;s rating. A side given less of a chance
-          has more to win and less to lose, and every older game fading by a match is in it
-          too, which is why team-mates differ.
+          What each result would do to everybody&apos;s rating. A side given less of a chance has
+          more to win and less to lose, and every older game fading by a match is in it too, which
+          is why team-mates differ.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-6 md:grid-cols-2">
@@ -95,7 +96,7 @@ export default function MatchStakes({
 function Row({ stake, player }: { stake: PlayerStake; player: Player | undefined }) {
   const name = player?.name ?? "Unknown";
   return (
-    <li className={cn(COLUMNS, "rounded-lg py-1 text-sm tabular")}>
+    <li className={cn(COLUMNS, "tabular rounded-lg py-1 text-sm")}>
       <span className="flex min-w-0 items-center gap-2">
         <PlayerAvatar name={name} image={player?.image} size="xs" />
         <span className="truncate">{name}</span>

@@ -1,18 +1,19 @@
 "use client";
 
-import Link from "next/link";
-import React, { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { ChevronRight, Crown, Plus, Trophy } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { getMatches, getPlayers, getSeasons, getSeasonChampions } from "@/lib/db";
-import { outcomeOf } from "@/lib/match-result";
-import { useTeam } from "@/contexts/TeamContext";
-import { usePermission } from "@/lib/permission-utils";
+import Link from "next/link";
+import React, { useMemo } from "react";
+
 import PageHeader from "@/components/PageHeader";
 import PageLoading from "@/components/PageLoading";
 import PlayerAvatar from "@/components/players/PlayerAvatar";
+import { Button } from "@/components/ui/button";
+import { useTeam } from "@/contexts/TeamContext";
+import { getMatches, getPlayers, getSeasons, getSeasonChampions } from "@/lib/db";
+import { outcomeOf } from "@/lib/match-result";
+import { usePermission } from "@/lib/permission-utils";
 import { MEDAL } from "@/lib/podium";
 import { cn } from "@/lib/utils";
 import type { Season, SeasonChampion } from "@/types";
@@ -20,7 +21,11 @@ import type { Season, SeasonChampion } from "@/types";
 const time = (date: string) => new Date(date).getTime();
 const when = (season: Season) =>
   `${format(new Date(season.startDate), "MMM yyyy")}${
-    season.endDate ? ` – ${format(new Date(season.endDate), "MMM yyyy")}` : season.isFinished ? "" : " – now"
+    season.endDate
+      ? ` – ${format(new Date(season.endDate), "MMM yyyy")}`
+      : season.isFinished
+        ? ""
+        : " – now"
   }`;
 
 /** Gold, silver and bronze, in the shades the season stars use. */
@@ -78,13 +83,18 @@ const Seasons = () => {
     const done = new Set(seasons.filter((s) => s.isFinished).map((s) => s.id));
     const titles = new Map<string, number>();
     for (const c of champions) {
-      if (c.rank === 1 && done.has(c.seasonId)) titles.set(c.playerId, (titles.get(c.playerId) ?? 0) + 1);
+      if (c.rank === 1 && done.has(c.seasonId))
+        titles.set(c.playerId, (titles.get(c.playerId) ?? 0) + 1);
     }
     return [...titles].sort((a, b) => b[1] - a[1]);
   }, [champions, seasons]);
 
   const face = (c: SeasonChampion, size: "xs" | "sm" | "md" = "sm") => (
-    <PlayerAvatar name={c.playerName} image={byId.get(c.playerId)?.image ?? c.playerImage} size={size} />
+    <PlayerAvatar
+      name={c.playerName}
+      image={byId.get(c.playerId)?.image ?? c.playerImage}
+      size={size}
+    />
   );
 
   return (
@@ -120,9 +130,12 @@ const Seasons = () => {
           {running && (
             <Link
               href={`/seasons/${running.id}`}
-              className="focus-ring grain relative block overflow-hidden rounded-2xl border border-accent/40 bg-surface p-5 transition-colors hover:border-accent sm:p-6"
+              className="focus-ring relative block overflow-hidden rounded-2xl border border-accent/40 bg-surface grain p-5 transition-colors hover:border-accent sm:p-6"
             >
-              <div aria-hidden className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-accent/20 blur-3xl" />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-accent/20 blur-3xl"
+              />
               <p className="page-kicker">Now playing</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight">{running.name}</h2>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -130,14 +143,25 @@ const Seasons = () => {
               </p>
               {podium(running.id).length > 0 && (
                 <ol className="mt-4 grid grid-cols-3 gap-2">
-                  {podium(running.id).slice(0, 3).map((c) => (
-                    <li key={c.playerId} className="flex flex-col items-center rounded-xl border border-border bg-surface-2/50 p-3 text-center">
-                      <span className={cn("scoreboard text-lg", MEDAL[c.rank - 1]?.text)}>{c.rank}</span>
-                      {face(c, "md")}
-                      <span className="mt-1.5 text-sm font-semibold leading-tight">{c.playerName.split(/\s+/)[0]}</span>
-                      <span className="text-xs text-muted-foreground tabular">{c.points} pts</span>
-                    </li>
-                  ))}
+                  {podium(running.id)
+                    .slice(0, 3)
+                    .map((c) => (
+                      <li
+                        key={c.playerId}
+                        className="flex flex-col items-center rounded-xl border border-border bg-surface-2/50 p-3 text-center"
+                      >
+                        <span className={cn("scoreboard text-lg", MEDAL[c.rank - 1]?.text)}>
+                          {c.rank}
+                        </span>
+                        {face(c, "md")}
+                        <span className="mt-1.5 text-sm leading-tight font-semibold">
+                          {c.playerName.split(/\s+/)[0]}
+                        </span>
+                        <span className="tabular text-xs text-muted-foreground">
+                          {c.points} pts
+                        </span>
+                      </li>
+                    ))}
                 </ol>
               )}
               <span className="mt-4 flex items-center gap-1 text-sm font-medium text-accent">
@@ -148,7 +172,7 @@ const Seasons = () => {
 
           {finished.length > 0 && (
             <section>
-              <h2 className="section-heading mb-4">Honours</h2>
+              <h2 className="mb-4 section-heading">Honours</h2>
               <ol className="space-y-2">
                 {finished.map((season) => {
                   const top = podium(season.id);
@@ -167,10 +191,14 @@ const Seasons = () => {
                           <span className="block text-xs text-muted-foreground">
                             {season.name} · {nights.get(season.id) ?? 0} nights
                           </span>
-                          <span className="mt-0.5 flex flex-wrap items-center gap-x-2 font-semibold leading-tight">
-                            {winners.length ? winners.map((c) => c.playerName).join(" & ") : "No champion"}
+                          <span className="mt-0.5 flex flex-wrap items-center gap-x-2 leading-tight font-semibold">
+                            {winners.length
+                              ? winners.map((c) => c.playerName).join(" & ")
+                              : "No champion"}
                             {winners[0] && (
-                              <span className="text-sm font-normal text-muted-foreground tabular">{winners[0].points} pts</span>
+                              <span className="tabular text-sm font-normal text-muted-foreground">
+                                {winners[0].points} pts
+                              </span>
                             )}
                           </span>
                           {rest.length > 0 && (
@@ -179,7 +207,11 @@ const Seasons = () => {
                             </span>
                           )}
                         </span>
-                        <span className="flex shrink-0 -space-x-2">{winners.slice(0, 2).map((c) => <span key={c.playerId}>{face(c)}</span>)}</span>
+                        <span className="flex shrink-0 -space-x-2">
+                          {winners.slice(0, 2).map((c) => (
+                            <span key={c.playerId}>{face(c)}</span>
+                          ))}
+                        </span>
                         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                       </Link>
                     </li>
@@ -191,7 +223,7 @@ const Seasons = () => {
 
           {roll.length > 0 && (
             <section>
-              <h2 className="section-heading mb-4">Most titles</h2>
+              <h2 className="mb-4 section-heading">Most titles</h2>
               <ul className="flex flex-wrap gap-2">
                 {roll.map(([playerId, count]) => {
                   const player = byId.get(playerId);
@@ -199,11 +231,11 @@ const Seasons = () => {
                     <li key={playerId}>
                       <Link
                         href={`/players/${playerId}`}
-                        className="focus-ring flex items-center gap-2 rounded-full border border-border bg-surface py-1 pl-1 pr-3 transition-colors hover:border-gold"
+                        className="focus-ring flex items-center gap-2 rounded-full border border-border bg-surface py-1 pr-3 pl-1 transition-colors hover:border-gold"
                       >
                         <PlayerAvatar name={player?.name ?? "?"} image={player?.image} size="xs" />
                         <span className="text-sm font-medium">{player?.name ?? "Unknown"}</span>
-                        <span className="flex items-center gap-0.5 text-sm text-gold tabular">
+                        <span className="tabular flex items-center gap-0.5 text-sm text-gold">
                           <Crown className="h-3.5 w-3.5" />
                           {count}
                         </span>

@@ -1,4 +1,5 @@
 import type { Match } from "@/types";
+
 import { ledger, type Ledger, type Night } from "./expected-wins";
 import { outcomeOf, sideOf } from "./match-result";
 
@@ -38,7 +39,7 @@ export interface ChemistryReport {
 export function chemistryFor(
   matches: Match[],
   odds: Map<string, number>,
-  playerId: string
+  playerId: string,
 ): ChemistryReport {
   const own: Night[] = [];
   const withNights = new Map<string, Night[]>();
@@ -51,7 +52,7 @@ export function chemistryFor(
   };
 
   const ordered = [...matches].sort(
-    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
   );
 
   for (const match of ordered) {
@@ -98,7 +99,7 @@ export function chemistryFor(
  */
 export const pick = (
   entries: ChemistryEntry[],
-  { count = 4, worst = false } = {}
+  { count = 4, worst = false } = {},
 ): ChemistryEntry[] => {
   const eligible = entries.filter((e) => e.ledger.verdict !== "early");
   return (worst ? [...eligible].reverse() : eligible).slice(0, count);

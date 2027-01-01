@@ -1,6 +1,7 @@
+import type { Match } from "@/types";
+
 import { ledger, type Ledger, type Night } from "./expected-wins";
 import { outcomeOf } from "./match-result";
-import type { Match } from "@/types";
 
 export interface WebLink {
   /** The pair, in a fixed order so a link has one identity. */
@@ -31,7 +32,7 @@ const key = (x: string, y: string) => (x < y ? `${x}|${y}` : `${y}|${x}`);
 export function squadWeb(
   matches: Match[],
   odds: Map<string, number>,
-  among?: Set<string>
+  among?: Set<string>,
 ): SquadWeb {
   const own = new Map<string, Night[]>();
   const pairs = new Map<string, Night[]>();
@@ -42,7 +43,7 @@ export function squadWeb(
   };
 
   const ordered = [...matches].sort(
-    (x, y) => new Date(x.date).getTime() - new Date(y.date).getTime()
+    (x, y) => new Date(x.date).getTime() - new Date(y.date).getTime(),
   );
 
   for (const match of ordered) {
@@ -52,7 +53,7 @@ export function squadWeb(
 
     for (const side of ["a", "b"] as const) {
       const ids = (side === "a" ? match.teamA.players : match.teamB.players).filter(
-        (id) => !among || among.has(id)
+        (id) => !among || among.has(id),
       );
       const result = outcome === "draw" ? "draw" : outcome === side ? "win" : "loss";
       const night: Night = {

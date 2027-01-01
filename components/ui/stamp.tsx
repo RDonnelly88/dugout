@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+
 import { cn } from "@/lib/utils";
 
 const INK = {
@@ -37,9 +38,9 @@ export default function Stamp({
     <motion.span
       aria-hidden
       className={cn(
-        "stamp-worn inline-block select-none rounded-sm border-[3px] px-2 py-0.5 font-display text-sm font-extrabold uppercase tracking-[0.18em] opacity-90 [font-stretch:72%]",
+        "inline-block rounded-sm border-[3px] stamp-worn px-2 py-0.5 font-display text-sm font-extrabold tracking-[0.18em] uppercase [font-stretch:72%] opacity-90 select-none",
         INK[ink],
-        className
+        className,
       )}
       // The same start whatever the motion setting, which the server cannot
       // know; reduced motion lands it at once rather than skipping it.

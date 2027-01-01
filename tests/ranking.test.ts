@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
+
 import { calculatePlayerRanks, sortPlayersByRank } from "@/lib/ranking-utils";
 import type { SeasonPlayerStats } from "@/types";
 
 /** A stats row with everything but the fields under test filled in. */
 function player(
   playerId: string,
-  stats: Partial<Pick<SeasonPlayerStats, "points" | "played" | "wins">>
+  stats: Partial<Pick<SeasonPlayerStats, "points" | "played" | "wins">>,
 ): SeasonPlayerStats {
   return {
     seasonId: "s1",
@@ -80,10 +81,7 @@ describe("calculatePlayerRanks", () => {
 
 describe("sortPlayersByRank", () => {
   it("does not mutate its argument", () => {
-    const input = [
-      player("a", { points: 3, played: 1 }),
-      player("b", { points: 9, played: 1 }),
-    ];
+    const input = [player("a", { points: 3, played: 1 }), player("b", { points: 9, played: 1 })];
 
     sortPlayersByRank(input);
 

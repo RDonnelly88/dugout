@@ -1,6 +1,7 @@
 "use client";
 
 import { Eye } from "lucide-react";
+
 import { useTeam } from "@/contexts/TeamContext";
 
 /**
@@ -24,8 +25,8 @@ export default function DemoBanner() {
         <Eye className="h-4 w-4 shrink-0 text-accent" aria-hidden />
         <span className="font-medium">You&apos;re looking at the demo team.</span>
         <span className="text-muted-foreground">
-          Real results from a made-up Tuesday league, so you can see how it all
-          works. Nothing here can be changed.
+          Real results from a made-up Tuesday league, so you can see how it all works. Nothing here
+          can be changed.
           {!hasOwnTeam && " Create your own team when you're ready."}
         </span>
       </p>

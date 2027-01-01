@@ -1,6 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+
 import { ImageResponse } from "next/og";
+
+import type { RecentResult } from "@/types";
+
 import { RESULTS_SHOWN } from "./config";
 import { signedWins } from "./expected-wins";
 import { ordinal } from "./podium";
@@ -11,7 +15,6 @@ import {
   type ShareRow,
   type ShareSide,
 } from "./share-card";
-import type { RecentResult } from "@/types";
 
 /**
  * A match drawn as a picture, for sending to people who are not in the app.
@@ -99,29 +102,32 @@ function ResultRun({ results, box }: { results: RecentResult[]; box: number }) {
         justifyContent: "flex-end",
       }}
     >
-      {[...results].slice(0, RESULTS_SHOWN).reverse().map((result, index) => (
-        <div
-          key={index}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: box,
-            height: box,
-            marginLeft: index === 0 ? 0 : FORM_GAP,
-            borderRadius: 4,
-            background: FORM_TINT[result],
-            // A missed night is a square with nothing in it rather than no
-            // square at all, so five weeks are still five things wide.
-            border: `1px solid ${result === "dnp" ? C.border : "transparent"}`,
-            color: result === "dnp" ? C.muted : C.bg,
-            fontSize: Math.round(box * 0.6),
-            fontWeight: 700,
-          }}
-        >
-          {FORM_LETTER[result]}
-        </div>
-      ))}
+      {[...results]
+        .slice(0, RESULTS_SHOWN)
+        .reverse()
+        .map((result, index) => (
+          <div
+            key={index}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: box,
+              height: box,
+              marginLeft: index === 0 ? 0 : FORM_GAP,
+              borderRadius: 4,
+              background: FORM_TINT[result],
+              // A missed night is a square with nothing in it rather than no
+              // square at all, so five weeks are still five things wide.
+              border: `1px solid ${result === "dnp" ? C.border : "transparent"}`,
+              color: result === "dnp" ? C.muted : C.bg,
+              fontSize: Math.round(box * 0.6),
+              fontWeight: 700,
+            }}
+          >
+            {FORM_LETTER[result]}
+          </div>
+        ))}
     </div>
   );
 }
@@ -148,7 +154,15 @@ export function Moved({ by, size }: { by?: number; size: number }) {
   const tint = up ? C.win : C.loss;
   const arrow = Math.round(size * 0.7);
   return (
-    <div style={{ display: "flex", alignItems: "center", fontSize: size, fontWeight: 700, color: tint }}>
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        fontSize: size,
+        fontWeight: 700,
+        color: tint,
+      }}
+    >
       <svg width={arrow} height={arrow} viewBox="0 0 10 10" style={{ marginRight: 4 }}>
         <path d={up ? "M5 1 L9.5 9 L0.5 9 Z" : "M0.5 1 L9.5 1 L5 9 Z"} fill={tint} />
       </svg>
@@ -211,7 +225,12 @@ function LineUp({
   const face = Math.min(42, height - 8);
   const box = Math.min(24, Math.round(height * 0.48));
   const runs = side.players.some((player) => player.results && player.results.length > 0);
-  const label = { display: "flex", justifyContent: "center", fontSize: 15, color: C.muted } as const;
+  const label = {
+    display: "flex",
+    justifyContent: "center",
+    fontSize: 15,
+    color: C.muted,
+  } as const;
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>
       <div
@@ -227,10 +246,14 @@ function LineUp({
       >
         <div style={{ display: "flex", flex: 1 }}>{side.name.toUpperCase()}</div>
         {labelled && side.players.some((player) => player.change !== undefined) && (
-          <div style={{ ...label, justifyContent: "flex-end", width: MOVE, marginRight: 22 }}>RATING</div>
+          <div style={{ ...label, justifyContent: "flex-end", width: MOVE, marginRight: 22 }}>
+            RATING
+          </div>
         )}
         {labelled && runs && (
-          <div style={{ ...label, width: RESULTS_SHOWN * box + (RESULTS_SHOWN - 1) * FORM_GAP }}>LAST {RESULTS_SHOWN}</div>
+          <div style={{ ...label, width: RESULTS_SHOWN * box + (RESULTS_SHOWN - 1) * FORM_GAP }}>
+            LAST {RESULTS_SHOWN}
+          </div>
         )}
         {labelled && side.players.some((player) => player.rank !== undefined) && (
           <div style={{ ...label, justifyContent: "flex-end", width: PLACE }}>POS</div>
@@ -394,12 +417,16 @@ function Side({
   const above = side.chance === undefined ? undefined : actual - side.chance;
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: align, width: 300 }}>
-      <div style={{ display: "flex", fontSize: 44, fontWeight: 700, color: side.won ? tint : C.text }}>
+      <div
+        style={{ display: "flex", fontSize: 44, fontWeight: 700, color: side.won ? tint : C.text }}
+      >
         {side.name}
       </div>
       {side.points !== undefined && (
         <div style={{ display: "flex", alignItems: "baseline", marginTop: 6, fontSize: 24 }}>
-          <span style={{ fontWeight: 700, color: swingTint(side.points) }}>{signed(side.points)}</span>
+          <span style={{ fontWeight: 700, color: swingTint(side.points) }}>
+            {signed(side.points)}
+          </span>
           <span style={{ marginLeft: 8, color: C.muted }}>each for the result</span>
         </div>
       )}
@@ -461,154 +488,177 @@ export function matchCardImage(card: ShareCard, fonts: ImageFont[]): ImageRespon
     (tables.length > 0 ? H.tables : 0);
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
+        height: "100%",
+        padding: PAD,
+        background: C.bg,
+        // A wash behind the scoreline, so the card has a centre of gravity
+        // rather than reading as a table.
+        backgroundImage: `radial-gradient(800px 420px at 50% 14%, ${C.surface} 0%, ${C.bg} 70%)`,
+        fontFamily: "Archivo",
+        color: C.text,
+      }}
+    >
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          width: "100%",
-          height: "100%",
-          padding: PAD,
-          background: C.bg,
-          // A wash behind the scoreline, so the card has a centre of gravity
-          // rather than reading as a table.
-          backgroundImage: `radial-gradient(800px 420px at 50% 14%, ${C.surface} 0%, ${C.bg} 70%)`,
-          fontFamily: "Archivo",
-          color: C.text,
+          justifyContent: "space-between",
+          alignItems: "center",
+          height: H.header,
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: H.header }}>
-          <div style={{ display: "flex", color: C.muted, fontSize: 26 }}>
-            {card.date}
-            {card.location ? `  ·  ${card.location}` : ""}
-          </div>
-          <div style={{ display: "flex", fontSize: 24, fontWeight: 700, letterSpacing: 3, color: C.accent }}>
-            THE DUGOUT
-          </div>
+        <div style={{ display: "flex", color: C.muted, fontSize: 26 }}>
+          {card.date}
+          {card.location ? `  ·  ${card.location}` : ""}
         </div>
-
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginTop: 32,
-            height: 156,
-          }}
-        >
-          <Side side={card.a} tint={tintA} align="flex-start" actual={card.a.won ? 1 : drawn ? 0.5 : 0} />
-          {scored ? (
-            <div style={{ display: "flex", alignItems: "center", fontSize: 128, fontWeight: 700 }}>
-              <span style={{ color: tintA }}>{card.a.score}</span>
-              <span style={{ color: C.border, margin: "0 20px" }}>–</span>
-              <span style={{ color: tintB }}>{card.b.score}</span>
-            </div>
-          ) : (
-            // Nobody counted the goals, which is most nights. The headline
-            // still says who won, so the space goes to the sides instead of a
-            // pair of noughts that were never true.
-            <div style={{ display: "flex", fontSize: 60, fontWeight: 700, color: C.border }}>v</div>
-          )}
-          <Side side={card.b} tint={tintB} align="flex-end" actual={card.b.won ? 1 : drawn ? 0.5 : 0} />
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            marginTop: 10,
-            height: 44,
-            fontSize: 34,
+            fontSize: 24,
             fontWeight: 700,
-            color: drawn ? C.draw : scored ? C.muted : C.win,
+            letterSpacing: 3,
+            color: C.accent,
           }}
         >
-          {scored ? card.blurb : card.headline}
+          THE DUGOUT
         </div>
+      </div>
 
-        {card.story.length > 0 && (
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              marginTop: 28,
-              padding: "20px 28px",
-              borderRadius: 20,
-              background: C.surface,
-              border: `2px solid ${C.border}`,
-            }}
-          >
-            {card.story.map((line, index) => (
-              <div
-                key={line}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  height: 40,
-                  marginTop: index === 0 ? 0 : 6,
-                  fontSize: 28,
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    width: 10,
-                    height: 10,
-                    marginRight: 18,
-                    borderRadius: 5,
-                    background: C.accent,
-                    flexShrink: 0,
-                  }}
-                />
-                {/* Cut rather than wrapped: each line has its one row. */}
-                <div
-                  style={{
-                    display: "flex",
-                    flex: 1,
-                    minWidth: 0,
-                    overflow: "hidden",
-                    whiteSpace: "nowrap",
-                    textOverflow: "ellipsis",
-                  }}
-                >
-                  {line}
-                </div>
-              </div>
-            ))}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          marginTop: 32,
+          height: 156,
+        }}
+      >
+        <Side
+          side={card.a}
+          tint={tintA}
+          align="flex-start"
+          actual={card.a.won ? 1 : drawn ? 0.5 : 0}
+        />
+        {scored ? (
+          <div style={{ display: "flex", alignItems: "center", fontSize: 128, fontWeight: 700 }}>
+            <span style={{ color: tintA }}>{card.a.score}</span>
+            <span style={{ color: C.border, margin: "0 20px" }}>–</span>
+            <span style={{ color: tintB }}>{card.b.score}</span>
           </div>
+        ) : (
+          // Nobody counted the goals, which is most nights. The headline
+          // still says who won, so the space goes to the sides instead of a
+          // pair of noughts that were never true.
+          <div style={{ display: "flex", fontSize: 60, fontWeight: 700, color: C.border }}>v</div>
         )}
+        <Side
+          side={card.b}
+          tint={tintB}
+          align="flex-end"
+          actual={card.b.won ? 1 : drawn ? 0.5 : 0}
+        />
+      </div>
 
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          marginTop: 10,
+          height: 44,
+          fontSize: 34,
+          fontWeight: 700,
+          color: drawn ? C.draw : scored ? C.muted : C.win,
+        }}
+      >
+        {scored ? card.blurb : card.headline}
+      </div>
+
+      {card.story.length > 0 && (
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            flex: 1,
-            justifyContent: "center",
             marginTop: 28,
+            padding: "20px 28px",
+            borderRadius: 20,
+            background: C.surface,
+            border: `2px solid ${C.border}`,
           }}
         >
-          <LineUp side={card.a} tint={tintA} height={row} labelled />
-          <div style={{ display: "flex", height: 20 }} />
-          <LineUp side={card.b} tint={tintB} height={row} labelled={false} />
+          {card.story.map((line, index) => (
+            <div
+              key={line}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                height: 40,
+                marginTop: index === 0 ? 0 : 6,
+                fontSize: 28,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  width: 10,
+                  height: 10,
+                  marginRight: 18,
+                  borderRadius: 5,
+                  background: C.accent,
+                  flexShrink: 0,
+                }}
+              />
+              {/* Cut rather than wrapped: each line has its one row. */}
+              <div
+                style={{
+                  display: "flex",
+                  flex: 1,
+                  minWidth: 0,
+                  overflow: "hidden",
+                  whiteSpace: "nowrap",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {line}
+              </div>
+            </div>
+          ))}
         </div>
+      )}
 
-        {tables.length > 0 && (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: tables.length === 1 ? "center" : "space-between",
-              marginTop: 28,
-              paddingTop: 24,
-              borderTop: `2px solid ${C.border}`,
-            }}
-          >
-            {tables}
-          </div>
-        )}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          flex: 1,
+          justifyContent: "center",
+          marginTop: 28,
+        }}
+      >
+        <LineUp side={card.a} tint={tintA} height={row} labelled />
+        <div style={{ display: "flex", height: 20 }} />
+        <LineUp side={card.b} tint={tintB} height={row} labelled={false} />
       </div>
-    ),
-    { width: WIDTH, height, fonts }
+
+      {tables.length > 0 && (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: tables.length === 1 ? "center" : "space-between",
+            marginTop: 28,
+            paddingTop: 24,
+            borderTop: `2px solid ${C.border}`,
+          }}
+        >
+          {tables}
+        </div>
+      )}
+    </div>,
+    { width: WIDTH, height, fonts },
   );
 }
 

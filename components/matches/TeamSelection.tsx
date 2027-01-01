@@ -1,10 +1,12 @@
 "use client";
 
-import { useMemo } from "react";
 import { Shield, Users } from "lucide-react";
-import { Player } from "@/types";
-import Formation from "./team-randomizer/Formation";
+import { useMemo } from "react";
+
 import PlayerAvatar from "@/components/players/PlayerAvatar";
+import { Player } from "@/types";
+
+import Formation from "./team-randomizer/Formation";
 
 interface TeamSelectionProps {
   teamA: string[];
@@ -32,11 +34,11 @@ const TeamSelection = ({
 }: TeamSelectionProps) => {
   const teamAPlayers = useMemo(
     () => players.filter((player) => teamA.includes(player.id)),
-    [players, teamA]
+    [players, teamA],
   );
   const teamBPlayers = useMemo(
     () => players.filter((player) => teamB.includes(player.id)),
-    [players, teamB]
+    [players, teamB],
   );
 
   // Picked to play, but on neither side — usually because they were taken off
@@ -48,10 +50,10 @@ const TeamSelection = ({
           (player) =>
             selectedPlayers.includes(player.id) &&
             !teamA.includes(player.id) &&
-            !teamB.includes(player.id)
+            !teamB.includes(player.id),
         )
         .sort((a, b) => a.name.localeCompare(b.name)),
-    [players, selectedPlayers, teamA, teamB]
+    [players, selectedPlayers, teamA, teamB],
   );
 
   return (
@@ -85,10 +87,8 @@ const TeamSelection = ({
               <li key={player.id}>
                 <button
                   type="button"
-                  onClick={() =>
-                    togglePlayer(teamA.length <= teamB.length ? "A" : "B", player.id)
-                  }
-                  className="focus-ring tap flex items-center gap-2 rounded-full border border-border bg-surface py-1 pl-1 pr-3 text-sm transition-colors hover:border-accent"
+                  onClick={() => togglePlayer(teamA.length <= teamB.length ? "A" : "B", player.id)}
+                  className="focus-ring tap flex items-center gap-2 rounded-full border border-border bg-surface py-1 pr-3 pl-1 text-sm transition-colors hover:border-accent"
                 >
                   <PlayerAvatar name={player.name} image={player.image} size="xs" />
                   <span className="truncate">{player.name}</span>

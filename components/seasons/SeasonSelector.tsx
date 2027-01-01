@@ -1,8 +1,7 @@
+import { ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
-
 import React from "react";
 
-import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -19,15 +18,14 @@ interface SeasonSelectorProps {
 
 const SeasonSelector = ({ seasons, currentSeasonId }: SeasonSelectorProps) => {
   const router = useRouter();
-  
-  const currentSeason = seasons.find(s => s.id === currentSeasonId) || 
-                         seasons.find(s => s.isCurrent) ||
-                         seasons[0];
-  
+
+  const currentSeason =
+    seasons.find((s) => s.id === currentSeasonId) || seasons.find((s) => s.isCurrent) || seasons[0];
+
   if (!currentSeason) {
     return null;
   }
-  
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -44,9 +42,7 @@ const SeasonSelector = ({ seasons, currentSeasonId }: SeasonSelectorProps) => {
             className={season.id === currentSeason.id ? "bg-muted" : ""}
           >
             {season.name}
-            {season.isCurrent && (
-              <span className="ml-2 rounded-full bg-win h-2 w-2"></span>
-            )}
+            {season.isCurrent && <span className="ml-2 h-2 w-2 rounded-full bg-win"></span>}
           </DropdownMenuItem>
         ))}
         <DropdownMenuItem onClick={() => router.push("/seasons")}>

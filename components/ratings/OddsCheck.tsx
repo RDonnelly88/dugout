@@ -1,9 +1,10 @@
 "use client";
 
 import { useMemo } from "react";
+
 import { calibration } from "@/lib/calibration";
-import { matchExpectations, type Ledger } from "@/lib/expected-wins";
 import { XW } from "@/lib/config";
+import { matchExpectations, type Ledger } from "@/lib/expected-wins";
 import { cn } from "@/lib/utils";
 import type { Match } from "@/types";
 
@@ -47,7 +48,7 @@ function Band({ label, ledger }: { label: string; ledger: Ledger }) {
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-3 text-sm">
         <span className="font-medium">{label}</span>
-        <span className="text-xs text-muted-foreground tabular">
+        <span className="tabular text-xs text-muted-foreground">
           {ledger.played} {ledger.played === 1 ? "game" : "games"}
         </span>
       </div>
@@ -56,7 +57,10 @@ function Band({ label, ledger }: { label: string; ledger: Ledger }) {
         <span className="absolute inset-y-0 left-1/2 border-l border-dashed border-border-strong" />
         <span
           className="absolute inset-y-1 rounded-sm bg-accent/20"
-          style={{ left: at(expected - luck), width: `calc(${at(expected + luck)} - ${at(expected - luck)})` }}
+          style={{
+            left: at(expected - luck),
+            width: `calc(${at(expected + luck)} - ${at(expected - luck)})`,
+          }}
         />
         <span
           className="absolute inset-y-0.5 w-0.5 -translate-x-1/2 bg-muted-foreground"
@@ -67,7 +71,7 @@ function Band({ label, ledger }: { label: string; ledger: Ledger }) {
           style={{ left: at(took) }}
         />
       </div>
-      <p className="text-xs text-muted-foreground tabular">
+      <p className="tabular text-xs text-muted-foreground">
         Expected to take {pct(expected)}, took {pct(took)} ({ledger.wins}W {ledger.draws}D{" "}
         {ledger.losses}L) · <span className={cn("font-medium", said.tone)}>{said.text}</span>
       </p>
@@ -92,12 +96,15 @@ export default function OddsCheck({ matches }: { matches: Match[] }) {
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
         Over all {all.played} games, the side the ratings fancied was expected to take{" "}
-        <span className="font-medium text-foreground tabular">{all.expected.toFixed(1)}</span>{" "}
-        wins and took{" "}
-        <span className="font-medium text-foreground tabular">{all.actual.toFixed(1)}</span>, a draw
-        counting a half: <span className={cn("font-medium", verdict(all).tone)}>{verdict(all).text.toLowerCase()}</span>.
-        Sides picked by rating are meant to be close, so most games are near a coin-flip; split
-        by how clear the favourite was, here is each share of them.
+        <span className="tabular font-medium text-foreground">{all.expected.toFixed(1)}</span> wins
+        and took{" "}
+        <span className="tabular font-medium text-foreground">{all.actual.toFixed(1)}</span>, a draw
+        counting a half:{" "}
+        <span className={cn("font-medium", verdict(all).tone)}>
+          {verdict(all).text.toLowerCase()}
+        </span>
+        . Sides picked by rating are meant to be close, so most games are near a coin-flip; split by
+        how clear the favourite was, here is each share of them.
       </p>
 
       <div className="space-y-4">

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Check, Copy, Download, Loader2, Share2 } from "lucide-react";
+import { useEffect, useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -90,9 +91,7 @@ export default function ShareImageButton({
     if (!image) return;
     try {
       const blob = await (await fetch(image)).blob();
-      await navigator.clipboard.write([
-        new ClipboardItem({ "image/png": blob }),
-      ]);
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -113,11 +112,7 @@ export default function ShareImageButton({
         onClick={share}
         disabled={busy}
       >
-        {busy ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
-        ) : (
-          <Share2 className="h-4 w-4" />
-        )}
+        {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Share2 className="h-4 w-4" />}
         {label}
       </Button>
 
@@ -138,11 +133,7 @@ export default function ShareImageButton({
           {/* A plain `img`: a blob URL is memory this tab already holds, so
               there is nothing for the image optimiser to fetch or resize. */}
           {image && (
-            <img
-              src={image}
-              alt={alt}
-              className="w-full rounded-xl border border-border"
-            />
+            <img src={image} alt={alt} className="w-full rounded-xl border border-border" />
           )}
 
           <div className="flex flex-wrap gap-2">
@@ -153,11 +144,7 @@ export default function ShareImageButton({
               </a>
             </Button>
             <Button variant="outline" className="gap-1" onClick={copy}>
-              {copied ? (
-                <Check className="h-4 w-4 text-win" />
-              ) : (
-                <Copy className="h-4 w-4" />
-              )}
+              {copied ? <Check className="h-4 w-4 text-win" /> : <Copy className="h-4 w-4" />}
               {copied ? "Copied" : "Copy it"}
             </Button>
           </div>

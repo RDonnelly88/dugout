@@ -1,7 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { updatePlayer } from "@/lib/db";
+
 import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
+import { updatePlayer } from "@/lib/db";
 import type { Player } from "@/types";
 
 /**
@@ -24,7 +25,7 @@ export function useSetActive() {
       await queryClient.cancelQueries({ queryKey: key });
       const previous = queryClient.getQueryData<Player[]>(key);
       queryClient.setQueryData<Player[]>(key, (squad) =>
-        squad?.map((p) => (p.id === id ? { ...p, isActive: active } : p))
+        squad?.map((p) => (p.id === id ? { ...p, isActive: active } : p)),
       );
       return { previous };
     },

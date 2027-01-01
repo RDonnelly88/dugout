@@ -315,13 +315,11 @@ html[data-theme="dark"] {
     background-color: hsl(var(--bg));
     color: hsl(var(--foreground));
     font-family: var(--font-display);
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
     -webkit-font-smoothing: antialiased;
-    background-image: radial-gradient(
-      circle at 50% -10%,
-      hsl(var(--glow) / 0.07),
-      transparent 55%
-    );
+    background-image: radial-gradient(circle at 50% -10%, hsl(var(--glow) / 0.07), transparent 55%);
     background-attachment: fixed;
   }
 }
@@ -335,7 +333,7 @@ html[data-theme="dark"] {
 
 /* The small tracked-out label above a value. */
 .eyebrow {
-  @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground;
+  @apply font-mono text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase;
 }
 
 /* Minimum comfortable touch target, for icon-only controls whose hit area
@@ -432,12 +430,7 @@ html[data-theme="dark"] {
     position: absolute;
     inset: 0;
     transform: translateX(-100%);
-    background: linear-gradient(
-      90deg,
-      transparent,
-      hsl(var(--border) / 0.6),
-      transparent
-    );
+    background: linear-gradient(90deg, transparent, hsl(var(--border) / 0.6), transparent);
     animation: sheen 1.4s ease-in-out infinite;
   }
 }
@@ -606,7 +599,7 @@ html[data-theme="dark"] {
  */
 
 @utility page-container {
-  @apply w-full max-w-[1200px] mx-auto px-4 py-6 md:px-6 md:py-8;
+  @apply mx-auto w-full max-w-[1200px] px-4 py-6 md:px-6 md:py-8;
 }
 
 @utility page-header {
@@ -615,7 +608,7 @@ html[data-theme="dark"] {
 
 /* The small tracked line above a title: whose app this is. */
 @utility page-kicker {
-  @apply font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-accent;
+  @apply font-mono text-[11px] font-semibold tracking-[0.28em] text-accent uppercase;
 }
 
 /* The one h1 on the page, at the size of a programme cover: the display face
@@ -717,11 +710,7 @@ html[data-theme="dark"] {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      135deg,
-      hsl(0 0% 100% / 0.08) 0%,
-      hsl(0 0% 100% / 0) 100%
-    );
+    background: linear-gradient(135deg, hsl(0 0% 100% / 0.08) 0%, hsl(0 0% 100% / 0) 100%);
     border-radius: 0.5rem;
     z-index: 2;
   }

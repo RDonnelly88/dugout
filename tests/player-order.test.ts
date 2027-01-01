@@ -1,14 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { orderPlayers, type Sortable } from "@/lib/player-order";
+
 import type { PlayerRating } from "@/lib/elo";
+import { orderPlayers, type Sortable } from "@/lib/player-order";
 
-const rated = (rating: number): PlayerRating =>
-  ({ rating }) as PlayerRating;
+const rated = (rating: number): PlayerRating => ({ rating }) as PlayerRating;
 
-const p = (
-  name: string,
-  bits: Partial<Omit<Sortable, "id" | "name">> = {}
-): Sortable => ({
+const p = (name: string, bits: Partial<Omit<Sortable, "id" | "name">> = {}): Sortable => ({
   id: name,
   name,
   rating: undefined,
@@ -67,10 +64,7 @@ describe("orderPlayers", () => {
   });
 
   it("sorts by win rate rather than wins", () => {
-    const squad = [
-      p("busy", { played: 40, wins: 20 }),
-      p("sharp", { played: 4, wins: 3 }),
-    ];
+    const squad = [p("busy", { played: 40, wins: 20 }), p("sharp", { played: 4, wins: 3 })];
 
     expect(order(squad, "winRate")).toEqual(["sharp", "busy"]);
   });

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { headToHead, rate } from "@/lib/head-to-head";
 import type { Match } from "@/types";
 
@@ -19,11 +20,7 @@ function match(a: string[], b: string[], scoreA: number, scoreB: number): Match 
 
 describe("headToHead", () => {
   it("counts a win as teammates for both of them", () => {
-    const { together, against } = headToHead(
-      [match(["a", "b"], ["c"], 3, 1)],
-      "a",
-      "b"
-    );
+    const { together, against } = headToHead([match(["a", "b"], ["c"], 3, 1)], "a", "b");
 
     expect(together).toEqual({ played: 1, wins: 1, draws: 0, losses: 0 });
     expect(against.played).toBe(0);
@@ -53,7 +50,7 @@ describe("headToHead", () => {
     const { together, against } = headToHead(
       [match(["a"], ["c"], 3, 0), match(["b"], ["c"], 3, 0)],
       "a",
-      "b"
+      "b",
     );
 
     expect(together.played).toBe(0);
@@ -74,7 +71,7 @@ describe("headToHead", () => {
         match(["a", "c"], ["b", "d"], 2, 2), // opposed, drew
       ],
       "a",
-      "b"
+      "b",
     );
 
     expect(together).toEqual({ played: 2, wins: 1, draws: 0, losses: 1 });

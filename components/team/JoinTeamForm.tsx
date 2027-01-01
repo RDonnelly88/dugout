@@ -1,12 +1,12 @@
-
+import { AlertCircle } from "lucide-react";
 import { useState } from "react";
+
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const JoinTeamForm = () => {
   const [teamId, setTeamId] = useState("");
@@ -18,7 +18,7 @@ const JoinTeamForm = () => {
   const handleJoinTeam = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError("");
-    
+
     if (!teamId.trim()) {
       setFormError("Please enter a team ID to join");
       toast({
@@ -30,10 +30,10 @@ const JoinTeamForm = () => {
     }
 
     setIsJoining(true);
-    
+
     try {
       const { error, success } = await joinTeamById(teamId);
-      
+
       if (error) {
         console.error("Failed to join team:", error);
         setFormError(error.message || String(error));
@@ -64,7 +64,7 @@ const JoinTeamForm = () => {
   };
 
   return (
-    <Card className="bg-surface border-border">
+    <Card className="border-border bg-surface">
       <CardHeader>
         <CardTitle>Join Existing Team</CardTitle>
         <CardDescription>Enter a team ID to join as a member</CardDescription>
@@ -83,10 +83,10 @@ const JoinTeamForm = () => {
               placeholder="Enter team ID"
               value={teamId}
               onChange={(e) => setTeamId(e.target.value)}
-              className="bg-surface-2 border-border"
+              className="border-border bg-surface-2"
             />
           </div>
-          <Button 
+          <Button
             type="submit"
             className="w-full bg-primary hover:bg-primary/90"
             disabled={isJoining || !teamId.trim()}

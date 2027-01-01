@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
-import { supabaseServer } from "@/lib/supabase-server";
-import { getThemePreference } from "@/lib/theme-server";
-import { themeInitScript } from "@/lib/theme";
+
 import { Providers } from "@/components/providers";
+import { supabaseServer } from "@/lib/supabase-server";
+import { themeInitScript } from "@/lib/theme";
+import { getThemePreference } from "@/lib/theme-server";
+
 import "./globals.css";
 
 // Self-hosted at build time by next/font — no runtime request to Google, no
@@ -42,19 +44,17 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Both resolved server-side so the first paint knows who is signed in and
   // which theme they chose. `getUser()` revalidates against the auth server;
   // `getSession()` only reads the cookie and can't be trusted.
   const supabase = await supabaseServer();
-  const [{ data: { user } }, theme] = await Promise.all([
-    supabase.auth.getUser(),
-    getThemePreference(),
-  ]);
+  const [
+    {
+      data: { user },
+    },
+    theme,
+  ] = await Promise.all([supabase.auth.getUser(), getThemePreference()]);
 
   return (
     <html

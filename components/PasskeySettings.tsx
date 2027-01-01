@@ -1,20 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import type { PasskeyListItem } from "@supabase/supabase-js";
 import { format } from "date-fns";
 import { Fingerprint, KeyRound, Loader2, Trash2 } from "lucide-react";
-import type { PasskeyListItem } from "@supabase/supabase-js";
-import { supabase } from "@/lib/supabase-browser";
-import { passkeyErrorMessage, supportsWebAuthn } from "@/lib/passkeys";
+import { useCallback, useEffect, useState } from "react";
+
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { passkeyErrorMessage, supportsWebAuthn } from "@/lib/passkeys";
+import { supabase } from "@/lib/supabase-browser";
 
 /**
  * Passkey enrolment and management.
@@ -123,8 +118,8 @@ export default function PasskeySettings() {
           Passkeys
         </CardTitle>
         <CardDescription>
-          Sign in with your fingerprint, face or device PIN instead of a
-          password. Your password keeps working either way.
+          Sign in with your fingerprint, face or device PIN instead of a password. Your password
+          keeps working either way.
         </CardDescription>
       </CardHeader>
 
@@ -134,16 +129,12 @@ export default function PasskeySettings() {
             {error}
           </p>
         )}
-        {message && (
-          <output className="block text-sm text-accent">{message}</output>
-        )}
+        {message && <output className="block text-sm text-accent">{message}</output>}
 
         {passkeys === null ? (
           <p className="text-sm text-muted-foreground">Loading…</p>
         ) : passkeys.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            No passkeys yet.
-          </p>
+          <p className="text-sm text-muted-foreground">No passkeys yet.</p>
         ) : (
           <ul className="space-y-2">
             {passkeys.map((passkey) => (
@@ -160,12 +151,8 @@ export default function PasskeySettings() {
                       aria-label="Passkey name"
                       className="h-9"
                     />
-                    <div className="flex gap-2 shrink-0">
-                      <Button
-                        size="sm"
-                        onClick={() => saveName(passkey.id)}
-                        disabled={busy}
-                      >
+                    <div className="flex shrink-0 gap-2">
+                      <Button size="sm" onClick={() => saveName(passkey.id)} disabled={busy}>
                         Save
                       </Button>
                       <Button
@@ -181,7 +168,7 @@ export default function PasskeySettings() {
                 ) : (
                   <>
                     <div className="min-w-0">
-                      <p className="text-sm font-medium truncate">
+                      <p className="truncate text-sm font-medium">
                         {passkey.friendly_name || "Unnamed passkey"}
                       </p>
                       <p className="text-xs text-muted-foreground">
@@ -190,7 +177,7 @@ export default function PasskeySettings() {
                           ` · last used ${format(new Date(passkey.last_used_at), "d MMM yyyy")}`}
                       </p>
                     </div>
-                    <div className="flex gap-2 shrink-0">
+                    <div className="flex shrink-0 gap-2">
                       <Button
                         size="sm"
                         variant="ghost"
@@ -223,20 +210,19 @@ export default function PasskeySettings() {
           <Button onClick={register} disabled={busy} className="w-full sm:w-auto">
             {busy ? (
               <>
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" aria-hidden />
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />
                 Waiting for your device…
               </>
             ) : (
               <>
-                <Fingerprint className="h-4 w-4 mr-2" aria-hidden />
+                <Fingerprint className="mr-2 h-4 w-4" aria-hidden />
                 Add a passkey
               </>
             )}
           </Button>
         ) : (
           <p className="text-sm text-muted-foreground">
-            This browser can&apos;t create passkeys. Anything added elsewhere
-            still shows above.
+            This browser can&apos;t create passkeys. Anything added elsewhere still shows above.
           </p>
         )}
       </CardContent>

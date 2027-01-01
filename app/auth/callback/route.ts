@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
+import { NextResponse } from "next/server";
+
 import { supabaseServer } from "@/lib/supabase-server";
 
 /**
@@ -25,8 +26,7 @@ export async function GET(request: Request) {
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
   const next = searchParams.get("next");
-  const authError =
-    searchParams.get("error_description") ?? searchParams.get("error");
+  const authError = searchParams.get("error_description") ?? searchParams.get("error");
 
   const forwardedHost = request.headers.get("x-forwarded-host");
   const forwardedProto = request.headers.get("x-forwarded-proto") ?? "https";

@@ -1,4 +1,3 @@
-
 import { Json } from "@/lib/database.types";
 import { Match, MatchStatus, Player, Season, TeamInfo } from "@/types";
 
@@ -19,7 +18,9 @@ export const mapSupabasePlayerToPlayer = (data: any): Player => {
 };
 
 // Helper function to map our Player type to Supabase format
-export const mapPlayerToSupabase = (player: Omit<Player, "id" | "createdAt" | "updatedAt">): any => {
+export const mapPlayerToSupabase = (
+  player: Omit<Player, "id" | "createdAt" | "updatedAt">,
+): any => {
   return {
     name: player.name,
     image: player.image || player.imageUrl,
@@ -31,7 +32,7 @@ export const mapPlayerToSupabase = (player: Omit<Player, "id" | "createdAt" | "u
 // Helper function to map Supabase match response to our Match type
 export const mapSupabaseMatchToMatch = (data: any): Match => {
   if (!data) return data;
-  
+
   return {
     id: data.id,
     date: data.date,
@@ -43,7 +44,7 @@ export const mapSupabaseMatchToMatch = (data: any): Match => {
     createdAt: data.created_at,
     updatedAt: data.updated_at,
     seasonId: data.season_id,
-    teamId: data.team_id
+    teamId: data.team_id,
   };
 };
 
@@ -59,7 +60,7 @@ export const mapSupabaseMatchToMatch = (data: any): Match => {
  * is null for a match with no result, which is a value, not an absence.
  */
 export const mapMatchUpdateToSupabase = (
-  updates: Partial<Omit<Match, "id" | "createdAt" | "updatedAt">>
+  updates: Partial<Omit<Match, "id" | "createdAt" | "updatedAt">>,
 ): Record<string, unknown> => {
   const columns: Record<string, unknown> = {};
 
@@ -85,14 +86,14 @@ export const mapMatchToSupabase = (match: Omit<Match, "id" | "createdAt" | "upda
     status: match.status,
     outcome: match.outcome ?? null,
     season_id: match.seasonId,
-    team_id: match.teamId
+    team_id: match.teamId,
   };
 };
 
 // Helper function to map Supabase season response to our Season type
 export const mapSupabaseToSeason = (data: any): Season => {
   if (!data) return data;
-  
+
   return {
     id: data.id,
     name: data.name,
@@ -102,18 +103,20 @@ export const mapSupabaseToSeason = (data: any): Season => {
     isFinished: data.is_finished || false,
     teamId: data.team_id,
     createdAt: data.created_at,
-    updatedAt: data.updated_at
+    updatedAt: data.updated_at,
   };
 };
 
 // Helper function to map our Season type to Supabase format
-export const mapSeasonToSupabase = (season: Omit<Season, "id" | "createdAt" | "updatedAt">): any => {
+export const mapSeasonToSupabase = (
+  season: Omit<Season, "id" | "createdAt" | "updatedAt">,
+): any => {
   return {
     name: season.name,
     start_date: season.startDate,
     end_date: season.endDate,
     is_current: season.isCurrent,
     is_finished: season.isFinished || false,
-    team_id: season.teamId
+    team_id: season.teamId,
   };
 };

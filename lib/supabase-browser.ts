@@ -1,6 +1,7 @@
 import { createBrowserClient } from "@supabase/ssr";
-import { env } from "./env";
+
 import type { Database } from "./database.types";
+import { env } from "./env";
 
 /**
  * Browser Supabase client, typed from the generated schema so query results
@@ -20,5 +21,5 @@ export const supabase = createBrowserClient<Database>(
     // throw at call time rather than failing to typecheck, so the flag and the
     // calls have to be kept together.
     auth: { experimental: { passkey: true } },
-  }
+  },
 );

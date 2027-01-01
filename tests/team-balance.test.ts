@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { alternateSplit, leagueOrder, randomSplit, splitTeams } from "@/lib/team-balance";
 
 interface P {
@@ -6,8 +7,7 @@ interface P {
   weight: number;
 }
 
-const squad = (weights: number[]): P[] =>
-  weights.map((weight, i) => ({ id: `p${i}`, weight }));
+const squad = (weights: number[]): P[] => weights.map((weight, i) => ({ id: `p${i}`, weight }));
 
 const weightOf = (p: P) => p.weight;
 const ids = (xs: P[]) => xs.map((p) => p.id).sort();
@@ -47,11 +47,7 @@ describe("splitTeams", () => {
 
   it("finds the even split when one exists", () => {
     // 1+8 and 4+5 both make nine.
-    const { strengthA, strengthB } = splitTeams(
-      squad([1, 4, 5, 8]),
-      "rating",
-      weightOf
-    );
+    const { strengthA, strengthB } = splitTeams(squad([1, 4, 5, 8]), "rating", weightOf);
 
     expect(strengthA).toBe(strengthB);
   });
@@ -108,9 +104,7 @@ describe("splitTeams", () => {
   it("still splits a crowd too large to enumerate", () => {
     // Above the exhaustive limit the greedy pass takes over; it must still
     // return two sensible sides rather than give up.
-    const players = squad(
-      Array.from({ length: 24 }, (_, i) => 1000 + i * 7)
-    );
+    const players = squad(Array.from({ length: 24 }, (_, i) => 1000 + i * 7));
     const { teamA, teamB, difference } = splitTeams(players, "rating", weightOf);
 
     expect(teamA).toHaveLength(12);

@@ -36,7 +36,7 @@ export default function MinGamesStepper({
       >
         <Minus className="h-3.5 w-3.5" />
       </button>
-      <span className="min-w-[6.5rem] text-center font-medium tabular" aria-live="polite">
+      <span className="tabular min-w-[6.5rem] text-center font-medium" aria-live="polite">
         {value}+ games
       </span>
       <button

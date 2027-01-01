@@ -1,6 +1,6 @@
-
-import React from "react";
 import { AlertTriangle } from "lucide-react";
+import React from "react";
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -34,7 +34,10 @@ const DeleteMatchDialog = ({ match, onOpenChange, onConfirmDelete }: DeleteMatch
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirmDelete} className="bg-destructive hover:bg-destructive">
+          <AlertDialogAction
+            onClick={onConfirmDelete}
+            className="bg-destructive hover:bg-destructive"
+          >
             Delete
           </AlertDialogAction>
         </AlertDialogFooter>

@@ -32,12 +32,10 @@ export function escapeCell(value: unknown): string {
 /** A row per record, with the header taken from the column list. */
 export function toCsv<T>(
   rows: T[],
-  columns: { header: string; value: (row: T) => unknown }[]
+  columns: { header: string; value: (row: T) => unknown }[],
 ): string {
   const header = columns.map((c) => escapeCell(c.header)).join(",");
-  const body = rows.map((row) =>
-    columns.map((c) => escapeCell(c.value(row))).join(",")
-  );
+  const body = rows.map((row) => columns.map((c) => escapeCell(c.value(row))).join(","));
   // A trailing newline: some tools drop the last row without one.
   return [header, ...body].join("\r\n") + "\r\n";
 }

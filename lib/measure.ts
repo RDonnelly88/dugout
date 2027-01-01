@@ -24,7 +24,9 @@ export type Measure = "record" | "odds";
 type Games = Pick<Ledger, "played" | "wins" | "draws">;
 
 export function pointsPerGame(games: Games, values: PointValues): number {
-  return games.played > 0 ? (games.wins * values.win + games.draws * values.draw) / games.played : 0;
+  return games.played > 0
+    ? (games.wins * values.win + games.draws * values.draw) / games.played
+    : 0;
 }
 
 /** Points a game across many sets of games: everybody's, for a squad average. */
@@ -45,7 +47,7 @@ export function lean(
   ledger: Ledger,
   measure: Measure,
   values: PointValues,
-  baseline: number
+  baseline: number,
 ): number {
   return measure === "odds" ? ledger.above : pointsPerGame(ledger, values) - baseline;
 }
@@ -60,7 +62,7 @@ export function tone(
   ledger: Ledger,
   measure: Measure,
   values: PointValues,
-  baseline: number
+  baseline: number,
 ): "ahead" | "behind" | "level" {
   const by = lean(ledger, measure, values, baseline);
   const level = measure === "odds" ? 0.05 : values.win / 12;
@@ -76,7 +78,7 @@ export function listTone(
   ledger: Ledger,
   measure: Measure,
   values: PointValues,
-  baseline: number
+  baseline: number,
 ): "ahead" | "behind" | "level" {
   return enoughGames(ledger) ? tone(ledger, measure, values, baseline) : "level";
 }
@@ -103,12 +105,12 @@ export function rankBy<T extends { ledger: Ledger }>(
   entries: T[],
   measure: Measure,
   values: PointValues,
-  baseline: number
+  baseline: number,
 ): T[] {
   return [...entries].sort(
     (x, y) =>
       Number(enoughGames(y.ledger)) - Number(enoughGames(x.ledger)) ||
       lean(y.ledger, measure, values, baseline) - lean(x.ledger, measure, values, baseline) ||
-      y.ledger.played - x.ledger.played
+      y.ledger.played - x.ledger.played,
   );
 }

@@ -1,11 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { playerSeasons } from "@/lib/player-seasons";
-import { highlightsFor } from "@/lib/player-highlights";
+
 import { matchExpectations } from "@/lib/expected-wins";
+import { highlightsFor } from "@/lib/player-highlights";
+import { playerSeasons } from "@/lib/player-seasons";
 import type { Match, Season } from "@/types";
 
 let n = 0;
-function night(a: string[], b: string[], outcome: "a" | "b" | "draw", date: string, seasonId: string): Match {
+function night(
+  a: string[],
+  b: string[],
+  outcome: "a" | "b" | "draw",
+  date: string,
+  seasonId: string,
+): Match {
   n++;
   return {
     id: `m${n}`,
@@ -53,7 +60,9 @@ describe("playerSeasons", () => {
   });
 
   it("leaves out a season they sat out", () => {
-    expect(playerSeasons(matches, [...SEASONS, season("empty", "2024-01-01")], "x", VALUES)).toHaveLength(2);
+    expect(
+      playerSeasons(matches, [...SEASONS, season("empty", "2024-01-01")], "x", VALUES),
+    ).toHaveLength(2);
   });
 
   it("has no points or place without the table's values", () => {
@@ -78,7 +87,7 @@ describe("highlightsFor across seasons", () => {
       matches.filter((m) => m.seasonId === "new"),
       matchExpectations(matches),
       "x",
-      VALUES
+      VALUES,
     )!;
     expect(oneSeason.winRun).toBe(1);
   });

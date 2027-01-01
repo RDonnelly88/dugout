@@ -1,35 +1,20 @@
 "use client";
 
-import Link from "next/link";
-import { Suspense, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeftRight, Handshake, Swords } from "lucide-react";
-import { getMatches, getPlayers, getSeasonPlayerStats, getSeasons } from "@/lib/db";
-import { useTeam } from "@/contexts/TeamContext";
-import { usePlayerRecords } from "@/hooks/usePlayerRecords";
-import { usePlayerRatings } from "@/hooks/usePlayerRatings";
-import { headToHead, rate, type Tally } from "@/lib/head-to-head";
-import { winRate } from "@/lib/player-stats";
-import { displayRating } from "@/lib/elo";
-import { ratingSeries } from "@/lib/rating-series";
-import { outcomeOf } from "@/lib/match-result";
-import { ledger, matchExpectations, nightsFor, signedWins, type Ledger } from "@/lib/expected-wins";
-import Verdict from "@/components/xw/Verdict";
-import { emptyRecord } from "@/lib/player-stats";
+import { motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useMemo, useState } from "react";
+
+import PageHeader from "@/components/PageHeader";
 import PlayerAvatar from "@/components/players/PlayerAvatar";
 import RatingHistoryChart from "@/components/ratings/RatingHistoryChart";
 import RatingMakeup from "@/components/ratings/RatingMakeup";
 import { waterfallExtent } from "@/components/ratings/RatingWaterfall";
-import { fadingSummary, ratingBreakdown } from "@/lib/ratings-guide";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import StatsNav from "@/components/StatsNav";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -37,9 +22,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
-import PageHeader from "@/components/PageHeader";
-import StatsNav from "@/components/StatsNav";
+import Verdict from "@/components/xw/Verdict";
+import { useTeam } from "@/contexts/TeamContext";
+import { usePlayerRatings } from "@/hooks/usePlayerRatings";
+import { usePlayerRecords } from "@/hooks/usePlayerRecords";
+import { getMatches, getPlayers, getSeasonPlayerStats, getSeasons } from "@/lib/db";
+import { displayRating } from "@/lib/elo";
+import { ledger, matchExpectations, nightsFor, signedWins, type Ledger } from "@/lib/expected-wins";
+import { headToHead, rate, type Tally } from "@/lib/head-to-head";
+import { outcomeOf } from "@/lib/match-result";
+import { winRate } from "@/lib/player-stats";
+import { emptyRecord } from "@/lib/player-stats";
+import { ratingSeries } from "@/lib/rating-series";
+import { fadingSummary, ratingBreakdown } from "@/lib/ratings-guide";
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 
@@ -72,13 +67,13 @@ function CompareRow({
   return (
     <div className="grid grid-cols-[4rem_1fr_4rem] items-center gap-3 py-2 sm:grid-cols-[5rem_1fr_5rem]">
       <span
-        className={`text-right text-sm tabular ${!level && aAhead ? "font-bold text-accent" : "text-muted-foreground"}`}
+        className={`tabular text-right text-sm ${!level && aAhead ? "font-bold text-accent" : "text-muted-foreground"}`}
       >
         {format(a)}
       </span>
 
       <div>
-        <p className="mb-1 text-center text-[11px] uppercase tracking-wider text-muted-foreground">
+        <p className="mb-1 text-center text-[11px] tracking-wider text-muted-foreground uppercase">
           {label}
         </p>
         <div className="flex h-2 overflow-hidden rounded-full bg-surface-2">
@@ -95,7 +90,7 @@ function CompareRow({
       </div>
 
       <span
-        className={`text-sm tabular ${!level && !aAhead ? "font-bold text-info" : "text-muted-foreground"}`}
+        className={`tabular text-sm ${!level && !aAhead ? "font-bold text-info" : "text-muted-foreground"}`}
       >
         {format(b)}
       </span>
@@ -132,7 +127,7 @@ function TallyLine({
         <p className="mt-2 text-sm text-muted-foreground">Never happened.</p>
       ) : (
         <>
-          <p className="mt-2 text-2xl font-bold tabular">
+          <p className="tabular mt-2 text-2xl font-bold">
             {tally.wins}
             <span className="text-muted-foreground">–</span>
             {tally.draws}
@@ -143,9 +138,7 @@ function TallyLine({
             {tally.played} {unit} · {pct(rate(tally))} win rate
           </p>
           <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-            <span className="tabular">
-              {signedWins(xw.above)} against xW
-            </span>
+            <span className="tabular">{signedWins(xw.above)} against xW</span>
             <Verdict verdict={xw.verdict} />
           </p>
         </>
@@ -186,7 +179,7 @@ function Compare() {
 
   const scopedMatches = useMemo(
     () => (scope === "overall" ? matches : matches.filter((m) => m.seasonId === scope)),
-    [matches, scope]
+    [matches, scope],
   );
 
   // All-time comes from the `player_stats` view and a season from
@@ -211,7 +204,9 @@ function Compare() {
     if (!line) return undefined;
     if (scope === "overall") return line.rating;
     if (!seasonEnd) return undefined;
-    return ratingSeries(line).filter((point) => point.date <= seasonEnd).at(-1)?.rating;
+    return ratingSeries(line)
+      .filter((point) => point.date <= seasonEnd)
+      .at(-1)?.rating;
   };
 
   // Against the odds from the whole history, like the line-up lab, so the
@@ -220,7 +215,7 @@ function Compare() {
 
   const sorted = useMemo(
     () => [...players].sort((a, b) => a.name.localeCompare(b.name)),
-    [players]
+    [players],
   );
 
   const [aId, setAId] = useState<string>(() => params.get("a") ?? "");
@@ -232,7 +227,7 @@ function Compare() {
 
   const h2h = useMemo(
     () => (a && b ? headToHead(scopedMatches, a.id, b.id) : null),
-    [scopedMatches, a, b]
+    [scopedMatches, a, b],
   );
 
   if (sorted.length < 2) {
@@ -260,7 +255,7 @@ function Compare() {
     return line && line.games > 0 ? [{ player, line }] : [];
   });
   const extents = madeUp.map(({ line }) =>
-    waterfallExtent(fadingSummary(ratingBreakdown(line)), line.rating)
+    waterfallExtent(fadingSummary(ratingBreakdown(line)), line.rating),
   );
   const shared = extents.length
     ? {
@@ -389,9 +384,7 @@ function Compare() {
           <RatingHistoryChart
             players={[a, b].flatMap((player) => {
               const line = ratingFor(player.id);
-              return line
-                ? [{ playerId: player.id, name: player.name, rating: line }]
-                : [];
+              return line ? [{ playerId: player.id, name: player.name, rating: line }] : [];
             })}
           />
         </CardContent>
@@ -424,7 +417,10 @@ function Compare() {
           <CardTitle>When they meet</CardTitle>
           <CardDescription>
             Counted from {a.name}&apos;s side, over {scopeName}.{" "}
-            <Link href={`/lineups?p=${a.id},${b.id}`} className="text-accent underline-offset-4 hover:underline">
+            <Link
+              href={`/lineups?p=${a.id},${b.id}`}
+              className="text-accent underline-offset-4 hover:underline"
+            >
               Open the pair in the line-up lab
             </Link>
           </CardDescription>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { ringOrder, squadWeb } from "@/lib/squad-web";
+
 import { matchExpectations } from "@/lib/expected-wins";
+import { ringOrder, squadWeb } from "@/lib/squad-web";
 import type { Match } from "@/types";
 
 let counter = 0;

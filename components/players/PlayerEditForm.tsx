@@ -1,12 +1,21 @@
-
-import React from "react";
-import { z } from "zod";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+import React from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+
 import { Button } from "@/components/ui/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  FormDescription,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+
 import PlayerImageUpload from "./PlayerImageUpload";
 
 // Form validation schema - simplified to match DB schema
@@ -47,8 +56,8 @@ const PlayerEditForm = ({ initialValues, onSubmit, isSubmitting }: PlayerEditFor
           render={({ field }) => (
             <FormItem>
               <FormControl>
-                <PlayerImageUpload 
-                  imageUrl={field.value || null} 
+                <PlayerImageUpload
+                  imageUrl={field.value || null}
                   onImageChange={(url) => field.onChange(url)}
                 />
               </FormControl>
@@ -83,10 +92,7 @@ const PlayerEditForm = ({ initialValues, onSubmit, isSubmitting }: PlayerEditFor
                 </FormDescription>
               </div>
               <FormControl>
-                <Switch
-                  checked={field.value ?? true}
-                  onCheckedChange={field.onChange}
-                />
+                <Switch checked={field.value ?? true} onCheckedChange={field.onChange} />
               </FormControl>
             </FormItem>
           )}

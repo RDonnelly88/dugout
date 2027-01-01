@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { shortNames } from "@/lib/short-names";
 
 describe("shortNames", () => {

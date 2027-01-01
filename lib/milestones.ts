@@ -33,7 +33,7 @@ interface Counts {
 export function milestones(
   records: Counts[],
   lastLineUp: ReadonlySet<string>,
-  within = 2
+  within = 2,
 ): Milestone[] {
   const found: Milestone[] = [];
   for (const record of records) {

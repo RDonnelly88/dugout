@@ -1,9 +1,10 @@
-import { computeRatings, expectedScore } from "./elo";
+import type { Match } from "@/types";
+
 import { XW } from "./config";
+import { computeRatings, expectedScore } from "./elo";
+import { outcomeOf } from "./match-result";
 import { pointsPerGame } from "./measure";
 import type { PointValues } from "./season-positions";
-import { outcomeOf } from "./match-result";
-import type { Match } from "@/types";
 
 /**
  * The story a season tells once it is over.
@@ -102,8 +103,7 @@ function climber(ratings: RatingTable, inSeason: Set<string>): Mover | null {
     const to = nights.at(-1)!.rating;
     const change = to - from;
 
-    if (!best || change > best.change)
-      best = { playerId: rating.playerId, from, to, change };
+    if (!best || change > best.change) best = { playerId: rating.playerId, from, to, change };
   }
 
   return best && best.change > 0 ? best : null;
@@ -116,7 +116,7 @@ function climber(ratings: RatingTable, inSeason: Set<string>): Mover | null {
 function longestStreak(
   matches: Match[],
   keeps: (result: "win" | "draw" | "loss") => boolean = (r) => r === "win",
-  least = 2
+  least = 2,
 ): Streak | null {
   const running = new Map<string, number>();
   let best: Streak | null = null;
@@ -131,8 +131,7 @@ function longestStreak(
       for (const id of side) {
         const next = keeps(result) ? (running.get(id) ?? 0) + 1 : 0;
         running.set(id, next);
-        if (next >= least && (!best || next > best.length))
-          best = { playerId: id, length: next };
+        if (next >= least && (!best || next > best.length)) best = { playerId: id, length: next };
       }
     }
   }
@@ -181,14 +180,10 @@ function biggestUpset(fixtures: Match[], ratings: RatingTable): Upset | null {
   for (const match of fixtures) {
     const before = (ids: string[]) => {
       const values = ids.flatMap((id) => {
-        const moment = ratings
-          .get(id)
-          ?.history.find((point) => point.matchId === match.id);
+        const moment = ratings.get(id)?.history.find((point) => point.matchId === match.id);
         return moment ? [moment.rating - moment.change] : [];
       });
-      return values.length
-        ? values.reduce((a, b) => a + b, 0) / values.length
-        : null;
+      return values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
     };
 
     const a = before(match.teamA.players);
@@ -226,7 +221,10 @@ function biggestUpset(fixtures: Match[], ratings: RatingTable): Upset | null {
  * enough together has no best pair yet.
  */
 function partnership(matches: Match[], values: PointValues): Partnership | null {
-  const together = new Map<string, { played: number; wins: number; draws: number; losses: number }>();
+  const together = new Map<
+    string,
+    { played: number; wins: number; draws: number; losses: number }
+  >();
 
   for (const match of played(matches)) {
     const outcome = outcomeOf(match)!;
@@ -280,7 +278,7 @@ export function seasonWrap(
   history: Match[],
   season: Match[] = history,
   /** What a win and a draw are worth, for the best pair's points a game. */
-  values: PointValues | null = null
+  values: PointValues | null = null,
 ): SeasonWrap {
   const fixtures = played(season);
   const ratings = computeRatings(history);

@@ -1,23 +1,20 @@
-
-import { useTeam } from "@/contexts/TeamContext";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useTeam } from "@/contexts/TeamContext";
 
 const SelectTeam = () => {
   const { userTeams, switchTeam } = useTeam();
-  
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] px-4">
-      <Card className="w-full max-w-md bg-surface border-border">
+    <div className="flex min-h-[70vh] flex-col items-center justify-center px-4">
+      <Card className="w-full max-w-md border-border bg-surface">
         <CardHeader>
           <CardTitle>Select a Team</CardTitle>
-          <CardDescription>
-            Choose a team to continue
-          </CardDescription>
+          <CardDescription>Choose a team to continue</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-2">
-            {userTeams.map(team => (
+            {userTeams.map((team) => (
               <Button
                 key={team.id}
                 variant="outline"

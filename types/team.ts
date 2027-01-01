@@ -1,4 +1,3 @@
-
 export type TeamRole = "admin" | "viewer";
 
 export interface Team {

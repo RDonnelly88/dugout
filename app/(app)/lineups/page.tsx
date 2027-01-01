@@ -1,15 +1,38 @@
 "use client";
 
-import Link from "next/link";
-import { Suspense, useMemo } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { FlaskConical, Handshake, Network, UserPlus, X } from "lucide-react";
-import { getMatches, getPlayers, getSeasons } from "@/lib/db";
+import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useMemo } from "react";
+
+import MatchCard from "@/components/matches/MatchCard";
+import MeasureToggle from "@/components/MeasureToggle";
+import PageHeader from "@/components/PageHeader";
+import ActiveFilter, { isActivePlayer, type ActiveScope } from "@/components/players/ActiveFilter";
+import PlayerAvatar from "@/components/players/PlayerAvatar";
+import PointsBar from "@/components/PointsBar";
+import StatsNav from "@/components/StatsNav";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Rail } from "@/components/ui/rail";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import LuckBar from "@/components/xw/LuckBar";
+import Verdict from "@/components/xw/Verdict";
 import { useTeam } from "@/contexts/TeamContext";
+import { usePointValues } from "@/hooks/usePointValues";
 import { RECENT_MATCHES } from "@/lib/config";
+import { getMatches, getPlayers, getSeasons } from "@/lib/db";
 import { matchExpectations, signedWins, type Ledger } from "@/lib/expected-wins";
-import type { PointValues } from "@/lib/season-positions";
+import { lineupReport, LINEUP_MAX } from "@/lib/lineup";
+import { sideOf } from "@/lib/match-result";
 import {
   averagePointsPerGame,
   enoughGames,
@@ -19,37 +42,9 @@ import {
   listTone,
   type Measure,
 } from "@/lib/measure";
-import MeasureToggle from "@/components/MeasureToggle";
-import PointsBar from "@/components/PointsBar";
-import { lineupReport, LINEUP_MAX } from "@/lib/lineup";
-import { LAST_MONTHS, readTimeline, withinTimeline } from "@/lib/timeline";
+import type { PointValues } from "@/lib/season-positions";
 import { squadWeb } from "@/lib/squad-web";
-import { sideOf } from "@/lib/match-result";
-import { usePointValues } from "@/hooks/usePointValues";
-import PageHeader from "@/components/PageHeader";
-import StatsNav from "@/components/StatsNav";
-import PlayerAvatar from "@/components/players/PlayerAvatar";
-import ActiveFilter, { isActivePlayer, type ActiveScope } from "@/components/players/ActiveFilter";
-import MatchCard from "@/components/matches/MatchCard";
-import Verdict from "@/components/xw/Verdict";
-import LuckBar from "@/components/xw/LuckBar";
-import { Rail } from "@/components/ui/rail";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { LAST_MONTHS, readTimeline, withinTimeline } from "@/lib/timeline";
 import { cn } from "@/lib/utils";
 import type { Match, Player } from "@/types";
 
@@ -88,7 +83,15 @@ const LEAN_TEXT = { ahead: "text-win", behind: "text-loss", level: "text-foregro
  * The figure a row is about, coloured by which way it went: points a game on
  * the record, wins above expected against the odds.
  */
-function Lean({ ledger, reading, className }: { ledger: Ledger; reading: Reading; className?: string }) {
+function Lean({
+  ledger,
+  reading,
+  className,
+}: {
+  ledger: Ledger;
+  reading: Reading;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
@@ -96,7 +99,7 @@ function Lean({ ledger, reading, className }: { ledger: Ledger; reading: Reading
         ledger.played === 0
           ? "text-muted-foreground"
           : LEAN_TEXT[listTone(ledger, reading.measure, reading.values, reading.baseline)],
-        className
+        className,
       )}
     >
       {ledger.played === 0
@@ -111,7 +114,12 @@ function Lean({ ledger, reading, className }: { ledger: Ledger; reading: Reading
 /** The bar beside a figure: points a game out of a win, or the luck band. */
 function Bar({ ledger, reading }: { ledger: Ledger; reading: Reading }) {
   return reading.measure === "record" ? (
-    <PointsBar ledger={ledger} values={reading.values} baseline={reading.baseline} className="flex-1" />
+    <PointsBar
+      ledger={ledger}
+      values={reading.values}
+      baseline={reading.baseline}
+      className="flex-1"
+    />
   ) : (
     <LuckBar ledger={ledger} className="flex-1" />
   );
@@ -135,7 +143,7 @@ function LedgerRow({
     <li
       className={cn(
         "grid gap-2 rounded-lg border p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] sm:items-center",
-        emphasis ? "border-accent/50 bg-accent/5" : "border-border bg-surface"
+        emphasis ? "border-accent/50 bg-accent/5" : "border-border bg-surface",
       )}
     >
       <div className="flex min-w-0 items-center gap-3">
@@ -151,10 +159,12 @@ function LedgerRow({
               "Never happened"
             ) : (
               <>
-                {ledger.played} {ledger.played === 1 ? "game" : "games"} · <Record ledger={ledger} />
+                {ledger.played} {ledger.played === 1 ? "game" : "games"} ·{" "}
+                <Record ledger={ledger} />
                 {reading.measure === "odds" && (
                   <span className="tabular">
-                    {" "}· {wins(ledger.actual)} won v {ledger.expected.toFixed(1)} xW
+                    {" "}
+                    · {wins(ledger.actual)} won v {ledger.expected.toFixed(1)} xW
                   </span>
                 )}
               </>
@@ -166,7 +176,10 @@ function LedgerRow({
         <Bar ledger={ledger} reading={reading} />
         <Lean ledger={ledger} reading={reading} className="w-10 text-right text-sm" />
         {reading.measure === "odds" && (
-          <Verdict verdict={ledger.verdict} className="hidden w-[7.5rem] justify-center sm:inline-flex" />
+          <Verdict
+            verdict={ledger.verdict}
+            className="hidden w-[7.5rem] justify-center sm:inline-flex"
+          />
         )}
       </div>
     </li>
@@ -188,7 +201,7 @@ function Headline({
   const box = "rounded-lg bg-surface-2/60 p-3";
 
   return (
-    <Card className="grain overflow-hidden">
+    <Card className="overflow-hidden grain">
       <CardContent className="space-y-5 p-6">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex -space-x-3">
@@ -217,7 +230,7 @@ function Headline({
               <div className={box}>
                 {/* Smaller on a phone: three two-figure counts and their
                     dashes do not fit a third of the width at full size. */}
-                <p className="scoreboard whitespace-nowrap text-2xl sm:text-4xl">
+                <p className="scoreboard text-2xl whitespace-nowrap sm:text-4xl">
                   <span className="text-win">{ledger.wins}</span>
                   <span className="text-muted-foreground">–</span>
                   <span className="text-draw">{ledger.draws}</span>
@@ -240,7 +253,7 @@ function Headline({
                     ledger.played === 1 ? "game" : "games"
                   }, against the squad's ${ppg(reading.baseline)} — the tick on the bar.`
                 : `Together they took ${ppg(pointsPerGame(ledger, reading.values))} points a game. Each of them, whoever else was playing, averaged ${ppg(
-                    reading.baseline
+                    reading.baseline,
                   )} between them — the tick on the bar.`}{" "}
               {!enoughGames(ledger) && "Too few games to read much into yet."}
             </p>
@@ -253,7 +266,9 @@ function Headline({
                 <p className="eyebrow mt-1">Won</p>
               </div>
               <div className={box}>
-                <p className="scoreboard text-4xl text-muted-foreground">{ledger.expected.toFixed(1)}</p>
+                <p className="scoreboard text-4xl text-muted-foreground">
+                  {ledger.expected.toFixed(1)}
+                </p>
                 <p className="eyebrow mt-1">xW</p>
               </div>
               <div className={box}>
@@ -271,8 +286,8 @@ function Headline({
             </div>
 
             <p className="text-sm text-muted-foreground">
-              {ledger.played} {ledger.played === 1 ? "game" : "games"}, <Record ledger={ledger} />. The
-              ratings expected {ledger.expected.toFixed(1)} wins from the sides they were in,
+              {ledger.played} {ledger.played === 1 ? "game" : "games"}, <Record ledger={ledger} />.
+              The ratings expected {ledger.expected.toFixed(1)} wins from the sides they were in,
               counting a draw as half, and they took {wins(ledger.actual)}.{" "}
               {ledger.verdict === "early"
                 ? "Too few games to read anything into yet."
@@ -323,7 +338,7 @@ function LineupLab() {
         .split(",")
         .filter((id) => byId.has(id))
         .slice(0, LINEUP_MAX),
-    [params, byId]
+    [params, byId],
   );
   const scope: ActiveScope = params.get("a") === "all" ? "all" : "active";
   const timelineToken = params.get("t");
@@ -353,16 +368,16 @@ function LineupLab() {
 
   const candidates = useMemo(
     () => players.filter((p) => scope === "all" || isActivePlayer(p)).map((p) => p.id),
-    [players, scope]
+    [players, scope],
   );
 
   const web = useMemo(
     () => squadWeb(scoped, odds, new Set(candidates)),
-    [scoped, odds, candidates]
+    [scoped, odds, candidates],
   );
   const report = useMemo(
     () => (picked.length > 0 ? lineupReport(scoped, odds, picked, candidates) : null),
-    [scoped, odds, picked, candidates]
+    [scoped, odds, picked, candidates],
   );
 
   const listed = players
@@ -375,7 +390,10 @@ function LineupLab() {
   // until the table that says what a win is worth has loaded.
   const measure: Measure = values && params.get("m") !== "odds" ? "record" : "odds";
   const points = values ?? { win: 1, draw: 0.5 };
-  const squadAverage = averagePointsPerGame(web.players.map((p) => p.ledger), points);
+  const squadAverage = averagePointsPerGame(
+    web.players.map((p) => p.ledger),
+    points,
+  );
   // What the group is set against: on their own, each of them averages this
   // between them, whoever else was playing. For one player, the squad.
   const ownAverage = (() => {
@@ -483,7 +501,10 @@ function LineupLab() {
 
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm text-muted-foreground">Players</span>
-              <ActiveFilter value={scope} onChange={(next) => update({ a: next === "all" ? "all" : null })} />
+              <ActiveFilter
+                value={scope}
+                onChange={(next) => update({ a: next === "all" ? "all" : null })}
+              />
             </div>
 
             {loadingPlayers ? (
@@ -501,10 +522,10 @@ function LineupLab() {
                         disabled={full}
                         onClick={() => toggle(player.id)}
                         className={cn(
-                          "focus-ring flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-3 text-sm transition-colors disabled:opacity-40",
+                          "focus-ring flex items-center gap-1.5 rounded-full border py-1 pr-3 pl-1 text-sm transition-colors disabled:opacity-40",
                           on
                             ? "border-accent bg-accent/10 font-medium text-foreground"
-                            : "border-border bg-surface text-muted-foreground hover:border-border-strong"
+                            : "border-border bg-surface text-muted-foreground hover:border-border-strong",
                         )}
                       >
                         <PlayerAvatar name={player.name} image={player.image} size="xs" />
@@ -529,9 +550,9 @@ function LineupLab() {
                   <Handshake className="mx-auto mb-3 h-8 w-8 text-accent" />
                   <p className="font-medium">Who plays well together?</p>
                   <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
-                    Pick two or three of the squad for their record on the same side, or find a
-                    pair on the squad web. Switch to against the odds to allow for who else was on
-                    each side.
+                    Pick two or three of the squad for their record on the same side, or find a pair
+                    on the squad web. Switch to against the odds to allow for who else was on each
+                    side.
                   </p>
                   <Link
                     href="/web"
@@ -608,8 +629,8 @@ function LineupLab() {
                     </CardTitle>
                     <CardDescription>
                       Everybody{scope === "active" ? " active" : ""} who has shared a side with{" "}
-                      {picked.length === 1 ? nameOf(picked[0]) : "all of them"}, by how the group did
-                      with them added. Tap one to add them.
+                      {picked.length === 1 ? nameOf(picked[0]) : "all of them"}, by how the group
+                      did with them added. Tap one to add them.
                     </CardDescription>
                   </CardHeader>
                   <CardContent>

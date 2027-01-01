@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { lineupReport, LINEUP_MAX } from "@/lib/lineup";
-import { matchExpectations } from "@/lib/expected-wins";
+
 import { XW } from "@/lib/config";
+import { matchExpectations } from "@/lib/expected-wins";
+import { lineupReport, LINEUP_MAX } from "@/lib/lineup";
 import type { Match } from "@/types";
 
 let counter = 0;
@@ -62,10 +63,10 @@ describe("lineupReport", () => {
 
   it("ranks who to add by how the group did with them, early ones last", () => {
     const winsWithKev = Array.from({ length: XW.minGames }, () =>
-      match(["ross", "boyd", "kev"], ["x", "y", "z"], "a")
+      match(["ross", "boyd", "kev"], ["x", "y", "z"], "a"),
     );
     const lossesWithDan = Array.from({ length: XW.minGames }, () =>
-      match(["ross", "boyd", "dan"], ["x", "y", "z"], "b")
+      match(["ross", "boyd", "dan"], ["x", "y", "z"], "b"),
     );
     const onceWithSam = [match(["ross", "boyd", "sam"], ["x", "y", "z"], "a")];
     const all = [...winsWithKev, ...lossesWithDan, ...onceWithSam];

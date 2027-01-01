@@ -39,10 +39,7 @@ export function assign(board: Board, ids: Iterable<string>, slot: Slot): Board {
 /** Turn the two sides around, leaving anyone benched where they are. */
 export function swapSides(board: Board): Board {
   return Object.fromEntries(
-    Object.entries(board).map(([id, slot]) => [
-      id,
-      slot === "A" ? "B" : slot === "B" ? "A" : slot,
-    ])
+    Object.entries(board).map(([id, slot]) => [id, slot === "A" ? "B" : slot === "B" ? "A" : slot]),
   );
 }
 

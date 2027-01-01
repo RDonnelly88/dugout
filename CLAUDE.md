@@ -12,10 +12,10 @@ npm run check          # typecheck → lint → knip → unit tests
 
 This must pass. Also run, when relevant:
 
-| Changed | Run |
-|---|---|
+| Changed                | Run                                                               |
+| ---------------------- | ----------------------------------------------------------------- |
 | `supabase/migrations/` | apply locally with `supabase db reset`, then `npm run seed:local` |
-| Anything visual | `npm run e2e:shots`, then **look at the screenshots** |
+| Anything visual        | `npm run e2e:shots`, then **look at the screenshots**             |
 
 Don't claim something works because it compiles. The build passing and the
 feature working are different claims — the matches list rendered perfectly and
@@ -43,7 +43,7 @@ are public by design and row-level security is what protects the data. The
 
 **RLS is the only thing between one team and another's data.** Every `select()`
 in `lib/` also filters on the team id in `localStorage`, but that is a
-convenience, not a control. A new table needs a `GRANT` *and* a policy; they
+convenience, not a control. A new table needs a `GRANT` _and_ a policy; they
 are independent gates.
 
 **A permissive policy of `USING (true)` cancels every other policy on that
@@ -96,19 +96,19 @@ while animating will fail there.
 
 ## Where things live
 
-| | |
-|---|---|
-| `lib/config.ts` | Every tunable value. Points are NOT here — the views own them |
-| `lib/elo.ts` | The rating model, pure and tested |
-| `lib/team-balance.ts` | Splitting a group into two sides |
-| `lib/recent-results.ts` | The W/D/L run over the squad's last few nights |
-| `lib/head-to-head.ts` | How two players do together and against |
-| `lib/player-stats.ts` | The all-time record, read through `usePlayerRecords` |
-| `lib/avatars.ts` | The avatar registry and what the `image` column can hold |
-| `proxy.ts` | Session refresh and the auth gate |
-| `supabase/migrations/` | Schema; never edit an applied one |
-| `tests/` | Unit tests over the pure logic in `lib/` |
-| `e2e/` | Playwright; `screenshots.spec.ts` is the visual record |
+|                         |                                                               |
+| ----------------------- | ------------------------------------------------------------- |
+| `lib/config.ts`         | Every tunable value. Points are NOT here — the views own them |
+| `lib/elo.ts`            | The rating model, pure and tested                             |
+| `lib/team-balance.ts`   | Splitting a group into two sides                              |
+| `lib/recent-results.ts` | The W/D/L run over the squad's last few nights                |
+| `lib/head-to-head.ts`   | How two players do together and against                       |
+| `lib/player-stats.ts`   | The all-time record, read through `usePlayerRecords`          |
+| `lib/avatars.ts`        | The avatar registry and what the `image` column can hold      |
+| `proxy.ts`              | Session refresh and the auth gate                             |
+| `supabase/migrations/`  | Schema; never edit an applied one                             |
+| `tests/`                | Unit tests over the pure logic in `lib/`                      |
+| `e2e/`                  | Playwright; `screenshots.spec.ts` is the visual record        |
 
 ## Conventions
 

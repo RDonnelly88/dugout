@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { calibration } from "@/lib/calibration";
 import type { Match } from "@/types";
 
@@ -37,7 +38,9 @@ describe("calibration", () => {
   });
 
   it("splits the games into thirds by how clear the favourite was", () => {
-    const chances = [0.5, 0.52, 0.51, 0.6, 0.55, 0.58, 0.53, 0.5, 0.54, 0.57, 0.56, 0.59, 0.51, 0.52, 0.61];
+    const chances = [
+      0.5, 0.52, 0.51, 0.6, 0.55, 0.58, 0.53, 0.5, 0.54, 0.57, 0.56, 0.59, 0.51, 0.52, 0.61,
+    ];
     const games = chances.map((_, i) => match(i % 3 === 0 ? "draw" : "a"));
     const odds = new Map(games.map((game, i) => [game.id, chances[i]]));
     const { all, bands } = calibration(games, odds);

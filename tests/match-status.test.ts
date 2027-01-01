@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
+
 import { MATCH_STATUSES } from "@/types";
 
 /**
@@ -15,10 +17,11 @@ describe("match status", () => {
   it("offers exactly the statuses the matches table accepts", () => {
     const sql = readFileSync(
       join(process.cwd(), "supabase", "migrations", "20250322000000_init.sql"),
-      "utf8"
+      "utf8",
     );
 
-    const constraint = /"matches_status_check" CHECK \(\("status" = ANY \(ARRAY\[([^\]]*)\]\)\)\)/.exec(sql);
+    const constraint =
+      /"matches_status_check" CHECK \(\("status" = ANY \(ARRAY\[([^\]]*)\]\)\)\)/.exec(sql);
     expect(constraint, "matches_status_check is no longer in the init migration").not.toBeNull();
 
     const allowed = [...constraint![1].matchAll(/'([^']+)'/g)].map((m) => m[1]);

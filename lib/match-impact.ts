@@ -1,5 +1,6 @@
-import { computeRatings } from "./elo";
 import type { Match, RecentResult } from "@/types";
+
+import { computeRatings } from "./elo";
 
 interface PlayerImpact {
   playerId: string;
@@ -102,9 +103,7 @@ export interface SideSwing {
  * carried into a match depends on everything before it, so a search that hid
  * last month would quietly change the numbers shown for this one.
  */
-export function ratingSwings(
-  matches: Match[]
-): Map<string, { A: SideSwing; B: SideSwing }> {
+export function ratingSwings(matches: Match[]): Map<string, { A: SideSwing; B: SideSwing }> {
   const ratings = computeRatings(matches);
 
   // Which side each player was on, per match, looked up once rather than
@@ -116,7 +115,10 @@ export function ratingSwings(
 
   const totals = new Map<
     string,
-    { a: { before: number; after: number; n: number }; b: { before: number; after: number; n: number } }
+    {
+      a: { before: number; after: number; n: number };
+      b: { before: number; after: number; n: number };
+    }
   >();
 
   for (const rating of ratings.values()) {
@@ -150,9 +152,6 @@ export function ratingSwings(
         };
 
   return new Map(
-    [...totals].map(([matchId, entry]) => [
-      matchId,
-      { A: mean(entry.a), B: mean(entry.b) },
-    ])
+    [...totals].map(([matchId, entry]) => [matchId, { A: mean(entry.a), B: mean(entry.b) }]),
   );
 }

@@ -1,9 +1,10 @@
-import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getMatches } from "@/lib/db";
-import { computeRatings, type PlayerRating } from "@/lib/elo";
+import { useMemo } from "react";
+
 import { useTeam } from "@/contexts/TeamContext";
 import { ELO } from "@/lib/config";
+import { getMatches } from "@/lib/db";
+import { computeRatings, type PlayerRating } from "@/lib/elo";
 
 /**
  * Ratings for the squad, worked out from the match history.
@@ -34,7 +35,7 @@ export const usePlayerRatings = () => {
    */
   const ranked = useMemo(
     () => [...ratings.values()].sort((a, b) => b.rating - a.rating),
-    [ratings]
+    [ratings],
   );
 
   return {
@@ -42,12 +43,8 @@ export const usePlayerRatings = () => {
     /** Established players, strongest first. */
     ranked,
     /** Everyone who has played, including those still settling. */
-    all: useMemo(
-      () => [...ratings.values()].sort((a, b) => b.rating - a.rating),
-      [ratings]
-    ),
-    ratingFor: (playerId: string): PlayerRating | undefined =>
-      ratings.get(playerId),
+    all: useMemo(() => [...ratings.values()].sort((a, b) => b.rating - a.rating), [ratings]),
+    ratingFor: (playerId: string): PlayerRating | undefined => ratings.get(playerId),
     startingRating: ELO.start,
     isLoading,
   };

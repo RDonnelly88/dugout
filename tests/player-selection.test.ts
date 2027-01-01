@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { keepSelection, selectionOrder } from "@/lib/player-selection";
 import type { Player } from "@/types";
 
@@ -58,8 +59,17 @@ describe("selectionOrder", () => {
   it("lists most games first, then by name, and filters", () => {
     const squad = [player("c"), player("b", false), player("a")];
 
-    expect(selectionOrder(squad, { activeOnly: false, playedOf }).map((p) => p.id)).toEqual(["b", "a", "c"]);
-    expect(selectionOrder(squad, { activeOnly: true, playedOf }).map((p) => p.id)).toEqual(["a", "c"]);
-    expect(selectionOrder(squad, { activeOnly: false, search: " B ", playedOf }).map((p) => p.id)).toEqual(["b"]);
+    expect(selectionOrder(squad, { activeOnly: false, playedOf }).map((p) => p.id)).toEqual([
+      "b",
+      "a",
+      "c",
+    ]);
+    expect(selectionOrder(squad, { activeOnly: true, playedOf }).map((p) => p.id)).toEqual([
+      "a",
+      "c",
+    ]);
+    expect(
+      selectionOrder(squad, { activeOnly: false, search: " B ", playedOf }).map((p) => p.id),
+    ).toEqual(["b"]);
   });
 });

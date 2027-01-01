@@ -1,33 +1,25 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Shuffle } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+
+import SectionHeading from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogOverlay, DialogPortal } from "@/components/ui/dialog";
+import { useTeam } from "@/contexts/TeamContext";
+import { usePlayerRatings } from "@/hooks/usePlayerRatings";
+import { ELO } from "@/lib/config";
+import { getCurrentSeason, getSeasonPlayerStats } from "@/lib/db";
+import { keepSelection } from "@/lib/player-selection";
+import { alternateSplit, leagueOrder, splitTeams, type Split } from "@/lib/team-balance";
 import { Player } from "@/types";
-import PlayerSelection from "./team-randomizer/PlayerSelection";
-import MethodPicker from "./team-randomizer/MethodPicker";
+
 import CardPackRandomizer from "./team-randomizer/CardPackRandomizer";
 import ManualPicker from "./team-randomizer/ManualPicker";
+import MethodPicker from "./team-randomizer/MethodPicker";
 import { isBalanceMethod, type PickMethod } from "./team-randomizer/pick-method";
-import { keepSelection } from "@/lib/player-selection";
-import {
-  Dialog,
-  DialogContent,
-  DialogOverlay,
-  DialogPortal,
-} from "@/components/ui/dialog";
-import { useQuery } from "@tanstack/react-query";
-import {
-  alternateSplit,
-  leagueOrder,
-  splitTeams,
-  type Split,
-} from "@/lib/team-balance";
-import { getCurrentSeason, getSeasonPlayerStats } from "@/lib/db";
-import { usePlayerRatings } from "@/hooks/usePlayerRatings";
-import { useTeam } from "@/contexts/TeamContext";
-import { ELO } from "@/lib/config";
-import SectionHeading from "@/components/SectionHeading";
+import PlayerSelection from "./team-randomizer/PlayerSelection";
 
 interface TeamRandomizerProps {
   players: Player[];
@@ -67,8 +59,7 @@ const TeamRandomizer = ({
   });
   const { data: standings = [] } = useQuery({
     queryKey: ["seasonPlayerStats", currentSeason?.id],
-    queryFn: () =>
-      currentSeason ? getSeasonPlayerStats(currentSeason.id) : Promise.resolve([]),
+    queryFn: () => (currentSeason ? getSeasonPlayerStats(currentSeason.id) : Promise.resolve([])),
     enabled: !!currentSeason,
   });
 
@@ -92,7 +83,7 @@ const TeamRandomizer = ({
       random: () => 0,
       rating: (p: Player) => ratingFor(p.id)?.rating ?? ELO.start,
     }),
-    [ratingFor]
+    [ratingFor],
   );
 
   // Measured by rating, like "even by rating", so the two gaps can be read
@@ -100,11 +91,8 @@ const TeamRandomizer = ({
   // says how fair that turns out to be on the pitch.
   const byStanding = useMemo(
     () =>
-      alternateSplit(
-        leagueOrder(availablePlayers, standings, weightFor.rating),
-        weightFor.rating
-      ),
-    [availablePlayers, standings, weightFor]
+      alternateSplit(leagueOrder(availablePlayers, standings, weightFor.rating), weightFor.rating),
+    [availablePlayers, standings, weightFor],
   );
 
   const preview = useMemo(
@@ -112,12 +100,10 @@ const TeamRandomizer = ({
       ({
         random: null,
         manual: null,
-        rating: canRandomize
-          ? splitTeams(availablePlayers, "rating", weightFor.rating)
-          : null,
+        rating: canRandomize ? splitTeams(availablePlayers, "rating", weightFor.rating) : null,
         standing: canRandomize ? byStanding : null,
       }) as Record<PickMethod, Split<Player> | null>,
-    [availablePlayers, canRandomize, weightFor, byStanding]
+    [availablePlayers, canRandomize, weightFor, byStanding],
   );
 
   // Recomputed when the dialog opens rather than held in state: a shuffle
@@ -132,7 +118,7 @@ const TeamRandomizer = ({
         ? splitTeams(availablePlayers, method, weightFor[method])
         : method === "standing"
           ? byStanding
-          : splitTeams(availablePlayers, "random", weightFor.random)
+          : splitTeams(availablePlayers, "random", weightFor.random),
     );
     setDealing(true);
   };
@@ -146,7 +132,7 @@ const TeamRandomizer = ({
     setPicked((prev) =>
       (prev ?? []).includes(playerId)
         ? (prev ?? []).filter((id) => id !== playerId)
-        : [...(prev ?? []), playerId]
+        : [...(prev ?? []), playerId],
     );
 
   return (
@@ -178,9 +164,7 @@ const TeamRandomizer = ({
       >
         <Shuffle className="h-4 w-4" />
         {method === "manual" ? "Sort them out" : "Pick the teams"}
-        <span className="text-xs opacity-70">
-          ({availablePlayers.length} playing)
-        </span>
+        <span className="text-xs opacity-70">({availablePlayers.length} playing)</span>
       </Button>
 
       <Dialog open={dealing} onOpenChange={(open) => !open && setDealing(false)}>

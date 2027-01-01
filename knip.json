@@ -6,13 +6,7 @@
     "e2e/**/*.ts",
     "scripts/*.mjs"
   ],
-  "project": [
-    "**/*.{ts,tsx,css}"
-  ],
-  "ignore": [
-    "lib/database.types.ts"
-  ],
-  "ignoreBinaries": [
-    "supabase"
-  ]
+  "project": ["**/*.{ts,tsx,css}"],
+  "ignore": ["lib/database.types.ts"],
+  "ignoreBinaries": ["supabase"]
 }

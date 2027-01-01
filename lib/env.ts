@@ -16,11 +16,9 @@ import { z } from "zod";
  */
 const schema = z.object({
   NEXT_PUBLIC_SUPABASE_URL: z.url(
-    "NEXT_PUBLIC_SUPABASE_URL must be a full URL, e.g. https://abc.supabase.co"
+    "NEXT_PUBLIC_SUPABASE_URL must be a full URL, e.g. https://abc.supabase.co",
   ),
-  NEXT_PUBLIC_SUPABASE_ANON_KEY: z
-    .string()
-    .min(1, "NEXT_PUBLIC_SUPABASE_ANON_KEY is required"),
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1, "NEXT_PUBLIC_SUPABASE_ANON_KEY is required"),
 });
 
 const parsed = schema.safeParse({
@@ -29,13 +27,11 @@ const parsed = schema.safeParse({
 });
 
 if (!parsed.success) {
-  const detail = parsed.error.issues
-    .map((i) => `  • ${i.path.join(".")}: ${i.message}`)
-    .join("\n");
+  const detail = parsed.error.issues.map((i) => `  • ${i.path.join(".")}: ${i.message}`).join("\n");
   throw new Error(
     `Invalid environment configuration:\n${detail}\n\n` +
       `Copy .env.local.example to .env.local and fill in your Supabase values, ` +
-      `or run \`vercel env pull .env.local\` if the project is linked.`
+      `or run \`vercel env pull .env.local\` if the project is linked.`,
   );
 }
 

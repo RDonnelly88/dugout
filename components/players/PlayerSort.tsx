@@ -1,7 +1,14 @@
 "use client";
 
 import { ArrowDownWideNarrow } from "lucide-react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { SORT_LABELS, type PlayerSort as SortValue } from "@/lib/player-order";
 
 const ORDER: SortValue[] = ["rank", "odds", "played", "winRate", "name"];

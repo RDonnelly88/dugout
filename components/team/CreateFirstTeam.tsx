@@ -1,11 +1,11 @@
-
 import { useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
 
 const CreateFirstTeam = () => {
   const { createTeam } = useTeam();
@@ -15,12 +15,12 @@ const CreateFirstTeam = () => {
 
   const handleCreateTeam = async () => {
     if (!teamName.trim()) return;
-    
+
     setIsCreating(true);
-    
+
     try {
       const { error } = await createTeam(teamName);
-      
+
       if (error) {
         toast({
           title: "Error creating team",
@@ -40,13 +40,11 @@ const CreateFirstTeam = () => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] px-4">
-      <Card className="w-full max-w-md bg-surface border-border">
+    <div className="flex min-h-[70vh] flex-col items-center justify-center px-4">
+      <Card className="w-full max-w-md border-border bg-surface">
         <CardHeader>
           <CardTitle>Create Your First Team</CardTitle>
-          <CardDescription>
-            Create a team to start managing players and matches
-          </CardDescription>
+          <CardDescription>Create a team to start managing players and matches</CardDescription>
         </CardHeader>
         <CardContent>
           <form

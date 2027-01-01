@@ -1,5 +1,6 @@
-import { Match } from "@/types";
 import { supabase } from "@/lib/supabase-browser";
+import { Match } from "@/types";
+
 import { mapSupabaseMatchToMatch } from "../supabase-utils";
 
 // Get matches from Supabase for a specific team

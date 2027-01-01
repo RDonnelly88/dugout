@@ -1,5 +1,6 @@
-import { test as setup, expect } from "@playwright/test";
 import fs from "node:fs";
+
+import { test as setup, expect } from "@playwright/test";
 
 /**
  * Sign in once and hand the session to every other project.

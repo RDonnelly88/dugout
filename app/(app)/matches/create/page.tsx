@@ -1,44 +1,43 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-
-import { useEffect } from "react";
-
 import { useQuery } from "@tanstack/react-query";
-import { getPlayers } from "@/lib/db";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useState } from "react";
+
+import DatePicker from "@/components/matches/DatePicker";
+import MatchStakes from "@/components/matches/MatchStakes";
+import SeasonSelect from "@/components/matches/SeasonSelect";
+import TeamRandomizer from "@/components/matches/TeamRandomizer";
+import TeamSelection from "@/components/matches/TeamSelection";
+import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import TeamSelection from "@/components/matches/TeamSelection";
-import TeamRandomizer from "@/components/matches/TeamRandomizer";
-import MatchStakes from "@/components/matches/MatchStakes";
-import DatePicker from "@/components/matches/DatePicker";
-import SeasonSelect from "@/components/matches/SeasonSelect";
-import { useCreateMatch } from "@/hooks/useCreateMatch";
-import { useState } from "react";
-import { usePermission } from "@/lib/permission-utils";
-import { useToast } from "@/hooks/use-toast";
 import { useTeam } from "@/contexts/TeamContext";
-import PageHeader from "@/components/PageHeader";
+import { useToast } from "@/hooks/use-toast";
+import { useCreateMatch } from "@/hooks/useCreateMatch";
+import { getPlayers } from "@/lib/db";
+import { usePermission } from "@/lib/permission-utils";
 
 const CreateMatch = () => {
   const { canManage, ready } = usePermission();
   const router = useRouter();
   const { toast } = useToast();
   const { currentTeam } = useTeam();
-  
-  const { 
-    teamA, 
-    teamB, 
-    date, 
+
+  const {
+    teamA,
+    teamB,
+    date,
     seasonId,
     setDate,
-    setSeasonId, 
-    togglePlayer, 
+    setSeasonId,
+    togglePlayer,
     randomizeTeams,
-    createMatchMutation, 
-    handleSubmit 
+    createMatchMutation,
+    handleSubmit,
   } = useCreateMatch();
-  
+
   const [selectedPlayers, setSelectedPlayers] = useState<string[]>([]);
 
   useEffect(() => {
@@ -57,18 +56,18 @@ const CreateMatch = () => {
 
   // Update query to filter players by team
   const { data: players = [] } = useQuery({
-    queryKey: ['players', currentTeam?.id],
+    queryKey: ["players", currentTeam?.id],
     queryFn: getPlayers,
     enabled: ready && canManage(),
     select: (data) => {
       // Filter players by current team ID
       if (currentTeam) {
-        return data.filter(player => player.teamId === currentTeam.id);
+        return data.filter((player) => player.teamId === currentTeam.id);
       }
       return data;
-    }
+    },
   });
-  
+
   // Filled in by the randomiser, which owns who is picked and reports it
   // whenever it changes, starting with its first picks.
 
@@ -106,7 +105,7 @@ const CreateMatch = () => {
 
         <Card>
           <CardContent>
-            <h3 className="section-title mb-4">Match details</h3>
+            <h3 className="mb-4 section-title">Match details</h3>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <DatePicker date={date} setDate={setDate} label="Match date" />
               <SeasonSelect value={seasonId} onChange={setSeasonId} />
@@ -114,12 +113,7 @@ const CreateMatch = () => {
           </CardContent>
         </Card>
 
-        <Button
-          type="submit"
-          size="lg"
-          className="w-full"
-          disabled={createMatchMutation.isPending}
-        >
+        <Button type="submit" size="lg" className="w-full" disabled={createMatchMutation.isPending}>
           {createMatchMutation.isPending ? "Creating…" : "Create match"}
         </Button>
       </form>
