@@ -236,7 +236,7 @@ function partnership(matches: Match[], values: PointValues): Partnership | null 
       [match.teamB.players, "b"],
     ] as const) {
       const result = outcome === "draw" ? "draw" : outcome === key ? "win" : "loss";
-      const ordered = [...side].toSorted();
+      const ordered = side.toSorted();
       for (let i = 0; i < ordered.length; i++) {
         for (let j = i + 1; j < ordered.length; j++) {
           const pair = `${ordered[i]}|${ordered[j]}`;

@@ -167,7 +167,7 @@ export default function SquadWeb({
       : enoughGames(link.ledger) && toneOf(link) !== "level";
   const shown = kept.filter((l) => only === "all" || telling(l));
   // Faint links first, so the telling ones are drawn on top of them.
-  const layered = [...shown].toSorted(
+  const layered = shown.toSorted(
     (x, y) => firmness(x.ledger, measure, most) - firmness(y.ledger, measure, most),
   );
 
@@ -194,7 +194,7 @@ export default function SquadWeb({
         .toSorted((x, y) => leanOf(y) - leanOf(x) || y.ledger.played - x.ledger.played)
     : [];
   const ranked = kept.filter((l) => enoughGames(l.ledger));
-  const best = [...ranked].toSorted((x, y) => leanOf(y) - leanOf(x)).slice(0, LISTED);
+  const best = ranked.toSorted((x, y) => leanOf(y) - leanOf(x)).slice(0, LISTED);
   const worst = [...ranked]
     .toSorted((x, y) => leanOf(x) - leanOf(y))
     .filter((l) => !best.includes(l))

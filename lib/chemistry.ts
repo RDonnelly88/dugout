@@ -51,7 +51,7 @@ export function chemistryFor(
     else map.set(id, [night]);
   };
 
-  const ordered = [...matches].toSorted(
+  const ordered = matches.toSorted(
     (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
   );
 

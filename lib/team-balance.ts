@@ -114,7 +114,7 @@ function exhaustiveSplit<T>(players: T[], weightOf: (item: T) => number): Split<
  * Not optimal, but close, and it stays quick however many turn up.
  */
 function greedySplit<T>(players: T[], weightOf: (item: T) => number): Split<T> {
-  const ordered = [...players].toSorted((a, b) => weightOf(b) - weightOf(a));
+  const ordered = players.toSorted((a, b) => weightOf(b) - weightOf(a));
   const sizeA = Math.ceil(ordered.length / 2);
 
   const teamA: T[] = [];

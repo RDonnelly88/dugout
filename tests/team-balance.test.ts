@@ -85,7 +85,7 @@ describe("splitTeams", () => {
 
   it("does not care what order the players arrive in", () => {
     const players = squad([12, 7, 19, 3, 15, 8, 11, 4]);
-    const shuffledInput = [...players].toReversed();
+    const shuffledInput = players.toReversed();
 
     const a = splitTeams(players, "rating", weightOf);
     const b = splitTeams(shuffledInput, "rating", weightOf);

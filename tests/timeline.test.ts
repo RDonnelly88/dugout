@@ -27,7 +27,7 @@ const ids = (ms: Match[]) => ms.map((m) => m.id);
 
 describe("withinTimeline", () => {
   it("takes every played match, oldest first, for all time", () => {
-    expect(ids(withinTimeline([...history].toReversed(), { kind: "all" }))).toEqual([
+    expect(ids(withinTimeline(history.toReversed(), { kind: "all" }))).toEqual([
       "m1",
       "m2",
       "m3",
