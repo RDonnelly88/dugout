@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 import { readAvatar } from "@/lib/avatars";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 const SIZES = {
   xs: { box: "h-7 w-7", glyph: "h-4 w-4", text: "text-[11px]" },

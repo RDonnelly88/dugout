@@ -1,7 +1,7 @@
 import { Loader2, UserX } from "lucide-react";
 import React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 import type { RecentResult } from "@/types";
 
 type ResultStripProps = {

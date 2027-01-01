@@ -1,13 +1,15 @@
 "use client";
 
+import type { Route } from "next";
+
 import PlayerAvatar from "@/components/players/PlayerAvatar";
 import PlayerSeasonStars from "@/components/players/PlayerSeasonStars";
 import ResultStrip from "@/components/players/ResultStrip";
 import TransitionLink from "@/components/TransitionLink";
 import { useRecentResults } from "@/hooks/useRecentResults";
+import { cn } from "@/lib/cn";
 import { MEDAL } from "@/lib/podium";
 import { calculatePlayerRanks, sortPlayersByRank } from "@/lib/ranking-utils";
-import { cn } from "@/lib/utils";
 import type { SeasonPlayerStats } from "@/types";
 
 /**
@@ -88,7 +90,7 @@ export default function LeagueTable({
               </td>
               <td className={cn(cell, "text-left")}>
                 <TransitionLink
-                  href={`/players/${row.playerId}`}
+                  href={`/players/${row.playerId}` as Route}
                   shareAvatar
                   className="focus-ring flex min-w-0 items-center gap-2 rounded"
                 >

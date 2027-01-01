@@ -37,13 +37,13 @@
   --border-strong: 214 20% 74%;
   --input: 214 25% 85%;
 
-  --primary: 174 84% 30%;
+  --primary: 174 84% 27%;
   --primary-foreground: 0 0% 100%;
-  --accent: 174 84% 30%;
+  --accent: 174 84% 27%;
   --accent-foreground: 0 0% 100%;
   --secondary: 213 32% 92%;
   --secondary-foreground: 222 47% 9%;
-  --ring: 174 84% 30%;
+  --ring: 174 84% 27%;
 
   --win: 142 65% 30%;
   --draw: 38 78% 34%;
@@ -68,7 +68,7 @@
   --destructive-foreground: 0 0% 100%;
   --info: 217 75% 45%;
   --grid: 214 28% 90%;
-  --glow: 174 84% 30%;
+  --glow: 174 84% 27%;
 
   /* The pitch and its markings. Two greens a step apart make the mowing
      stripes; chalk is drawn over them, and is the only colour of writing
@@ -80,7 +80,7 @@
   /* Lines on a chart with one per player. Eight hues far enough apart to
      tell neighbours on a line chart, dark enough to read on a white card;
      a ninth player repeats the first, dashed. */
-  --series-1: 174 84% 30%;
+  --series-1: 174 84% 27%;
   --series-2: 217 75% 45%;
   --series-3: 28 85% 45%;
   --series-4: 270 55% 50%;

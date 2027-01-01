@@ -6,18 +6,12 @@ import React, { useEffect, useState } from "react";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/contexts/AuthContext";
+import { afterSignIn } from "@/lib/after-sign-in";
 import { errorMessage } from "@/lib/error-message";
 import { passkeyErrorMessage, supportsWebAuthn } from "@/lib/passkeys";
 import { supabase } from "@/lib/supabase-browser";
@@ -30,7 +24,7 @@ const LoginForm = () => {
   const params = useSearchParams();
   // The proxy puts the blocked path here when it turns away an unauthenticated
   // request, so signing in returns you where you were going.
-  const next = params.get("next") ?? "/";
+  const next = afterSignIn(params.get("next"));
 
   const [loading, setLoading] = useState(false);
   const [loginEmail, setLoginEmail] = useState("");
@@ -157,7 +151,7 @@ const LoginForm = () => {
           <TabsContent value="login">
             <Card>
               <CardHeader>
-                <CardTitle>Login</CardTitle>
+                <h1 className="section-title">Login</h1>
                 <CardDescription>Sign in to your account to continue</CardDescription>
               </CardHeader>
               <form onSubmit={handleLogin}>
@@ -264,7 +258,7 @@ const LoginForm = () => {
           <TabsContent value="signup">
             <Card>
               <CardHeader>
-                <CardTitle>Sign Up</CardTitle>
+                <h1 className="section-title">Sign Up</h1>
                 <CardDescription>Create an account to get started</CardDescription>
               </CardHeader>
               <form onSubmit={handleSignup}>

@@ -9,9 +9,9 @@ import RatingHistoryChart from "@/components/ratings/RatingHistoryChart";
 import RatingMakeup from "@/components/ratings/RatingMakeup";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePlayerRatings } from "@/hooks/usePlayerRatings";
+import { cn } from "@/lib/cn";
 import { ELO } from "@/lib/config";
 import { displayRating } from "@/lib/elo";
-import { cn } from "@/lib/utils";
 
 /**
  * A player's rating, with the shape of how it got there.

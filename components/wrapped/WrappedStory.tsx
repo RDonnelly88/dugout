@@ -2,11 +2,12 @@
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import type { Route } from "next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 export type Slide = {
   key: string;
@@ -38,7 +39,7 @@ export default function WrappedStory({
 }: {
   slides: Slide[];
   /** Where closing goes. */
-  closeHref: string;
+  closeHref: Route;
 }) {
   const router = useRouter();
   const reduced = useReducedMotion();

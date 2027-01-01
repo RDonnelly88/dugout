@@ -9,8 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Stamp from "@/components/ui/stamp";
 import { useSideNames } from "@/hooks/useSideNames";
+import { cn } from "@/lib/cn";
 import { outcomeOf, type Outcome } from "@/lib/match-result";
-import { cn } from "@/lib/utils";
 import type { Match } from "@/types";
 
 type MatchScoreProps = {

@@ -183,7 +183,7 @@ const EditMatch = () => {
 
               {status === "completed" && (
                 <div className="space-y-4 border-t border-border pt-4">
-                  <h3 className="section-title">The result</h3>
+                  <h2 className="section-title">The result</h2>
 
                   {/* Who won is the result. The score is optional detail, and
                       forcing it here meant a match could only be recorded by

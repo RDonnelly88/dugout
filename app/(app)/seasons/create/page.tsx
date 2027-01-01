@@ -7,7 +7,7 @@ import React, { useEffect } from "react";
 
 import SeasonForm from "@/components/seasons/SeasonForm";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { useCreateSeason } from "@/hooks/useCreateSeason";
 import { usePermission } from "@/lib/permission-utils";
@@ -45,7 +45,7 @@ const CreateSeason = () => {
 
       <Card className="mx-auto max-w-md">
         <CardHeader>
-          <CardTitle>Create Season</CardTitle>
+          <h1 className="section-title">Create Season</h1>
           <CardDescription>
             Create a new season to organize your matches and track player statistics.
           </CardDescription>

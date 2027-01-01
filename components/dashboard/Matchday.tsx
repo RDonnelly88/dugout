@@ -6,8 +6,8 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { useSideNames } from "@/hooks/useSideNames";
+import { cn } from "@/lib/cn";
 import { outcomeOf } from "@/lib/match-result";
-import { cn } from "@/lib/utils";
 import type { Match } from "@/types";
 
 /** Dates arrive as either a plain day or a full timestamp. */

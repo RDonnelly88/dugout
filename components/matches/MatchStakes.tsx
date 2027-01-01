@@ -6,9 +6,9 @@ import PlayerAvatar from "@/components/players/PlayerAvatar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePlayerRatings } from "@/hooks/usePlayerRatings";
 import { useSideNames } from "@/hooks/useSideNames";
+import { cn } from "@/lib/cn";
 import { displayRating } from "@/lib/elo";
 import { matchStakes, type PlayerStake } from "@/lib/stakes";
-import { cn } from "@/lib/utils";
 import type { Player } from "@/types";
 
 // Nought gets no sign: a "−0" reads as a loss that never happened.

@@ -290,10 +290,10 @@ const TeamManagement = () => {
               />
               {admin && (
                 <div className="mt-6 border-t border-border pt-6">
-                  <h4 className="mb-3 flex items-center gap-2 font-semibold">
+                  <h3 className="mb-3 flex items-center gap-2 font-semibold">
                     <UserPlus className="h-4 w-4 text-accent" />
                     Invite somebody
-                  </h4>
+                  </h3>
                   <InviteMemberForm
                     currentTeam={currentTeam}
                     inviteToTeam={inviteToTeam}

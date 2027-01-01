@@ -1,6 +1,6 @@
+import { cn } from "@/lib/cn";
 import { XW } from "@/lib/config";
 import type { Verdict as VerdictKind } from "@/lib/expected-wins";
-import { cn } from "@/lib/utils";
 
 const COPY: Record<VerdictKind, { label: string; tone: string }> = {
   early: { label: "Too early to say", tone: "bg-surface-2 text-muted-foreground" },

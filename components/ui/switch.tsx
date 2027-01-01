@@ -1,7 +1,7 @@
 import * as SwitchPrimitives from "@radix-ui/react-switch";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 const SIZES = {
   default: { root: "h-6 w-11", thumb: "h-5 w-5 data-[state=checked]:translate-x-5" },

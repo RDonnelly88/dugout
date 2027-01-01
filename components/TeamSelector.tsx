@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Plus, LogOut, Settings, Users } from "lucide-react";
+import { Check, ChevronDown, Plus, LogOut, Users } from "lucide-react";
 import { useState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -20,14 +20,13 @@ import { useToast } from "@/hooks/use-toast";
 import { errorMessage } from "@/lib/error-message";
 
 const TeamSelector = () => {
-  const { currentTeam, userTeams, userRole, switchTeam, createTeam } = useTeam();
+  const { currentTeam, userTeams, switchTeam, createTeam } = useTeam();
   const { signOut } = useAuth();
   const { toast } = useToast();
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [newTeamName, setNewTeamName] = useState("");
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [isCreatingTeam, setIsCreatingTeam] = useState(false);
-  const [debugInfo, setDebugInfo] = useState<string | null>(null);
 
   // Close create dialog when team creation is successful
   useEffect(() => {
@@ -40,16 +39,12 @@ const TeamSelector = () => {
     if (!newTeamName.trim()) return;
 
     setIsCreatingTeam(true);
-    setDebugInfo(null);
 
     try {
-      // Log the current user ID for debugging
-
       const { error } = await createTeam(newTeamName);
 
       if (error) {
         console.error("Team creation detailed error:", error);
-        setDebugInfo(`Error: ${JSON.stringify(error)}`);
         toast({
           title: "Team creation failed",
           description: errorMessage(
@@ -69,7 +64,6 @@ const TeamSelector = () => {
       }
     } catch (error) {
       console.error("Team creation error:", error);
-      setDebugInfo(`Exception: ${errorMessage(error, "unknown")}`);
       toast({
         title: "Team creation failed",
         description: "There was an error creating your team. Please try again.",
@@ -103,15 +97,15 @@ const TeamSelector = () => {
   };
 
   return (
-    <div className="flex items-center">
+    <div className="flex min-w-0 flex-1 items-center">
       <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
         <PopoverTrigger asChild>
           <Button
             variant="outline"
-            className="flex w-56 items-center justify-between border-border bg-surface-2 text-left font-normal hover:bg-surface-2"
+            className="flex w-full min-w-0 items-center justify-between border-border bg-surface-2 text-left font-normal hover:bg-surface-2"
           >
-            <div className="flex items-center">
-              <Users className="mr-2 h-4 w-4 text-muted-foreground" />
+            <div className="flex min-w-0 items-center">
+              <Users className="mr-2 h-4 w-4 shrink-0 text-muted-foreground" />
               <span className="truncate">{currentTeam?.name || "Select a team"}</span>
             </div>
             <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
@@ -168,13 +162,6 @@ const TeamSelector = () => {
                       onChange={(e) => setNewTeamName(e.target.value)}
                     />
                   </div>
-
-                  {debugInfo && (
-                    <div className="overflow-auto rounded border border-loss/40 bg-loss/15 p-2 text-xs">
-                      <p className="mb-1 font-bold">Debug Information:</p>
-                      <p className="font-mono whitespace-pre-wrap">{debugInfo}</p>
-                    </div>
-                  )}
                 </div>
                 <DialogFooter>
                   <Button
@@ -206,17 +193,6 @@ const TeamSelector = () => {
           </div>
         </PopoverContent>
       </Popover>
-
-      {currentTeam && userRole === "admin" && (
-        <Button
-          variant="ghost"
-          size="icon"
-          className="ml-2 text-muted-foreground hover:bg-surface-2 hover:text-foreground"
-          onClick={() => alert("Team settings will be implemented soon")}
-        >
-          <Settings className="h-4 w-4" />
-        </Button>
-      )}
     </div>
   );
 };

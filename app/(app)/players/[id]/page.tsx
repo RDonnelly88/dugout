@@ -19,6 +19,7 @@ import { usePlayerDetail } from "@/hooks/usePlayerDetail";
 import { usePlayerRatings } from "@/hooks/usePlayerRatings";
 import { usePlayerRecords } from "@/hooks/usePlayerRecords";
 import { usePointValues } from "@/hooks/usePointValues";
+import { cn } from "@/lib/cn";
 import { getPlayers } from "@/lib/db";
 import { matchExpectations } from "@/lib/expected-wins";
 import { ratingSwings } from "@/lib/match-impact";
@@ -28,7 +29,6 @@ import { usePermission } from "@/lib/permission-utils";
 import { highlightsFor } from "@/lib/player-highlights";
 import { playerSeasons } from "@/lib/player-seasons";
 import { recentResults } from "@/lib/recent-results";
-import { cn } from "@/lib/utils";
 import type { RecentResult } from "@/types";
 
 /** How many of a player's matches to list before asking. */

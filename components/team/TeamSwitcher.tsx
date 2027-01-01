@@ -38,7 +38,10 @@ const TeamSwitcher = ({ variant = "default" }: { variant?: "default" | "minimal"
   if (variant === "minimal") {
     return (
       <Select value={currentTeam?.id || ""} onValueChange={handleTeamChange}>
-        <SelectTrigger className="h-8 border-0 bg-transparent p-0 text-sm font-medium transition-all hover:bg-surface-2 hover:px-2">
+        <SelectTrigger
+          aria-label="Team"
+          className="h-8 border-0 bg-transparent p-0 text-sm font-medium transition-all hover:bg-surface-2 hover:px-2"
+        >
           <div className="flex items-center">
             <Users className="mr-2 h-4 w-4 text-muted-foreground" />
             <SelectValue placeholder="Select a team" />
@@ -72,7 +75,7 @@ const TeamSwitcher = ({ variant = "default" }: { variant?: "default" | "minimal"
               {currentTeam?.name || "No team selected"}
             </Badge>
             <Select value={currentTeam?.id || ""} onValueChange={handleTeamChange}>
-              <SelectTrigger className="w-40 border-border bg-surface-2">
+              <SelectTrigger aria-label="Team" className="w-40 border-border bg-surface-2">
                 <SelectValue placeholder="Switch team" />
               </SelectTrigger>
               <SelectContent className="border-border bg-surface-2">
@@ -103,7 +106,7 @@ const TeamSwitcher = ({ variant = "default" }: { variant?: "default" | "minimal"
       </CardHeader>
       <CardContent>
         <Select value={currentTeam?.id || ""} onValueChange={handleTeamChange}>
-          <SelectTrigger className="w-full border-border bg-surface-2">
+          <SelectTrigger aria-label="Team" className="w-full border-border bg-surface-2">
             <SelectValue placeholder="Select a team" />
           </SelectTrigger>
           <SelectContent className="border-border bg-surface-2">

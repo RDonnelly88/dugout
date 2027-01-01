@@ -1,6 +1,7 @@
 "use client";
 
 import { useReducedMotion } from "motion/react";
+import type { Route } from "next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
@@ -35,7 +36,7 @@ export default function TransitionLink({
   children,
   shareAvatar = false,
 }: {
-  href: string;
+  href: Route;
   className?: string;
   children: ReactNode;
   /**

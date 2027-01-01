@@ -1,7 +1,7 @@
 import React from "react";
 
 import PlayerAvatar from "@/components/players/PlayerAvatar";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 import type { ChartLine } from "./PositionLineChart";
 

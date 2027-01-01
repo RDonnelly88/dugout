@@ -1,7 +1,7 @@
+import { cn } from "@/lib/cn";
 import type { Ledger } from "@/lib/expected-wins";
 import { listTone, pointsPerGame } from "@/lib/measure";
 import type { PointValues } from "@/lib/season-positions";
-import { cn } from "@/lib/utils";
 
 const FILL = { ahead: "bg-win", behind: "bg-loss", level: "bg-border-strong" } as const;
 

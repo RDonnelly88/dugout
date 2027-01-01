@@ -2,8 +2,8 @@
 
 import { Switch } from "@/components/ui/switch";
 import { useSetActive } from "@/hooks/useSetActive";
+import { cn } from "@/lib/cn";
 import { usePermission } from "@/lib/permission-utils";
-import { cn } from "@/lib/utils";
 import type { Player } from "@/types";
 
 /**

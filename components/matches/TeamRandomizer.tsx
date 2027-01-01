@@ -137,7 +137,7 @@ const TeamRandomizer = ({
   return (
     <div className="space-y-5">
       <section>
-        <SectionHeading number={1} kicker="Pick them" title="Who's playing" as="h3" />
+        <SectionHeading number={1} kicker="Pick them" title="Who's playing" />
         <PlayerSelection
           players={players}
           selectedPlayers={selectedPlayers}
@@ -147,7 +147,7 @@ const TeamRandomizer = ({
       </section>
 
       <section>
-        <SectionHeading number={2} kicker="Then" title="How to split them" as="h3" />
+        <SectionHeading number={2} kicker="Then" title="How to split them" />
         <MethodPicker
           value={method}
           onChange={setMethod}
@@ -163,7 +163,7 @@ const TeamRandomizer = ({
       >
         <Shuffle className="h-4 w-4" />
         {method === "manual" ? "Sort them out" : "Pick the teams"}
-        <span className="text-xs opacity-70">({availablePlayers.length} playing)</span>
+        <span className="text-xs">({availablePlayers.length} playing)</span>
       </Button>
 
       <Dialog open={dealing} onOpenChange={(open) => !open && setDealing(false)}>

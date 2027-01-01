@@ -3,14 +3,15 @@
 import { format, parseISO } from "date-fns";
 import { Flame, Handshake, ShieldCheck, Skull, Users, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
 
 import PlayerAvatar from "@/components/players/PlayerAvatar";
+import { cn } from "@/lib/cn";
 import { XW } from "@/lib/config";
 import { pointsPerGame, ppg } from "@/lib/measure";
 import type { Highlights } from "@/lib/player-highlights";
 import type { PointValues } from "@/lib/season-positions";
-import { cn } from "@/lib/utils";
 import type { Player } from "@/types";
 
 function Tile({
@@ -22,7 +23,7 @@ function Tile({
 }: {
   icon: LucideIcon;
   label: string;
-  href?: string;
+  href?: Route;
   tone?: "accent" | "win" | "loss" | "draw";
   children: React.ReactNode;
 }) {
@@ -154,7 +155,7 @@ export default function PlayerHighlights({
         icon={Zap}
         label="Biggest upset"
         tone="accent"
-        href={upset ? `/matches/${upset.matchId}` : undefined}
+        href={upset ? (`/matches/${upset.matchId}` as Route) : undefined}
       >
         {upset ? (
           <>

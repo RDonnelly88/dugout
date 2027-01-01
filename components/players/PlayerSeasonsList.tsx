@@ -3,9 +3,9 @@
 import { ChevronRight, Sparkles, Trophy } from "lucide-react";
 import Link from "next/link";
 
+import { cn } from "@/lib/cn";
 import type { PlayerSeason } from "@/lib/player-seasons";
 import { MEDAL } from "@/lib/podium";
-import { cn } from "@/lib/utils";
 
 /** Gold, silver and bronze, in the shades the season stars use. */
 

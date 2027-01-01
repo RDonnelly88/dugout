@@ -8,6 +8,7 @@ import PlayerAvatar from "@/components/players/PlayerAvatar";
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useSideNames } from "@/hooks/useSideNames";
+import { POP } from "@/lib/motion";
 import type { Split } from "@/lib/team-balance";
 import type { Player } from "@/types";
 
@@ -117,9 +118,7 @@ export default function CardPackRandomizer({
                 key={current.player.id}
                 initial={{ scale: 0.6, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={
-                  reduced ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 22 }
-                }
+                transition={reduced ? { duration: 0 } : POP}
                 className="flex items-center gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3"
               >
                 <PlayerAvatar name={current.player.name} image={current.player.image} size="md" />

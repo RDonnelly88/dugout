@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
@@ -27,7 +27,7 @@ const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HT
   ({ className, ...props }, ref) => (
     // Children come in through props, which the rule can't follow.
     // eslint-disable-next-line jsx-a11y/heading-has-content
-    <h3 ref={ref} className={cn("section-title", className)} {...props} />
+    <h2 ref={ref} className={cn("section-title", className)} {...props} />
   ),
 );
 CardTitle.displayName = "CardTitle";

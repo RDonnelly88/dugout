@@ -70,6 +70,7 @@ const TeamShareCard = () => {
         <div className="flex space-x-2">
           <Input
             value={currentTeam.id}
+            aria-label="Team ID"
             readOnly
             className="border-border bg-surface-2 font-mono text-xs"
           />
@@ -77,6 +78,7 @@ const TeamShareCard = () => {
             variant="outline"
             size="icon"
             onClick={handleCopyTeamId}
+            aria-label={copied ? "Copied" : "Copy the team ID"}
             className="flex-shrink-0 border-border hover:bg-surface-2"
           >
             {copied ? <Check className="h-4 w-4 text-win" /> : <Copy className="h-4 w-4" />}

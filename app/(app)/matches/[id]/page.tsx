@@ -134,7 +134,7 @@ const MatchDetail = () => {
       {match.notes && (
         <Card className="mt-8 shadow-lg">
           <CardContent>
-            <h3 className="mb-3 text-lg font-semibold">Match Notes</h3>
+            <h2 className="mb-3 text-lg font-semibold">Match Notes</h2>
             <p className="whitespace-pre-wrap text-muted-foreground">{match.notes}</p>
           </CardContent>
         </Card>

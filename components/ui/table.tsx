@@ -1,12 +1,18 @@
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
-  ({ className, ...props }, ref) => (
-    <div className="relative w-full overflow-auto">
+  ({ className, "aria-label": label, ...props }, ref) => (
+    <section
+      aria-label={label}
+      className="relative w-full overflow-auto"
+      // So the arrow keys can scroll it on a narrow screen
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+      tabIndex={0}
+    >
       <table ref={ref} className={cn("w-full caption-bottom text-sm", className)} {...props} />
-    </div>
+    </section>
   ),
 );
 Table.displayName = "Table";

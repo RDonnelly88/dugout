@@ -7,8 +7,8 @@ import Link from "next/link";
 import { useRef } from "react";
 
 import { useSideNames } from "@/hooks/useSideNames";
+import { cn } from "@/lib/cn";
 import type { StoryNight } from "@/lib/season-story";
-import { cn } from "@/lib/utils";
 
 /** Dates arrive as either a plain day or a full timestamp. */
 const day = (value: string) =>

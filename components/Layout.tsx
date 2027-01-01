@@ -12,7 +12,9 @@ import {
   UserCog,
   Settings,
   TrendingUp,
+  type LucideIcon,
 } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -24,15 +26,15 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { useTeam } from "@/contexts/TeamContext";
+import { cn } from "@/lib/cn";
 import { usePermission } from "@/lib/permission-utils";
-import { cn } from "@/lib/utils";
 
 /**
  * Where the app goes, in the order people reach for it. The first five are
  * the tab bar on a phone; `also` lists the other paths that light a tab up,
  * so the three stats pages share one.
  */
-const menuItems = [
+const menuItems: { path: Route; label: string; icon: LucideIcon; also?: Route[] }[] = [
   { path: "/", label: "Home", icon: Home },
   { path: "/seasons", label: "Seasons", icon: Trophy },
   { path: "/matches", label: "Results", icon: CalendarDays },
@@ -44,7 +46,7 @@ const menuItems = [
 
 const TABS = menuItems.slice(0, 5);
 
-const quickActions = [
+const quickActions: { path: Route; label: string }[] = [
   { path: "/matches/create", label: "Pick the teams" },
   { path: "/players/add", label: "Add a player" },
   { path: "/seasons/create", label: "New season" },
@@ -194,12 +196,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           isSidebarCollapsed ? "w-16" : "w-64",
         )}
       >
-        <div className="flex h-16 items-center justify-between border-b border-border/70 bg-surface/80 px-4">
+        <div className="flex h-16 items-center justify-between gap-2 border-b border-border/70 bg-surface/80 px-4">
           {isSidebarCollapsed ? <TeamSwitcher variant="minimal" /> : <TeamSelector />}
           <Button
             variant="ghost"
             size="icon"
-            className="text-muted-foreground hover:bg-surface-2/70 hover:text-foreground"
+            className="shrink-0 text-muted-foreground hover:bg-surface-2/70 hover:text-foreground"
             onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
             aria-label={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
