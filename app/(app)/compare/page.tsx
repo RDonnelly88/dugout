@@ -31,6 +31,7 @@ import { displayRating } from "@/lib/elo";
 import { ledger, matchExpectations, nightsFor, signedWins, type Ledger } from "@/lib/expected-wins";
 import { headToHead, rate, type Tally } from "@/lib/head-to-head";
 import { outcomeOf } from "@/lib/match-result";
+import { EASE } from "@/lib/motion";
 import { winRate, emptyRecord } from "@/lib/player-stats";
 import { ratingSeries } from "@/lib/rating-series";
 import { fadingSummary, ratingBreakdown } from "@/lib/ratings-guide";
@@ -84,7 +85,7 @@ function CompareRow({
             // cannot know; reduced motion moves it at once.
             initial={{ width: "50%" }}
             animate={{ width: `${shareA}%` }}
-            transition={reduced ? { duration: 0 } : { duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={reduced ? { duration: 0 } : { duration: 0.5, ease: EASE }}
           />
           <span className="flex-1 bg-info/50" />
         </div>
@@ -415,7 +416,7 @@ function Compare() {
             Counted from {a.name}&apos;s side, over {scopeName}.{" "}
             <Link
               href={`/lineups?p=${a.id},${b.id}`}
-              className="text-accent underline-offset-4 hover:underline"
+              className="text-accent underline underline-offset-4"
             >
               Open the pair in the line-up lab
             </Link>

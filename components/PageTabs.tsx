@@ -1,18 +1,19 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 export type PageTab = {
   value: string;
   label: string;
   icon: LucideIcon;
   /** A page of its own. Without one the tab switches part of this page. */
-  href?: string;
+  href?: Route;
 };
 
 /** How far a thumb has to travel sideways, in pixels, to turn the page. */

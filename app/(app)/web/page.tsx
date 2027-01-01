@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import type { Route } from "next";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo } from "react";
 
@@ -11,12 +12,12 @@ import StatsNav from "@/components/StatsNav";
 import { Card, CardContent } from "@/components/ui/card";
 import { useTeam } from "@/contexts/TeamContext";
 import { usePointValues } from "@/hooks/usePointValues";
+import { cn } from "@/lib/cn";
 import { RECENT_MATCHES } from "@/lib/config";
 import { getMatches, getPlayers, getSeasons } from "@/lib/db";
 import { matchExpectations } from "@/lib/expected-wins";
 import { ringOrder, squadWeb } from "@/lib/squad-web";
 import { readTimeline, withinTimeline } from "@/lib/timeline";
-import { cn } from "@/lib/utils";
 
 /**
  * The whole squad as one picture: everybody round a ring, a line wherever
@@ -61,7 +62,7 @@ function SquadWebPage() {
       else next.set(key, value);
     }
     const query = next.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    router.replace((query ? `${pathname}?${query}` : pathname) as Route, { scroll: false });
   };
 
   const odds = useMemo(() => matchExpectations(matches), [matches]);

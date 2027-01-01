@@ -2,8 +2,8 @@ import { format, parseISO } from "date-fns";
 import Link from "next/link";
 
 import { useSideNames } from "@/hooks/useSideNames";
+import { cn } from "@/lib/cn";
 import { outcomeOf } from "@/lib/match-result";
-import { cn } from "@/lib/utils";
 import type { Match } from "@/types";
 
 type Result = "win" | "draw" | "loss";

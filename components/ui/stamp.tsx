@@ -2,7 +2,8 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
+import { POP } from "@/lib/motion";
 
 const INK = {
   accent: "border-accent text-accent",
@@ -46,9 +47,7 @@ export default function Stamp({
       // know; reduced motion lands it at once rather than skipping it.
       initial={{ scale: 1.8, opacity: 0, rotate: tilt }}
       animate={{ scale: 1, opacity: 0.9, rotate: tilt }}
-      transition={
-        reduced ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 24, delay: 0.25 }
-      }
+      transition={reduced ? { duration: 0 } : { ...POP, delay: 0.25 }}
     >
       {children}
     </motion.span>

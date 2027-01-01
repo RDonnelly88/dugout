@@ -5,11 +5,11 @@ import PlayerAvatar from "@/components/players/PlayerAvatar";
 import PlayerSeasonStars from "@/components/players/PlayerSeasonStars";
 import ResultStrip from "@/components/players/ResultStrip";
 import { AVATAR_TRANSITION } from "@/components/TransitionLink";
+import { cn } from "@/lib/cn";
 import { ELO } from "@/lib/config";
 import { displayRating, type PlayerRating } from "@/lib/elo";
 import type { PlayerSeason } from "@/lib/player-seasons";
 import { ordinal } from "@/lib/podium";
-import { cn } from "@/lib/utils";
 import type { Player, PlayerRecord, RecentResult } from "@/types";
 
 function Figure({

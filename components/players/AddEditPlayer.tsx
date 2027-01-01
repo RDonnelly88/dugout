@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 
 import PlayerEditForm, { type PlayerFormValues } from "@/components/players/PlayerEditForm";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { usePlayerMutation } from "@/hooks/usePlayerMutation";
 import { getPlayer } from "@/lib/db";
@@ -80,7 +80,7 @@ const AddEditPlayer = () => {
 
       <Card className="mx-auto max-w-2xl">
         <CardHeader>
-          <CardTitle>{isAddMode ? "Add a player" : "Edit player"}</CardTitle>
+          <h1 className="section-title">{isAddMode ? "Add a player" : "Edit player"}</h1>
           <CardDescription>
             {isAddMode
               ? "Somebody new to the squad."

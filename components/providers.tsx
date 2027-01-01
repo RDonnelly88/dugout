@@ -2,6 +2,7 @@
 
 import type { User } from "@supabase/supabase-js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MotionConfig } from "motion/react";
 import { useState } from "react";
 
 import { Toaster } from "@/components/ui/toaster";
@@ -37,7 +38,8 @@ export function Providers({
     <QueryClientProvider client={queryClient}>
       <AuthProvider initialUser={initialUser}>
         <TeamProvider>
-          {children}
+          {/* Everything that moves asks here whether it should */}
+          <MotionConfig reducedMotion="user">{children}</MotionConfig>
           <Toaster />
         </TeamProvider>
       </AuthProvider>

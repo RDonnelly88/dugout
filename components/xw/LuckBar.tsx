@@ -2,8 +2,9 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
+import { cn } from "@/lib/cn";
 import type { Ledger } from "@/lib/expected-wins";
-import { cn } from "@/lib/utils";
+import { EASE } from "@/lib/motion";
 
 /**
  * Where a set of results landed against the odds, drawn against the band
@@ -44,7 +45,7 @@ export default function LuckBar({
           // cannot know; reduced motion moves it at once.
           initial={{ left: "50%" }}
           animate={{ left: `${at(ledger.above)}%` }}
-          transition={reduced ? { duration: 0 } : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={reduced ? { duration: 0 } : { duration: 0.6, ease: EASE }}
         />
       )}
     </div>

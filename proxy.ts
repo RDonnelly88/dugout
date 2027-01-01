@@ -72,7 +72,7 @@ export default async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // Everything except Next's own assets and files with an extension. The
-    // sound effects and images in public/ are served without a session check.
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|mp3|txt)$).*)",
+    // sound effects, images and manifest are served without a session check.
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|mp3|txt|webmanifest)$).*)",
   ],
 };

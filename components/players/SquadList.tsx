@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Edit, Plus, Trash2 } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
 import React from "react";
 
@@ -15,6 +16,7 @@ import { useTeam } from "@/contexts/TeamContext";
 import { usePlayerRatings } from "@/hooks/usePlayerRatings";
 import { usePlayerRecords } from "@/hooks/usePlayerRecords";
 import { useRecentResults } from "@/hooks/useRecentResults";
+import { cn } from "@/lib/cn";
 import { RECENT_MATCHES } from "@/lib/config";
 import { getMatches } from "@/lib/db";
 import { displayRating } from "@/lib/elo";
@@ -23,7 +25,6 @@ import { usePermission } from "@/lib/permission-utils";
 import { orderPlayers, type PlayerSort } from "@/lib/player-order";
 import { winRate } from "@/lib/player-stats";
 import { withinTimeline } from "@/lib/timeline";
-import { cn } from "@/lib/utils";
 import type { Player, SeasonPlayerStats } from "@/types";
 
 import { isActivePlayer, scopeTo, type ActiveScope } from "./ActiveFilter";
@@ -225,7 +226,7 @@ export default function SquadList({
               </div>
             ) : (
               <TransitionLink
-                href={`/players/${player.id}`}
+                href={`/players/${player.id}` as Route}
                 shareAvatar
                 className={cn(
                   "focus-ring flex items-center gap-3 rounded-xl border bg-surface p-3 transition-colors hover:border-border-strong",

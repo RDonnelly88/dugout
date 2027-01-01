@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { FlaskConical, Handshake, Network, UserPlus, X } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo } from "react";
@@ -28,6 +29,7 @@ import LuckBar from "@/components/xw/LuckBar";
 import Verdict from "@/components/xw/Verdict";
 import { useTeam } from "@/contexts/TeamContext";
 import { usePointValues } from "@/hooks/usePointValues";
+import { cn } from "@/lib/cn";
 import { RECENT_MATCHES } from "@/lib/config";
 import { getMatches, getPlayers, getSeasons } from "@/lib/db";
 import { matchExpectations, signedWins, type Ledger } from "@/lib/expected-wins";
@@ -45,7 +47,6 @@ import {
 import type { PointValues } from "@/lib/season-positions";
 import { squadWeb } from "@/lib/squad-web";
 import { LAST_MONTHS, readTimeline, withinTimeline } from "@/lib/timeline";
-import { cn } from "@/lib/utils";
 import type { Match, Player } from "@/types";
 
 /** Who-to-add suggestions shown before the list stops. */
@@ -351,7 +352,7 @@ function LineupLab() {
       else next.set(key, value);
     }
     const query = next.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    router.replace((query ? `${pathname}?${query}` : pathname) as Route, { scroll: false });
   };
 
   const toggle = (id: string) => {

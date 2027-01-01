@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import type { Route } from "next";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
@@ -79,7 +80,7 @@ export default function WrappedPage() {
 
   return (
     <WrappedStory
-      closeHref={`/seasons/${season.id}#wrapped`}
+      closeHref={`/seasons/${season.id}#wrapped` as Route}
       slides={wrappedSlides({
         story,
         player,

@@ -13,11 +13,11 @@ import { Button } from "@/components/ui/button";
 import SidePanel from "@/components/ui/side-panel";
 import { useTeam } from "@/contexts/TeamContext";
 import { useSideNames } from "@/hooks/useSideNames";
+import { cn } from "@/lib/cn";
 import { ELO, XW } from "@/lib/config";
 import { getMatches } from "@/lib/db";
 import { computeRatings, displayRating, expectedScore, gameWeight } from "@/lib/elo";
 import { FADE_DRAWN, workedExample, fadeCurve, threeWays } from "@/lib/ratings-guide";
-import { cn } from "@/lib/utils";
 import type { Player } from "@/types";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;

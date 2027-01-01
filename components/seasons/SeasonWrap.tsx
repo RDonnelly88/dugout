@@ -12,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import type { Route } from "next";
 import Link from "next/link";
 import { useMemo } from "react";
 
@@ -52,7 +53,7 @@ function Award({
   children: React.ReactNode;
   index: number;
   /** Where the award leads, for the one that is about a single night. */
-  href?: string;
+  href?: Route;
 }) {
   const reduced = useReducedMotion();
 
@@ -313,7 +314,7 @@ export default function SeasonWrap({
     title: string;
     stamp: string;
     body: React.ReactNode;
-    href?: string;
+    href?: Route;
   }[];
 
   // Half the awards need the ratings, so showing the other half first would

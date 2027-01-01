@@ -6,10 +6,10 @@ import React from "react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { usePlayerNames } from "@/hooks/usePlayerNames";
 import { useSideNames } from "@/hooks/useSideNames";
+import { cn } from "@/lib/cn";
 import { displayRating } from "@/lib/elo";
 import type { SideSwing } from "@/lib/match-impact";
 import { outcomeOf } from "@/lib/match-result";
-import { cn } from "@/lib/utils";
 import type { Match } from "@/types";
 
 type MatchListItemProps = {

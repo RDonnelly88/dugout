@@ -2,6 +2,7 @@
 
 import { ChevronDown, ChevronUp, Hourglass, Minus } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import type { Route } from "next";
 
 import Counter from "@/components/Counter";
 import PlayerAvatar from "@/components/players/PlayerAvatar";
@@ -9,6 +10,7 @@ import { awayExplanation } from "@/components/ratings/away";
 import TransitionLink from "@/components/TransitionLink";
 import { ELO, RECENT_MATCHES } from "@/lib/config";
 import { displayRating, type PlayerRating } from "@/lib/elo";
+import { EASE } from "@/lib/motion";
 import type { Player } from "@/types";
 
 function Delta({ change }: { change: number }) {
@@ -76,7 +78,7 @@ export default function RatingLeaderboard({
         return (
           <li key={rating.playerId}>
             <TransitionLink
-              href={`/players/${rating.playerId}`}
+              href={`/players/${rating.playerId}` as Route}
               className={`focus-ring relative flex items-center gap-2 overflow-hidden rounded-lg border bg-surface px-2.5 py-2.5 transition-colors hover:border-border-strong sm:gap-3 sm:px-3 ${
                 // The top of the ladder lit like a leader's board.
                 index === 0 ? "border-accent/50 glow-accent" : "border-border"
@@ -92,9 +94,7 @@ export default function RatingLeaderboard({
                 initial={{ width: 0 }}
                 animate={{ width: `${12 + share * 88}%` }}
                 transition={
-                  reduced
-                    ? { duration: 0 }
-                    : { duration: 0.7, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }
+                  reduced ? { duration: 0 } : { duration: 0.7, delay: index * 0.04, ease: EASE }
                 }
               />
 

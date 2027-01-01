@@ -11,11 +11,11 @@ import PageLoading from "@/components/PageLoading";
 import PlayerAvatar from "@/components/players/PlayerAvatar";
 import { Button } from "@/components/ui/button";
 import { useTeam } from "@/contexts/TeamContext";
+import { cn } from "@/lib/cn";
 import { getMatches, getPlayers, getSeasons, getSeasonChampions } from "@/lib/db";
 import { outcomeOf } from "@/lib/match-result";
 import { usePermission } from "@/lib/permission-utils";
 import { MEDAL } from "@/lib/podium";
-import { cn } from "@/lib/utils";
 import type { Season, SeasonChampion } from "@/types";
 
 const time = (date: string) => new Date(date).getTime();

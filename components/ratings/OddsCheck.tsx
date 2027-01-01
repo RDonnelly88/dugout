@@ -3,9 +3,9 @@
 import { useMemo } from "react";
 
 import { calibration } from "@/lib/calibration";
+import { cn } from "@/lib/cn";
 import { XW } from "@/lib/config";
 import { matchExpectations, type Ledger } from "@/lib/expected-wins";
-import { cn } from "@/lib/utils";
 import type { Match } from "@/types";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;

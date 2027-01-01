@@ -12,7 +12,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { cn } from "@/lib/utils";
+import { usePicture } from "@/hooks/usePicture";
+import { cn } from "@/lib/cn";
 
 /**
  * Fetches a picture the app draws — a result, a season wrapped — and hands it
@@ -45,26 +46,22 @@ export default function ShareImageButton({
   className?: string;
 }) {
   const { toast } = useToast();
-  const [busy, setBusy] = useState(false);
-  const [image, setImage] = useState<string | null>(null);
+  const { mutateAsync: draw, isPending: busy } = usePicture();
+  const [image, setImage] = useState<{ url: string; blob: Blob } | null>(null);
   const [copied, setCopied] = useState(false);
 
   // A blob URL is a handle on memory, not a string, so it has to be given
   // back — and only once the dialog holding it has gone.
   useEffect(
     () => () => {
-      if (image) URL.revokeObjectURL(image);
+      if (image) URL.revokeObjectURL(image.url);
     },
     [image],
   );
 
   const share = async () => {
-    setBusy(true);
     try {
-      const response = await fetch(src);
-      if (!response.ok) throw new Error(await response.text());
-
-      const blob = await response.blob();
+      const blob = await draw(src);
       const file = new File([blob], fileName, { type: "image/png" });
 
       // `canShare` with the files themselves, not just a check that `share`
@@ -74,7 +71,7 @@ export default function ShareImageButton({
         return;
       }
 
-      setImage(URL.createObjectURL(blob));
+      setImage({ url: URL.createObjectURL(blob), blob });
     } catch (error) {
       // An abort is the person changing their mind, not a failure.
       if (error instanceof DOMException && error.name === "AbortError") return;
@@ -83,16 +80,13 @@ export default function ShareImageButton({
         description: "Have another go in a moment.",
         variant: "destructive",
       });
-    } finally {
-      setBusy(false);
     }
   };
 
   const copy = async () => {
     if (!image) return;
     try {
-      const blob = await (await fetch(image)).blob();
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": image.blob })]);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -135,12 +129,12 @@ export default function ShareImageButton({
               there is nothing for the image optimiser to fetch or resize. */}
           {image && (
             // oxlint-disable-next-line next/no-img-element
-            <img src={image} alt={alt} className="w-full rounded-xl border border-border" />
+            <img src={image.url} alt={alt} className="w-full rounded-xl border border-border" />
           )}
 
           <div className="flex flex-wrap gap-2">
             <Button asChild className="gap-1">
-              <a href={image ?? "#"} download={fileName}>
+              <a href={image?.url ?? "#"} download={fileName}>
                 <Download className="h-4 w-4" />
                 Save it
               </a>

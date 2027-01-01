@@ -12,6 +12,7 @@ import {
   Trophy,
   UserPlus,
 } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
 import { useMemo } from "react";
 
@@ -72,7 +73,7 @@ function Panel({
 }: {
   title: string;
   icon: typeof Trophy;
-  href?: string;
+  href?: Route;
   more?: string;
   children: React.ReactNode;
 }) {
@@ -253,7 +254,7 @@ const Dashboard = () => {
           <Panel
             title="Last time out"
             icon={PartyPopper}
-            href={`/matches/${last.id}`}
+            href={`/matches/${last.id}` as Route}
             more="The match"
           >
             <Lines lines={story} />
@@ -287,7 +288,7 @@ const Dashboard = () => {
             <Panel
               title="The table"
               icon={Trophy}
-              href={`/seasons/${currentSeason.id}`}
+              href={`/seasons/${currentSeason.id}` as Route}
               more="In full"
             >
               <LeagueTable stats={seasonPlayerStats} seasonId={currentSeason.id} limit={5} />

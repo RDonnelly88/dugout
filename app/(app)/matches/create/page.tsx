@@ -104,7 +104,7 @@ const CreateMatch = () => {
 
         <Card>
           <CardContent>
-            <h3 className="mb-4 section-title">Match details</h3>
+            <h2 className="mb-4 section-title">Match details</h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <DatePicker date={date} setDate={setDate} label="Match date" />
               <SeasonSelect value={seasonId} onChange={setSeasonId} />

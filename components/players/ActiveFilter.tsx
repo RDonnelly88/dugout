@@ -57,7 +57,7 @@ export default function ActiveFilter({
         >
           <Icon className="h-3.5 w-3.5" aria-hidden />
           {label}
-          {counts && <span className="tabular opacity-70">{counts[option]}</span>}
+          {counts && <span className="tabular">{counts[option]}</span>}
         </SegmentedControlItem>
       ))}
     </SegmentedControl>

@@ -103,7 +103,7 @@ const TeamMembersTable = ({
   }
 
   return (
-    <Table>
+    <Table aria-label="Team members">
       <TableHeader>
         <TableRow>
           <TableHead>User</TableHead>
@@ -132,7 +132,10 @@ const TeamMembersTable = ({
                     handleUpdateRole(member.id, value as "admin" | "viewer")
                   }
                 >
-                  <SelectTrigger className="w-32">
+                  <SelectTrigger
+                    className="w-32"
+                    aria-label={`What ${member.profile?.username || member.username || "this member"} can do`}
+                  >
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

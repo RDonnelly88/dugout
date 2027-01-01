@@ -7,6 +7,7 @@ import MinGamesStepper, { MIN_GAMES } from "@/components/MinGamesStepper";
 import PlayerAvatar from "@/components/players/PlayerAvatar";
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control";
 import Verdict from "@/components/xw/Verdict";
+import { cn } from "@/lib/cn";
 import { XW } from "@/lib/config";
 import { signedWins } from "@/lib/expected-wins";
 import {
@@ -22,7 +23,6 @@ import {
 import type { PointValues } from "@/lib/season-positions";
 import { shortNames } from "@/lib/short-names";
 import type { SquadWeb as Web, WebLink } from "@/lib/squad-web";
-import { cn } from "@/lib/utils";
 import type { Player } from "@/types";
 
 /** The avatar is `xs`: 28px across. */
@@ -302,9 +302,8 @@ export default function SquadWeb({
         <svg
           viewBox={`0 0 ${size} ${size}`}
           width="100%"
-          // One image to a screen reader, which gets the same links as the
-          // lists under it.
-          role="img"
+          // A group and not an image, as the players in it can be tabbed to.
+          role="group"
           aria-label={`The squad as a web of who has played with whom, coloured by ${measure === "odds" ? "how they did against the odds" : "points a game together"}. The same links are listed below.`}
           className="block overflow-visible"
         >
@@ -426,7 +425,7 @@ export default function SquadWeb({
       {focus ? (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-semibold">{name(focus)}&apos;s links, best first</h3>
+            <h2 className="font-semibold">{name(focus)}&apos;s links, best first</h2>
             <div className="flex gap-2">
               {!picked.includes(focus) && (
                 <button
@@ -451,9 +450,9 @@ export default function SquadWeb({
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           <div>
-            <h3 className="eyebrow mb-2">
+            <h2 className="eyebrow mb-2">
               {measure === "record" ? "Best records together" : "Strongest links"}
-            </h3>
+            </h2>
             {best.length === 0 ? (
               <p className="text-sm text-muted-foreground">Nobody has enough games together yet.</p>
             ) : (
@@ -461,9 +460,9 @@ export default function SquadWeb({
             )}
           </div>
           <div>
-            <h3 className="eyebrow mb-2">
+            <h2 className="eyebrow mb-2">
               {measure === "record" ? "Worst records together" : "Weakest links"}
-            </h3>
+            </h2>
             {worst.length === 0 ? (
               <p className="text-sm text-muted-foreground">Nobody has enough games together yet.</p>
             ) : (

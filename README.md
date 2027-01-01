@@ -125,5 +125,5 @@ npm run e2e:shots  # photograph every page, then look at them
 ```
 
 [SETUP](SETUP.md) covers local development, the seeded demo squad and the
-database. [DEPLOY](DEPLOY.md) covers shipping it. [CLAUDE](CLAUDE.md) is the
+database. [DEPLOY](DEPLOY.md) covers shipping it. [AGENTS](AGENTS.md) is the
 house style.

@@ -5,11 +5,11 @@ import { useMemo, useState } from "react";
 import MinGamesStepper, { MIN_GAMES } from "@/components/MinGamesStepper";
 import PlayerAvatar from "@/components/players/PlayerAvatar";
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control";
+import { cn } from "@/lib/cn";
 import type { Ledger } from "@/lib/expected-wins";
 import { enoughGames, firmness, lean, pointsPerGame, ppg, tone } from "@/lib/measure";
 import type { PointValues } from "@/lib/season-positions";
 import type { WrappedPartner } from "@/lib/season-wrapped";
-import { cn } from "@/lib/utils";
 import type { Player } from "@/types";
 
 /** The drawing's own units; it scales to the card. */

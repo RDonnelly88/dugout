@@ -6,10 +6,10 @@ import { useState } from "react";
 
 import ResultStrip from "@/components/players/ResultStrip";
 import RatingWaterfall, { type WaterfallScale } from "@/components/ratings/RatingWaterfall";
+import { cn } from "@/lib/cn";
 import { ELO } from "@/lib/config";
 import { displayRating, gameWeight, type PlayerRating } from "@/lib/elo";
 import { fadingSummary, ratingBreakdown } from "@/lib/ratings-guide";
-import { cn } from "@/lib/utils";
 
 /** Enough to see the fade at work without a phone's worth of scrolling. */
 const SHOWN = 6;

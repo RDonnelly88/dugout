@@ -12,10 +12,10 @@ import { Button } from "@/components/ui/button";
  */
 export default function Error({
   error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }) {
   useEffect(() => {
     console.error(error);
@@ -31,7 +31,7 @@ export default function Error({
         {error.digest && (
           <p className="mb-6 font-mono text-xs text-muted-foreground">{error.digest}</p>
         )}
-        <Button onClick={reset} className="w-full">
+        <Button onClick={retry} className="w-full">
           <RotateCw className="mr-2 h-4 w-4" />
           Try again
         </Button>

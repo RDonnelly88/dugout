@@ -8,13 +8,13 @@ import ShareImageButton from "@/components/ShareImageButton";
 import Stamp from "@/components/ui/stamp";
 import LuckBar from "@/components/xw/LuckBar";
 import Verdict from "@/components/xw/Verdict";
+import { cn } from "@/lib/cn";
 import { displayRating } from "@/lib/elo";
 import { signedWins } from "@/lib/expected-wins";
 import { pointsPerGame, ppg } from "@/lib/measure";
 import { ordinal } from "@/lib/podium";
 import type { PointValues } from "@/lib/season-positions";
 import type { Wrapped } from "@/lib/season-wrapped";
-import { cn } from "@/lib/utils";
 import type { Player, Season, SeasonPlayerStats } from "@/types";
 
 import PlayerWeb from "./PlayerWeb";

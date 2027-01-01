@@ -12,11 +12,11 @@ import PageLoading from "@/components/PageLoading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTeam } from "@/contexts/TeamContext";
+import { cn } from "@/lib/cn";
 import { getMatches, getPlayers, getSeasons } from "@/lib/db";
 import { ratingSwings } from "@/lib/match-impact";
 import { outcomeOf } from "@/lib/match-result";
 import { usePermission } from "@/lib/permission-utils";
-import { cn } from "@/lib/utils";
 import type { Match } from "@/types";
 
 /** How many results to list before asking: two months or so of Mondays. */

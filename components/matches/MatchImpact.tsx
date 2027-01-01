@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronUp, Minus, TrendingUp } from "lucide-react";
+import type { Route } from "next";
 import { useMemo } from "react";
 
 import PlayerAvatar from "@/components/players/PlayerAvatar";
@@ -113,7 +114,7 @@ function Side({
           return (
             <li key={entry.playerId}>
               <TransitionLink
-                href={`/players/${entry.playerId}`}
+                href={`/players/${entry.playerId}` as Route}
                 shareAvatar
                 className="focus-ring flex items-center gap-2.5 rounded text-sm"
               >

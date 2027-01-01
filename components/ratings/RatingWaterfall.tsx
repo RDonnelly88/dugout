@@ -1,7 +1,7 @@
+import { cn } from "@/lib/cn";
 import { ELO } from "@/lib/config";
 import { displayRating } from "@/lib/elo";
 import type { fadingSummary } from "@/lib/ratings-guide";
-import { cn } from "@/lib/utils";
 
 type Summary = ReturnType<typeof fadingSummary>;
 
