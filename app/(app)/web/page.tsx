@@ -89,7 +89,7 @@ function SquadWebPage() {
     { token: null, name: "All time" },
     { token: "recent", name: `Last ${RECENT_MATCHES}` },
     ...[...seasons]
-      .sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime())
+      .toSorted((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime())
       .map((s) => ({ token: `s:${s.id}`, name: s.name })),
   ];
 

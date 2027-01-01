@@ -11,12 +11,12 @@ import {
 import { Label } from "@/components/ui/label";
 import { AVATAR_ICON_NAMES, AVATAR_ICONS, toIconValue } from "@/lib/avatars";
 
-interface PlayerImageUploadProps {
+type PlayerImageUploadProps = {
   imageUrl: string | null;
   onImageChange: (imageUrl: string | null) => void;
   /** Shown in the preview when nothing is chosen. */
   playerName?: string;
-}
+};
 
 /**
  * Avatar picker.

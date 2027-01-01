@@ -31,12 +31,13 @@ import { displayRating } from "@/lib/elo";
 import { ledger, matchExpectations, nightsFor, signedWins, type Ledger } from "@/lib/expected-wins";
 import { headToHead, rate, type Tally } from "@/lib/head-to-head";
 import { outcomeOf } from "@/lib/match-result";
-import { winRate } from "@/lib/player-stats";
-import { emptyRecord } from "@/lib/player-stats";
+import { winRate, emptyRecord } from "@/lib/player-stats";
 import { ratingSeries } from "@/lib/rating-series";
 import { fadingSummary, ratingBreakdown } from "@/lib/ratings-guide";
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
+
+const whole = (n: number) => String(Math.round(n));
 
 /**
  * One row comparing a figure for two players, with a bar apiece.
@@ -49,7 +50,7 @@ function CompareRow({
   label,
   a,
   b,
-  format = (n: number) => String(Math.round(n)),
+  format = whole,
   higherIsBetter = true,
 }: {
   label: string;
@@ -197,16 +198,14 @@ function Compare() {
   const seasonEnd = useMemo(() => {
     if (scope === "overall") return null;
     const dates = scopedMatches.filter((m) => outcomeOf(m) !== null).map((m) => m.date);
-    return dates.length ? dates.sort().at(-1)! : null;
+    return dates.length ? dates.toSorted().at(-1)! : null;
   }, [scope, scopedMatches]);
   const ratingNow = (playerId: string): number | undefined => {
     const line = ratingFor(playerId);
     if (!line) return undefined;
     if (scope === "overall") return line.rating;
     if (!seasonEnd) return undefined;
-    return ratingSeries(line)
-      .filter((point) => point.date <= seasonEnd)
-      .at(-1)?.rating;
+    return ratingSeries(line).findLast((point) => point.date <= seasonEnd)?.rating;
   };
 
   // Against the odds from the whole history, like the line-up lab, so the
@@ -214,7 +213,7 @@ function Compare() {
   const odds = useMemo(() => matchExpectations(matches), [matches]);
 
   const sorted = useMemo(
-    () => [...players].sort((a, b) => a.name.localeCompare(b.name)),
+    () => [...players].toSorted((a, b) => a.name.localeCompare(b.name)),
     [players],
   );
 

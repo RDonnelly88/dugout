@@ -5,13 +5,13 @@ import { cn } from "@/lib/utils";
 
 type Summary = ReturnType<typeof fadingSummary>;
 
-interface Step {
+type Step = {
   label: string;
   /** A step up or down from where the last one left off. */
   delta?: number;
   /** A level the rating stands at: the start, and today. */
   level?: number;
-}
+};
 
 const signed = (x: number) =>
   Math.round(x) === 0 ? "0" : `${x > 0 ? "+" : "−"}${Math.abs(Math.round(x))}`;
@@ -19,10 +19,10 @@ const signed1 = (x: number) =>
   Math.abs(x) < 0.05 ? "0" : `${x > 0 ? "+" : "−"}${Math.abs(x).toFixed(1)}`;
 
 /** The stretch of rating a waterfall is drawn across. */
-export interface WaterfallScale {
+export type WaterfallScale = {
   low: number;
   high: number;
-}
+};
 
 /** Each step with where it starts and ends, the start and today as levels. */
 function waterfallSteps({ gained, cost, all }: Summary, rating: number) {
@@ -40,7 +40,7 @@ function waterfallSteps({ gained, cost, all }: Summary, rating: number) {
     { label: "Faded off what was lost since, given back", delta: cost.faded },
     { label: "Rating today", level: rating },
     { label: "Next match, before a ball is kicked", delta: all.next },
-  ].filter((step) => step.level !== undefined || Math.abs(step.delta!) >= 0.05);
+  ].filter((step) => step.level !== undefined || Math.abs(step.delta) >= 0.05);
 
   let at: number = ELO.start;
   return steps.map((step) => {

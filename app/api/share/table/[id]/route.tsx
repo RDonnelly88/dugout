@@ -58,9 +58,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     match,
     played: night.played,
     nameOf: (playerId) => names.get(playerId),
-    active: new Set(
-      (squad ?? []).filter((player) => player.is_active !== false).map((player) => player.id),
-    ),
+    active: new Set((squad ?? []).filter((player) => player.is_active).map((player) => player.id)),
     league: night.table,
     seasonName: table?.[0]?.season_name ?? undefined,
   });

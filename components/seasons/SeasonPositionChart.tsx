@@ -15,10 +15,10 @@ import PositionLineChart, { type ChartLine } from "./PositionLineChart";
 /** How many lines to draw before asking: more than this is a tangle. */
 const SHOWN = 5;
 
-interface SeasonPositionChartProps {
+type SeasonPositionChartProps = {
   seasonId: string;
   seasonName?: string;
-}
+};
 
 /** Dates arrive as either a plain day or a full timestamp. */
 const day = (value: string) =>

@@ -40,7 +40,7 @@ describe("matchImpact", () => {
     const fixture = match(["a", "b"], ["c", "d"], 3, 1, "2026-01-02");
     const impact = matchImpact([fixture], fixture)!;
 
-    expect(impact.A.players.map((p) => p.playerId).sort()).toEqual(["a", "b"]);
+    expect(impact.A.players.map((p) => p.playerId).toSorted()).toEqual(["a", "b"]);
     for (const entry of impact.A.players) {
       expect(entry.after - entry.before).toBeCloseTo(entry.change);
     }

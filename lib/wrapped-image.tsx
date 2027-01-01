@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 
 import { displayRating } from "./elo";
 import { pointsPerGame, ppg } from "./measure";
+import { ordinal } from "./podium";
 import type { PointValues } from "./season-positions";
 import type { Wrapped } from "./season-wrapped";
 import { C, type ImageFont } from "./share-card-image";
@@ -18,13 +19,7 @@ import { C, type ImageFont } from "./share-card-image";
 const WIDTH = 1080;
 const HEIGHT = 1350;
 
-const ordinal = (n: number) => {
-  const tens = n % 100;
-  if (tens >= 11 && tens <= 13) return `${n}th`;
-  return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
-};
-
-export interface WrappedCard {
+export type WrappedCard = {
   story: Wrapped;
   playerName: string;
   seasonName: string;
@@ -33,7 +28,7 @@ export interface WrappedCard {
   nemesisName?: string;
   /** What a win and a draw were worth, for points a game. */
   values: PointValues | null;
-}
+};
 
 function Tile({ label, value, tint }: { label: string; value: string; tint?: string }) {
   return (

@@ -4,7 +4,7 @@ import { outcomeOf, resultFor } from "./match-result";
 import { seasonPositions, type PointValues } from "./season-positions";
 
 /** One season of a player's, as a line on their page. */
-export interface PlayerSeason {
+export type PlayerSeason = {
   season: Season;
   played: number;
   wins: number;
@@ -14,7 +14,7 @@ export interface PlayerSeason {
   points: number | null;
   /** Where they finished — or stand, in a season still running. */
   place: { position: number; of: number } | null;
-}
+};
 
 /**
  * Every season a player turned out in, newest first, read off the matches.
@@ -52,7 +52,7 @@ export function playerSeasons(
       place,
     });
   }
-  return rows.sort(
+  return rows.toSorted(
     (a, b) => new Date(b.season.startDate).getTime() - new Date(a.season.startDate).getTime(),
   );
 }

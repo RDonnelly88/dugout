@@ -8,14 +8,14 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-export interface Slide {
+export type Slide = {
   key: string;
   /** Read out as the slide changes, and on its progress segment. */
   label: string;
   /** What sits behind it: the grass, a printed sheet, or the plain page. */
   tone: "pitch" | "sheet" | "plain";
   content: ReactNode;
-}
+};
 
 const TONE: Record<Slide["tone"], string> = {
   pitch: "pitch text-chalk",

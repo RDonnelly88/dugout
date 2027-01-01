@@ -7,7 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useSideNames } from "@/hooks/useSideNames";
 import { updateMatch, getMatch } from "@/lib/db";
 import { outcomeOf, resolveOutcome, type Outcome } from "@/lib/match-result";
-import { Player, Match, MatchStatus } from "@/types";
+import type { Player, Match, MatchStatus } from "@/types";
 
 export const useEditMatch = (matchId: string) => {
   const [teamA, setTeamA] = useState<string[]>([]);
@@ -101,8 +101,8 @@ export const useEditMatch = (matchId: string) => {
     mutationFn: (matchData: Partial<Match>) => updateMatch(matchId, matchData),
     onSuccess: () => {
       if (currentTeam) {
-        queryClient.invalidateQueries({ queryKey: ["matches", currentTeam.id] });
-        queryClient.invalidateQueries({ queryKey: ["match", matchId, currentTeam.id] });
+        void queryClient.invalidateQueries({ queryKey: ["matches", currentTeam.id] });
+        void queryClient.invalidateQueries({ queryKey: ["match", matchId, currentTeam.id] });
       }
 
       router.push(`/matches/${matchId}`);
@@ -120,7 +120,7 @@ export const useEditMatch = (matchId: string) => {
     },
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
 
     if (!currentTeam) {
@@ -175,7 +175,7 @@ export const useEditMatch = (matchId: string) => {
         score: bothScores ? teamBScore : undefined,
       },
       date: date.toISOString(),
-      status: status,
+      status,
       outcome: status === "completed" ? effectiveOutcome : null,
       seasonId: seasonId === "none" ? undefined : seasonId,
       teamId: currentTeam.id,

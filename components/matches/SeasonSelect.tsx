@@ -12,11 +12,11 @@ import {
 import { useTeam } from "@/contexts/TeamContext";
 import { getSeasons } from "@/lib/db";
 
-interface SeasonSelectProps {
+type SeasonSelectProps = {
   value: string | undefined;
   onChange: (value: string | undefined) => void;
   label?: string;
-}
+};
 
 const SeasonSelect = ({ value, onChange, label = "Season" }: SeasonSelectProps) => {
   const { currentTeam } = useTeam();

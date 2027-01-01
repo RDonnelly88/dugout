@@ -34,7 +34,7 @@ export const usePlayerRatings = () => {
    * everybody else's, it is simply resting on less.
    */
   const ranked = useMemo(
-    () => [...ratings.values()].sort((a, b) => b.rating - a.rating),
+    () => [...ratings.values()].toSorted((a, b) => b.rating - a.rating),
     [ratings],
   );
 
@@ -43,7 +43,7 @@ export const usePlayerRatings = () => {
     /** Established players, strongest first. */
     ranked,
     /** Everyone who has played, including those still settling. */
-    all: useMemo(() => [...ratings.values()].sort((a, b) => b.rating - a.rating), [ratings]),
+    all: useMemo(() => [...ratings.values()].toSorted((a, b) => b.rating - a.rating), [ratings]),
     ratingFor: (playerId: string): PlayerRating | undefined => ratings.get(playerId),
     startingRating: ELO.start,
     isLoading,

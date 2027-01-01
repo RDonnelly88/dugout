@@ -44,13 +44,13 @@ describe("squadWeb", () => {
 
   it("gives each link one identity whichever way round it was met", () => {
     const w = web([match(["b", "a"], ["c"], "a"), match(["a", "b"], ["c"], "a")]);
-    expect(w.links.filter((l) => [l.a, l.b].sort().join() === "a,b")).toHaveLength(1);
+    expect(w.links.filter((l) => [l.a, l.b].toSorted().join() === "a,b")).toHaveLength(1);
   });
 
   it("leaves out anybody not among the players asked about", () => {
     const w = web([match(["a", "b", "gone"], ["c"], "a")], ["a", "b", "c"]);
 
-    expect(w.players.map((p) => p.playerId).sort()).toEqual(["a", "b", "c"]);
+    expect(w.players.map((p) => p.playerId).toSorted()).toEqual(["a", "b", "c"]);
     expect(link(w, "a", "gone")).toBeUndefined();
   });
 
@@ -63,7 +63,7 @@ describe("squadWeb", () => {
 describe("ringOrder", () => {
   it("seats everybody exactly once", () => {
     const w = web([match(["a", "b", "c"], ["d", "e"], "a"), match(["a", "d"], ["b", "e"], "b")]);
-    expect(ringOrder(w).sort()).toEqual(["a", "b", "c", "d", "e"]);
+    expect(ringOrder(w).toSorted()).toEqual(["a", "b", "c", "d", "e"]);
   });
 
   it("seats regular team-mates beside each other", () => {

@@ -6,12 +6,12 @@ import { getMatches, getPlayers, getSeasonPlayerStats } from "@/lib/db";
 import { pointValues, seasonPositions } from "@/lib/season-positions";
 import type { Player } from "@/types";
 
-export interface PositionLine {
+export type PositionLine = {
   playerId: string;
   player: Player | undefined;
   /** After each of the season's matches; null before their first. */
   positions: (number | null)[];
-}
+};
 
 /**
  * The season's table after every match, for the position chart.

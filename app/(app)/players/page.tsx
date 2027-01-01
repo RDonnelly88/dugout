@@ -18,7 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import { getPlayers, deletePlayer, getCurrentSeason, getSeasonPlayerStats } from "@/lib/db";
 import { usePermission } from "@/lib/permission-utils";
 import type { PlayerSort as PlayerSortValue } from "@/lib/player-order";
-import { Player } from "@/types";
+import type { Player } from "@/types";
 
 const Players = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -53,7 +53,7 @@ const Players = () => {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => deletePlayer(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["players"] });
+      void queryClient.invalidateQueries({ queryKey: ["players"] });
       toast({
         title: "Player deleted",
         description: "The player has been removed successfully.",

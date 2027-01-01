@@ -54,7 +54,7 @@ export default function BeatingTheOdds({ players }: { players: Player[] }) {
         const ledger = sheets.get(player.id);
         return ledger && ledger.played > 0 ? [{ player, ledger }] : [];
       })
-      .sort((a, b) => b.ledger.above - a.ledger.above || b.ledger.played - a.ledger.played);
+      .toSorted((a, b) => b.ledger.above - a.ledger.above || b.ledger.played - a.ledger.played);
   }, [matches, players, stretch]);
 
   return (
@@ -74,7 +74,7 @@ export default function BeatingTheOdds({ players }: { players: Player[] }) {
           <SegmentedControl
             label="Over which matches"
             value={stretch}
-            onValueChange={(next) => setStretch(next as keyof typeof STRETCHES)}
+            onValueChange={(next) => setStretch(next)}
             className="h-10"
           >
             {Object.entries(STRETCHES).map(([key, { label }]) => (

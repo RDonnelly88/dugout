@@ -97,7 +97,7 @@ export default function TransitionLink({
 
     // Whether it played, was skipped or was interrupted, the name has to come
     // off: a permanent one would collide with the next transition's.
-    transition.finished.finally(() => {
+    void transition.finished.finally(() => {
       if (avatar) avatar.style.viewTransitionName = "";
     });
   };

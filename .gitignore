@@ -2,6 +2,7 @@ node_modules
 .next
 .DS_Store
 *.tsbuildinfo
+next-env.d.ts
 
 # Local secrets and machine-specific config.
 # `.env*.local` rather than `.env*`, so .env.local.example stays tracked —
@@ -19,7 +20,9 @@ supabase/.branches/
 # Local agent state, including git worktrees created under .claude/worktrees.
 # A worktree is a whole second copy of the tree, so anything walking the repo —
 # knip, oxlint, tsc — otherwise sees every file twice.
-.claude/
+.claude/*
+!.claude/settings.json
+!.claude/skills/
 
 # Playwright signs in once and caches the session here. A session token
 # is not something to keep in the repository, and it is regenerated on
@@ -33,3 +36,7 @@ Screenshot *.png
 /test.png
 /*.jpg
 /*.jpeg
+
+# What a Playwright run leaves behind
+/test-results/
+/playwright-report/

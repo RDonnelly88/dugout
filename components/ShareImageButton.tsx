@@ -51,11 +51,12 @@ export default function ShareImageButton({
 
   // A blob URL is a handle on memory, not a string, so it has to be given
   // back — and only once the dialog holding it has gone.
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       if (image) URL.revokeObjectURL(image);
-    };
-  }, [image]);
+    },
+    [image],
+  );
 
   const share = async () => {
     setBusy(true);
@@ -133,6 +134,7 @@ export default function ShareImageButton({
           {/* A plain `img`: a blob URL is memory this tab already holds, so
               there is nothing for the image optimiser to fetch or resize. */}
           {image && (
+            // oxlint-disable-next-line next/no-img-element
             <img src={image} alt={alt} className="w-full rounded-xl border border-border" />
           )}
 

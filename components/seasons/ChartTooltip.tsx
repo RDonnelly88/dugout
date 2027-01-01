@@ -4,13 +4,13 @@ import PlayerAvatar from "@/components/players/PlayerAvatar";
 
 import type { ChartLine } from "./PositionLineChart";
 
-interface ChartTooltipProps {
+type ChartTooltipProps = {
   active?: boolean;
   /** Recharts hands this over readonly — it is the chart's own array. */
   payload?: readonly { dataKey?: unknown; value?: unknown; payload?: { date?: string } }[];
   label?: unknown;
   lines: ChartLine[];
-}
+};
 
 const ChartTooltip: React.FC<ChartTooltipProps> = ({ active, payload, label, lines }) => {
   if (!active || !payload?.length) return null;
@@ -22,7 +22,7 @@ const ChartTooltip: React.FC<ChartTooltipProps> = ({ active, payload, label, lin
       line: lines.find((l) => l.playerId === entry.dataKey),
       position: entry.value as number,
     }))
-    .sort((a, b) => a.position - b.position);
+    .toSorted((a, b) => a.position - b.position);
 
   return (
     <div className="rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-md">

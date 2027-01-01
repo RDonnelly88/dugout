@@ -58,6 +58,7 @@ export default function PlayerAvatar({
       aria-hidden
     >
       {avatar.kind === "image" ? (
+        // oxlint-disable-next-line next/no-img-element
         <img src={avatar.src} alt="" className="h-full w-full object-cover" />
       ) : avatar.kind === "icon" ? (
         <avatar.Icon className={cn(s.glyph, "text-accent")} />

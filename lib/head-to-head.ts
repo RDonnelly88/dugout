@@ -2,14 +2,14 @@ import type { Match } from "@/types";
 
 import { outcomeOf } from "./match-result";
 
-export interface Tally {
+export type Tally = {
   played: number;
   wins: number;
   draws: number;
   losses: number;
-}
+};
 
-export interface HeadToHead {
+export type HeadToHead = {
   /** Matches the pair were on the same side. Wins are the pair's wins. */
   together: Tally;
   /**
@@ -17,7 +17,7 @@ export interface HeadToHead {
    * point of view, so `wins` is how often the first one came out on top.
    */
   against: Tally;
-}
+};
 
 const empty = (): Tally => ({ played: 0, wins: 0, draws: 0, losses: 0 });
 

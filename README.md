@@ -120,7 +120,7 @@ npm run dev
 ```
 
 ```bash
-npm run check      # typecheck → lint → dead code → tests
+npm run check      # typecheck → lint → format → dead code → tests
 npm run e2e:shots  # photograph every page, then look at them
 ```
 

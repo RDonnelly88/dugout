@@ -43,8 +43,8 @@ const MatchDetail = () => {
             Back
           </Button>
         </div>
-        <div className="sheen mb-8 h-[300px] rounded-xl"></div>
-        <div className="sheen h-[400px] rounded-xl"></div>
+        <div className="sheen mb-8 h-[300px] rounded-xl" />
+        <div className="sheen h-[400px] rounded-xl" />
       </div>
     );
   }

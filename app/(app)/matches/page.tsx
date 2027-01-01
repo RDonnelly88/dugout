@@ -74,10 +74,10 @@ const Results = () => {
 
   const fixtures = filtered
     .filter((m) => outcomeOf(m) === null)
-    .sort((a, b) => time(a.date) - time(b.date));
+    .toSorted((a, b) => time(a.date) - time(b.date));
   const results = filtered
     .filter((m) => outcomeOf(m) !== null)
-    .sort((a, b) => time(b.date) - time(a.date));
+    .toSorted((a, b) => time(b.date) - time(a.date));
 
   // Grouped by month, in order, from the slice being shown.
   const months = useMemo(() => {
@@ -93,7 +93,7 @@ const Results = () => {
   }, [results, shown]);
 
   const allPlayed = matches.filter((m) => outcomeOf(m) !== null).length;
-  const sortedSeasons = [...seasons].sort((a, b) => time(b.startDate) - time(a.startDate));
+  const sortedSeasons = [...seasons].toSorted((a, b) => time(b.startDate) - time(a.startDate));
 
   return (
     <div className="page-container animate-slide-up">

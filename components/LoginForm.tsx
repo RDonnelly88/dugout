@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/contexts/AuthContext";
+import { errorMessage } from "@/lib/error-message";
 import { passkeyErrorMessage, supportsWebAuthn } from "@/lib/passkeys";
 import { supabase } from "@/lib/supabase-browser";
 
@@ -50,7 +51,7 @@ const LoginForm = () => {
 
   useEffect(() => setHasWebAuthn(supportsWebAuthn()), []);
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleLogin = async (e: React.SubmitEvent) => {
     e.preventDefault();
     setError(null);
     setLoading(true);
@@ -62,14 +63,14 @@ const LoginForm = () => {
       } else {
         router.replace(next);
       }
-    } catch (err: any) {
-      setError(err.message || "An error occurred during login");
+    } catch (err) {
+      setError(errorMessage(err, "An error occurred during login"));
     } finally {
       setLoading(false);
     }
   };
 
-  const handleSignup = async (e: React.FormEvent) => {
+  const handleSignup = async (e: React.SubmitEvent) => {
     e.preventDefault();
     setError(null);
 
@@ -85,8 +86,8 @@ const LoginForm = () => {
       if (error) {
         setError(error.message);
       }
-    } catch (err: any) {
-      setError(err.message || "An error occurred during signup");
+    } catch (err) {
+      setError(errorMessage(err, "An error occurred during signup"));
     } finally {
       setLoading(false);
     }

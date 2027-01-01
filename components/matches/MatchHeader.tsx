@@ -22,13 +22,13 @@ import { useToast } from "@/hooks/use-toast";
 import { useSideNames } from "@/hooks/useSideNames";
 import { deleteMatch } from "@/lib/db";
 import { usePermission } from "@/lib/permission-utils";
-import { Match } from "@/types";
+import type { Match } from "@/types";
 
-interface MatchHeaderProps {
+type MatchHeaderProps = {
   match: Match;
   isCompleted: boolean;
   onEditClick: () => void;
-}
+};
 
 /**
  * The top of a match.
@@ -50,7 +50,7 @@ const MatchHeader = ({ match, isCompleted, onEditClick }: MatchHeaderProps) => {
   const remove = useMutation({
     mutationFn: () => deleteMatch(match.id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["matches"] });
+      void queryClient.invalidateQueries({ queryKey: ["matches"] });
       toast({ title: "Match deleted" });
       router.push("/matches");
     },

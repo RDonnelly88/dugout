@@ -15,26 +15,26 @@ import type { PointValues } from "./season-positions";
  * correcting a scoreline from March changes them, which is right.
  */
 
-interface Mover {
+type Mover = {
   playerId: string;
   from: number;
   to: number;
   change: number;
-}
+};
 
-interface Streak {
+type Streak = {
   playerId: string;
   length: number;
-}
+};
 
-interface Turnout {
+type Turnout = {
   playerId: string;
   played: number;
   /** Of the matches the squad played in this season. */
   share: number;
-}
+};
 
-interface Upset {
+type Upset = {
   matchId: string;
   date: string;
   /** The side nobody fancied, and what the table gave them beforehand. */
@@ -42,18 +42,18 @@ interface Upset {
   winnerIds: string[];
   loserIds: string[];
   drawn: boolean;
-}
+};
 
-interface Partnership {
+type Partnership = {
   playerIds: [string, string];
   played: number;
   wins: number;
   draws: number;
   losses: number;
   pointsPerGame: number;
-}
+};
 
-export interface SeasonWrap {
+export type SeasonWrap = {
   matches: number;
   /** Whose rating climbed furthest across the season. */
   climber: Mover | null;
@@ -69,12 +69,12 @@ export interface SeasonWrap {
   upset: Upset | null;
   /** The two with the best record on the same side. */
   partnership: Partnership | null;
-}
+};
 
 const played = (matches: Match[]) =>
   matches
     .filter((m) => outcomeOf(m) !== null)
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    .toSorted((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
 /** Games needed before a season is long enough to have improved across. */
 const CLIMB_GAMES = 3;
@@ -155,14 +155,17 @@ function everPresent(matches: Match[]): Turnout | null {
   if (fixtures.length === 0) return null;
 
   const counts = new Map<string, number>();
-  for (const match of fixtures)
-    for (const id of [...match.teamA.players, ...match.teamB.players])
+  for (const match of fixtures) {
+    for (const id of [...match.teamA.players, ...match.teamB.players]) {
       counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+  }
 
   let best: Turnout | null = null;
   for (const [playerId, count] of counts) {
-    if (!best || count > best.played)
+    if (!best || count > best.played) {
       best = { playerId, played: count, share: count / fixtures.length };
+    }
   }
   return best;
 }
@@ -233,7 +236,7 @@ function partnership(matches: Match[], values: PointValues): Partnership | null 
       [match.teamB.players, "b"],
     ] as const) {
       const result = outcome === "draw" ? "draw" : outcome === key ? "win" : "loss";
-      const ordered = [...side].sort();
+      const ordered = [...side].toSorted();
       for (let i = 0; i < ordered.length; i++) {
         for (let j = i + 1; j < ordered.length; j++) {
           const pair = `${ordered[i]}|${ordered[j]}`;

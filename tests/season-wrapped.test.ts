@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { ELO } from "@/lib/config";
-import { seasonPlayers, seasonWrapped } from "@/lib/season-wrapped";
+import { seasonWrapped } from "@/lib/season-wrapped";
 import type { Match } from "@/types";
 
 let n = 0;
@@ -192,23 +192,6 @@ describe("the web of a season", () => {
 
     expect(story.mates.map((m) => m.playerId)).toEqual(["mate"]);
     expect(story.mates[0].ledger).toMatchObject({ played: 2, wins: 1, losses: 1 });
-    expect(story.opponents.map((o) => o.playerId).sort()).toEqual(["foe", "y"]);
-  });
-});
-
-describe("seasonPlayers", () => {
-  it("lists everybody who played a completed match in the season", () => {
-    const fixture: Match = {
-      ...night(["late"], ["y"], "a", day(9)),
-      status: "scheduled",
-      outcome: undefined,
-    };
-    const matches = [
-      night(["x"], ["y"], "a", day(0)),
-      night(["z"], ["w"], "a", day(1), "s0"),
-      fixture,
-    ];
-
-    expect(seasonPlayers(matches, "s1").sort()).toEqual(["x", "y"]);
+    expect(story.opponents.map((o) => o.playerId).toSorted()).toEqual(["foe", "y"]);
   });
 });

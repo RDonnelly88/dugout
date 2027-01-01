@@ -167,7 +167,7 @@ export default function SquadWeb({
       : enoughGames(link.ledger) && toneOf(link) !== "level";
   const shown = kept.filter((l) => only === "all" || telling(l));
   // Faint links first, so the telling ones are drawn on top of them.
-  const layered = [...shown].sort(
+  const layered = [...shown].toSorted(
     (x, y) => firmness(x.ledger, measure, most) - firmness(y.ledger, measure, most),
   );
 
@@ -191,12 +191,12 @@ export default function SquadWeb({
   const focusLinks = focus
     ? kept
         .filter((l) => touches(l, focus))
-        .sort((x, y) => leanOf(y) - leanOf(x) || y.ledger.played - x.ledger.played)
+        .toSorted((x, y) => leanOf(y) - leanOf(x) || y.ledger.played - x.ledger.played)
     : [];
   const ranked = kept.filter((l) => enoughGames(l.ledger));
-  const best = [...ranked].sort((x, y) => leanOf(y) - leanOf(x)).slice(0, LISTED);
+  const best = [...ranked].toSorted((x, y) => leanOf(y) - leanOf(x)).slice(0, LISTED);
   const worst = [...ranked]
-    .sort((x, y) => leanOf(x) - leanOf(y))
+    .toSorted((x, y) => leanOf(x) - leanOf(y))
     .filter((l) => !best.includes(l))
     .slice(0, LISTED);
 
@@ -304,7 +304,6 @@ export default function SquadWeb({
           width="100%"
           // One image to a screen reader, which gets the same links as the
           // lists under it.
-          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
           role="img"
           aria-label={`The squad as a web of who has played with whom, coloured by ${measure === "odds" ? "how they did against the odds" : "points a game together"}. The same links are listed below.`}
           className="block overflow-visible"

@@ -2,11 +2,11 @@ import React from "react";
 
 import { Card } from "@/components/ui/card";
 import type { SideSwing } from "@/lib/match-impact";
-import { Match } from "@/types";
+import type { Match } from "@/types";
 
 import MatchListItem from "./MatchListItem";
 
-interface MatchListProps {
+type MatchListProps = {
   matches: Match[];
   isLoading: boolean;
   searchTerm: string;
@@ -15,13 +15,13 @@ interface MatchListProps {
    * Optional: the season page lists matches without ratings to hand.
    */
   swings?: Map<string, { A: SideSwing; B: SideSwing }>;
-}
+};
 
 const MatchList = ({ matches, isLoading, searchTerm, swings }: MatchListProps) => {
   if (isLoading) {
     return (
       <div className="space-y-4">
-        {[...Array(3)].map((_, i) => (
+        {[1, 2, 3].map((i) => (
           <Card key={i} className="sheen h-[150px] border-accent/20" />
         ))}
       </div>

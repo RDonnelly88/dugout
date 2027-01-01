@@ -2,22 +2,22 @@ import { describe, expect, it } from "vitest";
 
 import { alternateSplit, leagueOrder, randomSplit, splitTeams } from "@/lib/team-balance";
 
-interface P {
+type P = {
   id: string;
   weight: number;
-}
+};
 
 const squad = (weights: number[]): P[] => weights.map((weight, i) => ({ id: `p${i}`, weight }));
 
 const weightOf = (p: P) => p.weight;
-const ids = (xs: P[]) => xs.map((p) => p.id).sort();
+const ids = (xs: P[]) => xs.map((p) => p.id).toSorted();
 
 describe("randomSplit", () => {
   it("keeps everybody and duplicates nobody", () => {
     const players = squad([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     const { teamA, teamB } = randomSplit(players, weightOf);
 
-    expect([...ids(teamA), ...ids(teamB)].sort()).toEqual(ids(players));
+    expect([...ids(teamA), ...ids(teamB)].toSorted()).toEqual(ids(players));
   });
 
   it("splits evenly, giving the odd player to A", () => {
@@ -85,7 +85,7 @@ describe("splitTeams", () => {
 
   it("does not care what order the players arrive in", () => {
     const players = squad([12, 7, 19, 3, 15, 8, 11, 4]);
-    const shuffledInput = [...players].reverse();
+    const shuffledInput = [...players].toReversed();
 
     const a = splitTeams(players, "rating", weightOf);
     const b = splitTeams(shuffledInput, "rating", weightOf);
@@ -132,7 +132,7 @@ describe("dealing down the league table", () => {
   it("puts first, third, fifth… against second, fourth, sixth…", () => {
     const table = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((points, i) => row(`p${i}`, points));
     // Arriving in any order: the table decides, not the list.
-    const players = squad([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).reverse();
+    const players = squad([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).toReversed();
 
     const { teamA, teamB } = alternateSplit(leagueOrder(players, table, weightOf), weightOf);
 

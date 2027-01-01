@@ -110,8 +110,8 @@ const SeasonDetail = () => {
             Back
           </Button>
         </div>
-        <div className="sheen mb-6 h-[100px] rounded-xl"></div>
-        <div className="sheen h-[400px] rounded-xl"></div>
+        <div className="sheen mb-6 h-[100px] rounded-xl" />
+        <div className="sheen h-[400px] rounded-xl" />
       </div>
     );
   }

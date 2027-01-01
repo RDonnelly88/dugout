@@ -3,17 +3,17 @@
 import React from "react";
 
 import { useSideNames } from "@/hooks/useSideNames";
-import { Player } from "@/types";
+import type { Player } from "@/types";
 
 import { formationConfigs } from "./constants";
 import FormationPlayer from "./FormationPlayer";
 
-interface FormationProps {
+type FormationProps = {
   teamA: Player[];
   teamB: Player[];
   teamSize: string;
   onRemovePlayer?: (teamId: "A" | "B", playerId: string) => void;
-}
+};
 
 const Formation = ({ teamA, teamB, teamSize, onRemovePlayer }: FormationProps) => {
   const sides = useSideNames();
@@ -43,40 +43,36 @@ const Formation = ({ teamA, teamB, teamSize, onRemovePlayer }: FormationProps) =
       <div className="relative flex h-full flex-col justify-between py-6">
         {/* Pitch markings */}
         <div className="field-markings">
-          <div className="center-circle absolute top-1/2 left-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-chalk/40"></div>
-          <div className="halfway-line absolute top-1/2 left-0 w-full border-t-2 border-chalk/40"></div>
-          <div className="penalty-area-top absolute top-0 left-1/2 h-16 w-36 -translate-x-1/2 transform border-r-2 border-b-2 border-l-2 border-chalk/40"></div>
-          <div className="penalty-area-bottom absolute bottom-0 left-1/2 h-16 w-36 -translate-x-1/2 transform border-t-2 border-r-2 border-l-2 border-chalk/40"></div>
-          <div className="goal-area-top absolute top-0 left-1/2 h-6 w-16 -translate-x-1/2 transform border-r-2 border-b-2 border-l-2 border-chalk/40"></div>
-          <div className="goal-area-bottom absolute bottom-0 left-1/2 h-6 w-16 -translate-x-1/2 transform border-t-2 border-r-2 border-l-2 border-chalk/40"></div>
+          <div className="center-circle absolute top-1/2 left-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-chalk/40" />
+          <div className="halfway-line absolute top-1/2 left-0 w-full border-t-2 border-chalk/40" />
+          <div className="penalty-area-top absolute top-0 left-1/2 h-16 w-36 -translate-x-1/2 transform border-r-2 border-b-2 border-l-2 border-chalk/40" />
+          <div className="penalty-area-bottom absolute bottom-0 left-1/2 h-16 w-36 -translate-x-1/2 transform border-t-2 border-r-2 border-l-2 border-chalk/40" />
+          <div className="goal-area-top absolute top-0 left-1/2 h-6 w-16 -translate-x-1/2 transform border-r-2 border-b-2 border-l-2 border-chalk/40" />
+          <div className="goal-area-bottom absolute bottom-0 left-1/2 h-6 w-16 -translate-x-1/2 transform border-t-2 border-r-2 border-l-2 border-chalk/40" />
         </div>
 
-        {rows.map((playersInRow, rowIndex) => {
-          return (
-            <div
-              key={`${side}-row-${rowIndex}`}
-              className="formation-row flex items-center justify-center gap-6"
-            >
-              {Array(playersInRow)
-                .fill(0)
-                .map((_, posIndex) => {
-                  if (playerIndex >= players.length) return null;
+        {rows.map((playersInRow, rowIndex) => (
+          <div
+            key={`${side}-row-${rowIndex}`}
+            className="formation-row flex items-center justify-center gap-6"
+          >
+            {new Array(playersInRow).fill(0).map((_, posIndex) => {
+              if (playerIndex >= players.length) return null;
 
-                  const player = players[playerIndex++];
+              const player = players[playerIndex++];
 
-                  return (
-                    <FormationPlayer
-                      key={`${player.id}-${rowIndex}-${posIndex}`}
-                      player={player}
-                      index={playerIndex - 1}
-                      teamColor={teamColor}
-                      onClick={() => handleRemovePlayer(side, player.id)}
-                    />
-                  );
-                })}
-            </div>
-          );
-        })}
+              return (
+                <FormationPlayer
+                  key={`${player.id}-${rowIndex}-${posIndex}`}
+                  player={player}
+                  index={playerIndex - 1}
+                  teamColor={teamColor}
+                  onClick={() => handleRemovePlayer(side, player.id)}
+                />
+              );
+            })}
+          </div>
+        ))}
       </div>
     );
   };

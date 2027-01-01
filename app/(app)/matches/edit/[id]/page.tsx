@@ -55,7 +55,7 @@ const EditMatch = () => {
     randomizeTeams,
     updateMatchMutation,
     handleSubmit,
-  } = useEditMatch(id!);
+  } = useEditMatch(id);
 
   const [selectedPlayers, setSelectedPlayers] = useState<string[]>([]);
 
@@ -106,7 +106,7 @@ const EditMatch = () => {
             Back
           </Button>
         </div>
-        <div className="sheen h-[600px] rounded-xl"></div>
+        <div className="sheen h-[600px] rounded-xl" />
       </div>
     );
   }
@@ -222,7 +222,7 @@ const EditMatch = () => {
                         value={teamAScore ?? ""}
                         onChange={(e) =>
                           setTeamAScore(
-                            e.target.value === "" ? undefined : parseInt(e.target.value, 10),
+                            e.target.value === "" ? undefined : Number.parseInt(e.target.value, 10),
                           )
                         }
                         className="tabular mt-1"
@@ -238,7 +238,7 @@ const EditMatch = () => {
                         value={teamBScore ?? ""}
                         onChange={(e) =>
                           setTeamBScore(
-                            e.target.value === "" ? undefined : parseInt(e.target.value, 10),
+                            e.target.value === "" ? undefined : Number.parseInt(e.target.value, 10),
                           )
                         }
                         className="tabular mt-1"

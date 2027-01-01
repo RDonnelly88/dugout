@@ -13,13 +13,13 @@ export type Result = "win" | "draw" | "loss";
  */
 export type ResultRun = readonly RecentResult[];
 
-export interface RecentResults {
+export type RecentResults = {
   playerId: string;
   /** Of the window, the ones they actually turned out for. */
   games: number;
   /** Newest first, with `dnp` where they were not there. */
   results: RecentResult[];
-}
+};
 
 /** Newest first, capped at the window — the shape the rest of this file uses. */
 export const rollResults = (
@@ -54,7 +54,7 @@ export function recentResults(
   const played = matches
     .filter((m) => outcomeOf(m) !== null)
     // Newest first, so taking the window is just a slice.
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    .toSorted((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   // A night is only missed if the player was around to miss it. Counting the
   // weeks before somebody's debut would hand every newcomer a run of blanks.

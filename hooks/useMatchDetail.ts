@@ -6,7 +6,7 @@ import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
 import { getMatch, getPlayers, updateMatch } from "@/lib/db";
 import { outcomeOf, resolveOutcome, type Outcome } from "@/lib/match-result";
-import { Match } from "@/types";
+import type { Match } from "@/types";
 
 export const useMatchDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -24,7 +24,7 @@ export const useMatchDetail = () => {
 
   const { data: match, isLoading: isLoadingMatch } = useQuery({
     queryKey: ["match", id, currentTeam?.id],
-    queryFn: () => getMatch(id!),
+    queryFn: () => getMatch(id),
     enabled: !!id && !!currentTeam,
   });
 
@@ -40,9 +40,9 @@ export const useMatchDetail = () => {
       updateMatch(data.id, data.updates),
     onSuccess: () => {
       // Invalidate all team-specific queries to ensure data is refreshed
-      queryClient.invalidateQueries({ queryKey: ["matches", currentTeam?.id] });
-      queryClient.invalidateQueries({ queryKey: ["match", id, currentTeam?.id] });
-      queryClient.invalidateQueries({ queryKey: ["players", currentTeam?.id] });
+      void queryClient.invalidateQueries({ queryKey: ["matches", currentTeam?.id] });
+      void queryClient.invalidateQueries({ queryKey: ["match", id, currentTeam?.id] });
+      void queryClient.invalidateQueries({ queryKey: ["players", currentTeam?.id] });
 
       toast({
         title: "Match updated",
@@ -103,7 +103,7 @@ export const useMatchDetail = () => {
     // "4 – " for ever.
     const bothScores = teamAScore !== undefined && teamBScore !== undefined;
 
-    if (!match || !match.teamA || !match.teamB) return;
+    if (!match?.teamA || !match.teamB) return;
     if (!currentTeam) {
       toast({
         title: "No team selected",

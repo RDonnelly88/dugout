@@ -9,19 +9,25 @@ export * from "./team";
  * player row is what let a card claim "No matches played" beside a season
  * showing twelve.
  */
-export interface Player {
+export type Player = {
   id: string;
   name: string;
   image: string | null;
-  imageUrl?: string;
+  imageUrl?: string | null;
   createdAt: string;
   updatedAt: string;
   teamId?: string;
   isActive?: boolean;
-}
+};
+
+/** A row on its way into the database: everything but what it mints, and always somebody's team. */
+export type New<Row extends { teamId?: string }> = Omit<
+  Row,
+  "id" | "createdAt" | "updatedAt" | "teamId"
+> & { teamId: string };
 
 /** A player's all-time record, from the `player_stats` view. */
-export interface PlayerRecord {
+export type PlayerRecord = {
   playerId: string;
   playerName: string;
   playerImage: string | null;
@@ -31,14 +37,14 @@ export interface PlayerRecord {
   draws: number;
   losses: number;
   points: number;
-}
+};
 
 // Match types
-export interface TeamInfo {
+export type TeamInfo = {
   name: string;
   players: string[];
   score?: number;
-}
+};
 
 /**
  * The two states a match can be in, and the only two the column will hold.
@@ -52,7 +58,7 @@ export const MATCH_STATUSES = ["scheduled", "completed"] as const;
 
 export type MatchStatus = (typeof MATCH_STATUSES)[number];
 
-export interface Match {
+export type Match = {
   id: string;
   date: string;
   location?: string;
@@ -69,22 +75,22 @@ export interface Match {
   seasonId?: string;
   teamId?: string;
   notes?: string;
-}
+};
 
 // Season types
-export interface Season {
+export type Season = {
   id: string;
   name: string;
   startDate: string;
-  endDate?: string;
+  endDate?: string | null;
   isCurrent: boolean;
   isFinished: boolean;
   createdAt: string;
   updatedAt: string;
   teamId?: string;
-}
+};
 
-export interface SeasonPlayerStats {
+export type SeasonPlayerStats = {
   seasonId: string;
   seasonName: string;
   playerId: string;
@@ -95,11 +101,11 @@ export interface SeasonPlayerStats {
   draws: number;
   played: number;
   points: number;
-}
+};
 
-export interface SeasonChampion extends SeasonPlayerStats {
+export type SeasonChampion = {
   rank: number;
-}
+} & SeasonPlayerStats;
 
 // Updated to include "dnp" as a valid result
 export type RecentResult = "win" | "loss" | "draw" | "dnp";

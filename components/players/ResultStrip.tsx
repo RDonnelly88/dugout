@@ -2,10 +2,10 @@ import { Loader2, UserX } from "lucide-react";
 import React from "react";
 
 import { cn } from "@/lib/utils";
-import { RecentResult } from "@/types";
+import type { RecentResult } from "@/types";
 
-interface ResultStripProps {
-  results: Array<RecentResult>;
+type ResultStripProps = {
+  results: RecentResult[];
   size?: "xs" | "sm" | "md" | "lg";
   showLabel?: boolean;
   isLoading?: boolean;
@@ -17,10 +17,10 @@ interface ResultStripProps {
    * square that is simply the most recent one.
    */
   latest?: RecentResult;
-}
+};
 
 const ResultStrip = ({
-  results = [],
+  results,
   size = "md",
   showLabel = false,
   isLoading = false,
@@ -57,7 +57,7 @@ const ResultStrip = ({
 
   // Only show the 5 most recent results
   // For display, we want most recent on the right
-  const shown = results.slice(0, 5).reverse();
+  const shown = results.slice(0, 5).toReversed();
 
   const square = (result: RecentResult, index: number, ringed = false) => {
     let bgColor = "bg-surface-2";

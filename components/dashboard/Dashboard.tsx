@@ -145,7 +145,8 @@ const Dashboard = () => {
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
 
   const played = useMemo(
-    () => matches.filter((m) => outcomeOf(m) !== null).sort((a, b) => time(b.date) - time(a.date)),
+    () =>
+      matches.filter((m) => outcomeOf(m) !== null).toSorted((a, b) => time(b.date) - time(a.date)),
     [matches],
   );
   const last = played[0];
@@ -155,7 +156,7 @@ const Dashboard = () => {
     () =>
       matches
         .filter((m) => outcomeOf(m) === null && (!last || time(m.date) >= time(last.date)))
-        .sort((a, b) => time(a.date) - time(b.date))[0],
+        .toSorted((a, b) => time(a.date) - time(b.date))[0],
     [matches, last],
   );
 
@@ -216,7 +217,7 @@ const Dashboard = () => {
       .filter(
         (s) => s.isFinished && s.endDate && time(last.date) - time(s.endDate) < 60 * 86_400_000,
       )
-      .sort((a, b) => time(b.endDate!) - time(a.endDate!))[0];
+      .toSorted((a, b) => time(b.endDate!) - time(a.endDate!))[0];
   }, [seasons, last]);
 
   const nightsThisSeason = currentSeason

@@ -66,10 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <head>
         {/* Must run before paint — see themeInitScript. */}
-        <script
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: themeInitScript }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-screen antialiased">
         <Providers initialUser={user}>{children}</Providers>

@@ -12,7 +12,7 @@ export const SORT_LABELS: Record<PlayerSort, string> = {
 };
 
 /** What each way of ordering needs to know about a player. */
-export interface Sortable {
+export type Sortable = {
   id: string;
   name: string;
   rating?: PlayerRating;
@@ -23,7 +23,7 @@ export interface Sortable {
   aboveXw?: number;
   played: number;
   wins: number;
-}
+};
 
 /**
  * The squad in whatever order was asked for.
@@ -41,7 +41,7 @@ export interface Sortable {
 export function orderPlayers<T extends Sortable>(players: T[], sort: PlayerSort): T[] {
   const byName = (a: T, b: T) => a.name.localeCompare(b.name);
 
-  return [...players].sort((a, b) => {
+  return [...players].toSorted((a, b) => {
     switch (sort) {
       case "name":
         return byName(a, b);

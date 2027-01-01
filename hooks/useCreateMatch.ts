@@ -6,7 +6,7 @@ import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
 import { useSideNames } from "@/hooks/useSideNames";
 import { addMatch } from "@/lib/db";
-import { Match, Player } from "@/types";
+import type { Match, Player } from "@/types";
 
 /**
  * What a fixture is before anybody has played it: two sides and a date.
@@ -82,11 +82,10 @@ export const useCreateMatch = () => {
     onSuccess: (data) => {
       // Invalidate all team-specific queries to ensure data is refreshed
       if (currentTeam) {
-        queryClient.invalidateQueries({ queryKey: ["matches", currentTeam.id] });
+        void queryClient.invalidateQueries({ queryKey: ["matches", currentTeam.id] });
       }
 
-      const typedData = data as any;
-      router.push(`/matches/${typedData.id}`);
+      router.push(`/matches/${data.id}`);
       toast({
         title: "Match created",
         description: "The match has been created successfully.",
@@ -101,7 +100,7 @@ export const useCreateMatch = () => {
     },
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
 
     if (!currentTeam) {

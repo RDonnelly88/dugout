@@ -95,7 +95,7 @@ describe("ratingSeries", () => {
     const ratings = computeRatings([match(["a"], ["b"], 5, 0, "2026-01-01"), ...withoutThem(3)]);
     const dates = ratingSeries(ratings.get("a")!).map((p) => p.date);
 
-    expect([...dates].sort((x, y) => x.localeCompare(y))).toEqual(dates);
+    expect([...dates].toSorted((x, y) => x.localeCompare(y))).toEqual(dates);
   });
 
   it("shows the weeks missed in the middle, not only the ones since", () => {

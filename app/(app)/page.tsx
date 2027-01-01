@@ -19,10 +19,10 @@ const Home = () => {
   useEffect(() => {
     if (teamId) {
       // Invalidate all relevant query keys when team changes
-      queryClient.invalidateQueries({ queryKey: ["matches"] });
-      queryClient.invalidateQueries({ queryKey: ["currentSeason"] });
-      queryClient.invalidateQueries({ queryKey: ["seasonPlayerStats"] });
-      queryClient.invalidateQueries({ queryKey: ["seasons"] });
+      void queryClient.invalidateQueries({ queryKey: ["matches"] });
+      void queryClient.invalidateQueries({ queryKey: ["currentSeason"] });
+      void queryClient.invalidateQueries({ queryKey: ["seasonPlayerStats"] });
+      void queryClient.invalidateQueries({ queryKey: ["seasons"] });
     }
   }, [teamId, queryClient]);
 

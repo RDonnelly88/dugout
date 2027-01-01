@@ -12,7 +12,7 @@ import { calculatePlayerRanks, sortPlayersByRank } from "./ranking-utils";
  * pixels and nothing else.
  */
 
-export interface SharePlayer {
+export type SharePlayer = {
   name: string;
   /**
    * How far their rating moved on the night: the side's result, plus every
@@ -34,9 +34,9 @@ export interface SharePlayer {
    * the week before it would be answering a question nobody asked.
    */
   results?: RecentResult[];
-}
+};
 
-export interface ShareSide {
+export type ShareSide = {
   name: string;
   /** Absent when nobody wrote the goals down, which is most Tuesdays. */
   score?: number;
@@ -53,10 +53,10 @@ export interface ShareSide {
    * draw counting a half: what a result is measured against for xW.
    */
   chance?: number;
-}
+};
 
 /** One line of a standings table on the card. */
-export interface ShareRow {
+export type ShareRow = {
   name: string;
   /** Places gained on the night, negative for places lost; see `SharePlayer.moved`. */
   moved?: number;
@@ -71,7 +71,7 @@ export interface ShareRow {
    * table disagree with the number beside the same player's name overhead.
    */
   place: number;
-}
+};
 
 /**
  * The tables that go under the result, and what the card is told about them.
@@ -80,7 +80,7 @@ export interface ShareRow {
  * nothing and a match outside any season has no standings, and half a table
  * is worse than none.
  */
-export interface ShareTables {
+export type ShareTables = {
   /** What the result locked in for each side; see `ShareSide.points`. */
   points?: { a?: number; b?: number };
   /** How far each player's rating moved on the night, by id. */
@@ -117,17 +117,17 @@ export interface ShareTables {
   active?: Set<string>;
   /** What the season is called, for the heading over its table. */
   seasonName?: string;
-}
+};
 
-interface StandingsRow {
+type StandingsRow = {
   playerId: string;
   name: string;
   points: number;
   played: number;
   wins: number;
-}
+};
 
-export interface ShareCard {
+export type ShareCard = {
   /** "Bibs win 5–3", "Bibs win it", "Honours even". */
   headline: string;
   /** How it felt, for the line the score already tells you nothing about. */
@@ -144,7 +144,7 @@ export interface ShareCard {
   standings: ShareRow[];
   /** What to head that table with. */
   standingsTitle: string;
-}
+};
 
 /** How many of each table the card has room for. */
 const TOP = 5;
@@ -216,13 +216,13 @@ export function shareCard(
   const blurb =
     outcome === "draw"
       ? "Honours even"
-      : !scored
-        ? headline
-        : margin === 1
+      : scored
+        ? margin === 1
           ? "Nothing in it"
           : margin < 4
             ? "Comfortable enough"
-            : "A hammering";
+            : "A hammering"
+        : headline;
 
   const inMatch = new Set([...match.teamA.players, ...match.teamB.players]);
   // Off the league rather than the ladder, so the number beside a name and the
@@ -257,7 +257,7 @@ export function shareCard(
       figure: Math.round(figure(row)),
       played: inMatch.has(row.playerId),
       place: place(row, index),
-      ...(shift?.(row) !== undefined ? { moved: shift(row) } : {}),
+      ...(shift?.(row) === undefined ? {} : { moved: shift(row) }),
     }));
 
   return {

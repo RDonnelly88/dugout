@@ -7,7 +7,7 @@ how to run it.
 ## Before you finish
 
 ```bash
-npm run check          # typecheck → lint → knip → unit tests
+npm run check          # typecheck → lint → format → knip → unit tests
 ```
 
 This must pass. Also run, when relevant:

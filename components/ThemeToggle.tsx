@@ -35,14 +35,14 @@ export default function ThemeToggle({
   const [, startSaving] = useTransition();
 
   useEffect(() => {
-    if (!initial) {
-      const stored = localStorage.getItem(THEME_STORAGE_KEY);
-      if (isThemeChoice(stored)) setChoice(stored);
-    } else {
+    if (initial) {
       // Keep the local copy in step with the account, so a browser holding an
       // older value doesn't briefly apply it on the next load.
       if (initial === "system") localStorage.removeItem(THEME_STORAGE_KEY);
       else localStorage.setItem(THEME_STORAGE_KEY, initial);
+    } else {
+      const stored = localStorage.getItem(THEME_STORAGE_KEY);
+      if (isThemeChoice(stored)) setChoice(stored);
     }
     setMounted(true);
   }, [initial]);
@@ -52,10 +52,10 @@ export default function ThemeToggle({
 
     if (next === "system") {
       localStorage.removeItem(THEME_STORAGE_KEY);
-      document.documentElement.removeAttribute("data-theme");
+      delete document.documentElement.dataset.theme;
     } else {
       localStorage.setItem(THEME_STORAGE_KEY, next);
-      document.documentElement.setAttribute("data-theme", next);
+      document.documentElement.dataset.theme = next;
     }
 
     // Fire and forget: the page has already changed, and a failed write only

@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
+import { errorMessage } from "@/lib/error-message";
 
 const CreateFirstTeam = () => {
   const { createTeam } = useTeam();
@@ -24,14 +25,14 @@ const CreateFirstTeam = () => {
       if (error) {
         toast({
           title: "Error creating team",
-          description: error.message || "Failed to create team",
+          description: errorMessage(error, "Failed to create team"),
           variant: "destructive",
         });
       }
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Error creating team",
-        description: error.message || "An error occurred",
+        description: errorMessage(error, "An error occurred"),
         variant: "destructive",
       });
     } finally {
@@ -51,7 +52,7 @@ const CreateFirstTeam = () => {
             className="space-y-4"
             onSubmit={(e) => {
               e.preventDefault();
-              handleCreateTeam();
+              void handleCreateTeam();
             }}
           >
             <div className="space-y-2">

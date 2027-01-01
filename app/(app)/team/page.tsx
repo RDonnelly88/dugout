@@ -25,8 +25,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
+import { errorMessage } from "@/lib/error-message";
 import { supabase } from "@/lib/supabase-browser";
-import { TeamMember } from "@/types/team";
+import type { TeamMember, TeamRole } from "@/types/team";
 
 const TeamManagement = () => {
   const { currentTeam, userRole, inviteToTeam, createTeam } = useTeam();
@@ -42,7 +43,7 @@ const TeamManagement = () => {
     refetch,
   } = useQuery({
     queryKey: ["teamMembers", currentTeam?.id],
-    queryFn: async () => {
+    queryFn: async (): Promise<TeamMember[]> => {
       if (!currentTeam) return [];
 
       try {
@@ -57,22 +58,19 @@ const TeamManagement = () => {
             throw rpcError;
           }
 
-          return (rpcData || []).map(
-            (member: any) =>
-              ({
-                id: member.id,
-                user_id: member.user_id,
-                team_id: member.team_id,
-                role: member.role,
-                created_at: member.created_at,
-                username: member.username,
-                avatar_url: member.avatar_url,
-                profile: {
-                  username: member.username,
-                  avatar_url: member.avatar_url,
-                },
-              }) as TeamMember,
-          );
+          return (rpcData || []).map((member) => ({
+            id: member.id,
+            user_id: member.user_id,
+            team_id: member.team_id,
+            role: member.role as TeamRole,
+            created_at: member.created_at,
+            username: member.username,
+            avatar_url: member.avatar_url,
+            profile: {
+              username: member.username,
+              avatar_url: member.avatar_url,
+            },
+          }));
         } catch (rpcError) {
           console.error("Failed to use RPC function, falling back to direct query:", rpcError);
         }
@@ -113,7 +111,7 @@ const TeamManagement = () => {
             acc[profile.id] = profile;
             return acc;
           },
-          {} as Record<string, any>,
+          {} as Record<string, NonNullable<typeof profilesData>[number]>,
         );
 
         // Map team members with their profiles
@@ -127,15 +125,15 @@ const TeamManagement = () => {
             role: member.role,
             created_at: member.created_at,
             // Fix the TypeScript errors by ensuring we check if profile exists before accessing properties
-            username: profile ? profile.username : undefined,
-            avatar_url: profile ? profile.avatar_url : undefined,
+            username: profile?.username,
+            avatar_url: profile?.avatar_url,
             profile: profile
               ? {
                   username: profile.username,
                   avatar_url: profile.avatar_url,
                 }
               : undefined,
-          } as TeamMember;
+          };
         });
       } catch (error) {
         console.error("Error fetching team members:", error);
@@ -152,7 +150,7 @@ const TeamManagement = () => {
 
   useEffect(() => {
     if (teamId) {
-      refetch();
+      void refetch();
     }
   }, [teamId, refetch]);
 
@@ -168,7 +166,10 @@ const TeamManagement = () => {
         console.error("Team creation error:", error);
         toast({
           title: "Team creation failed",
-          description: error.message || "There was an error creating your team. Please try again.",
+          description: errorMessage(
+            error,
+            "There was an error creating your team. Please try again.",
+          ),
           variant: "destructive",
         });
       } else {
@@ -179,9 +180,9 @@ const TeamManagement = () => {
           description: `Team "${newTeamName}" has been created successfully`,
         });
 
-        setTimeout(() => refetch(), 500);
+        setTimeout(() => void refetch(), 500);
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error("Team creation error:", error);
       toast({
         title: "Team creation failed",

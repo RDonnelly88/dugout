@@ -1,5 +1,5 @@
 import { supabase } from "@/lib/supabase-browser";
-import { Match } from "@/types";
+import type { Match } from "@/types";
 
 import { getCurrentSeason } from "../season-service";
 import { mapMatchToSupabase, mapSupabaseMatchToMatch } from "../supabase-utils";

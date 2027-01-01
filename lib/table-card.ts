@@ -18,7 +18,7 @@ import { spokenDate, tableTitle } from "./share-card";
  * without drawing a PNG.
  */
 
-export interface TableCardRow {
+export type TableCardRow = {
   name: string;
   /** The placing, ties sharing one in a league. */
   place: number;
@@ -30,25 +30,25 @@ export interface TableCardRow {
   change?: number;
   /** Whether they played on the night, so the rows that moved by playing stand out. */
   played: boolean;
-}
+};
 
-export interface TableCard {
+export type TableCard = {
   date: string;
   location?: string;
   /** The movements worth a sentence, most telling first. */
   movers: string[];
   ratings: TableCardRow[];
   league?: { title: string; rows: TableCardRow[] };
-}
+};
 
 /** As many rows as the card has room for. */
 const TABLE_CARD_ROWS = 20;
 
-interface Ranked {
+type Ranked = {
   playerId: string;
   place: number;
   moved?: number;
-}
+};
 
 /**
  * The biggest climber or faller among `rows`, by places and then by figure
@@ -62,7 +62,7 @@ export function mover<T extends Ranked & { change?: number }>(
 ): T | undefined {
   const moved = rows
     .filter((row) => (row.moved ?? 0) * direction > 0)
-    .sort(
+    .toSorted(
       (a, b) =>
         (b.moved! - a.moved!) * direction || Math.abs(b.change ?? 0) - Math.abs(a.change ?? 0),
     );
@@ -106,12 +106,12 @@ export function tableCard({
   // moved is a place among the rows on the card.
   const after = [...computeRatings(played).values()]
     .filter((r) => listed(r.playerId))
-    .sort((a, b) => b.rating - a.rating);
+    .toSorted((a, b) => b.rating - a.rating);
   const beforeRatings = computeRatings(played.filter((m) => m.id !== match.id));
   const beforePlace = new Map(
     [...beforeRatings.values()]
       .filter((r) => listed(r.playerId))
-      .sort((a, b) => b.rating - a.rating)
+      .toSorted((a, b) => b.rating - a.rating)
       .map((r, i) => [r.playerId, i + 1]),
   );
 

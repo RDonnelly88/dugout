@@ -61,7 +61,7 @@ editing real matches.
 ## Before you push
 
 ```bash
-npm run check    # typecheck → lint → knip → unit tests
+npm run check    # typecheck → lint → format → knip → unit tests
 ```
 
 CI runs the same four plus a build. Run `npm run build` yourself if you've
@@ -72,6 +72,7 @@ several classes of error only appear there.
 | ------------------- | ---------------------------------------------------------- |
 | `npm run typecheck` | `tsc --noEmit`, strict                                     |
 | `npm run lint`      | oxlint                                                     |
+| `npm run format`    | oxfmt, over everything                                     |
 | `npm run knip`      | unused files, exports and dependencies                     |
 | `npm run test`      | vitest, over the pure logic in `lib/`                      |
 | `npm run build`     | production build, including route collection               |

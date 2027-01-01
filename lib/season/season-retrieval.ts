@@ -1,5 +1,5 @@
 import { supabase } from "@/lib/supabase-browser";
-import { Season, SeasonPlayerStats, SeasonChampion } from "@/types";
+import type { Season, SeasonPlayerStats, SeasonChampion } from "@/types";
 
 import { mapSupabaseToSeason } from "../supabase-utils";
 

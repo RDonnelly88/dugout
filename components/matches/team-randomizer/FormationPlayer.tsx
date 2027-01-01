@@ -11,14 +11,14 @@ import { usePlayerRecords } from "@/hooks/usePlayerRecords";
 import { useRecentResults } from "@/hooks/useRecentResults";
 import { getCurrentSeason, getSeasonPlayerStats } from "@/lib/db";
 import { calculatePlayerRanks } from "@/lib/ranking-utils";
-import { Player } from "@/types";
+import type { Player } from "@/types";
 
-interface FormationPlayerProps {
+type FormationPlayerProps = {
   player: Player;
   index: number;
   teamColor: "red" | "green";
   onClick?: () => void;
-}
+};
 
 const FormationPlayer = ({ player, index, teamColor, onClick }: FormationPlayerProps) => {
   const { currentTeam } = useTeam();

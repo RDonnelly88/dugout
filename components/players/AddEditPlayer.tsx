@@ -4,10 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useParams } from "next/navigation";
-import { useEffect } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import PlayerEditForm from "@/components/players/PlayerEditForm";
+import PlayerEditForm, { type PlayerFormValues } from "@/components/players/PlayerEditForm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
@@ -40,11 +39,11 @@ const AddEditPlayer = () => {
 
   const { data: player, isLoading } = useQuery({
     queryKey: ["player", id],
-    queryFn: () => getPlayer(id!),
+    queryFn: () => getPlayer(id),
     enabled: !isAddMode && !!id,
   });
 
-  const [initialValues, setInitialValues] = useState<any>(null);
+  const [initialValues, setInitialValues] = useState<PlayerFormValues | null>(null);
 
   useEffect(() => {
     if (player) {
@@ -56,7 +55,7 @@ const AddEditPlayer = () => {
     }
   }, [player]);
 
-  const onSubmit = async (values: any) => {
+  const onSubmit = (values: PlayerFormValues) => {
     if (isAddMode) {
       addPlayerMutation.mutate(values);
     } else {

@@ -9,19 +9,19 @@
 /** The counts worth marking. Ten for a newcomer's first, then the round ones. */
 const MARKS = [10, 25, 50, 75, 100, 150, 200, 250, 300, 400, 500, 750, 1000];
 
-export interface Milestone {
+export type Milestone = {
   playerId: string;
   kind: "games" | "wins";
   mark: number;
   /** Nought for one brought up in the squad's latest match. */
   toGo: number;
-}
+};
 
-interface Counts {
+type Counts = {
   playerId: string;
   played: number;
   wins: number;
-}
+};
 
 /**
  * Milestones within `within` of being reached, and any brought up by the
@@ -49,5 +49,5 @@ export function milestones(
       }
     }
   }
-  return found.sort((a, b) => a.toGo - b.toGo || b.mark - a.mark);
+  return found.toSorted((a, b) => a.toGo - b.toGo || b.mark - a.mark);
 }

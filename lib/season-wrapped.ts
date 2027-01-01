@@ -22,7 +22,7 @@ import { seasonPositions, type PointValues } from "./season-positions";
 /** Somebody they played with or against, and how the games went. */
 export type WrappedPartner = ChemistryEntry;
 
-export interface Wrapped {
+export type Wrapped = {
   playerId: string;
   /** Nights the squad played in the season. */
   nights: number;
@@ -67,7 +67,7 @@ export interface Wrapped {
   unbeatenRun: number;
   /** Longest run of the squad's nights without missing one. */
   attendanceRun: number;
-}
+};
 
 const time = (date: string) => new Date(date).getTime();
 
@@ -87,7 +87,7 @@ export function seasonWrapped(
 ): Wrapped | null {
   const season = matches
     .filter((m) => m.seasonId === seasonId && outcomeOf(m) !== null)
-    .sort((a, b) => time(a.date) - time(b.date));
+    .toSorted((a, b) => time(a.date) - time(b.date));
   const theirs = season.filter((m) => sideOf(m, playerId) !== null);
   if (theirs.length === 0) return null;
 
@@ -118,7 +118,7 @@ export function seasonWrapped(
     const series = ratingSeries(line);
     const start = time(season[0].date);
     const end = time(season.at(-1)!.date);
-    const before = series.filter((point) => time(point.date) < start).at(-1);
+    const before = series.findLast((point) => time(point.date) < start);
     const during = series.filter((point) => time(point.date) >= start && time(point.date) <= end);
     if (during.length === 0) return null;
     const peak = during.reduce((best, point) => (point.rating > best.rating ? point : best));
@@ -147,14 +147,4 @@ export function seasonWrapped(
     unbeatenRun: story.unbeatenRun,
     attendanceRun: longestRun(season, (m) => sideOf(m, playerId) !== null),
   };
-}
-
-/** Who played in a season, for choosing whose story to read. */
-export function seasonPlayers(matches: Match[], seasonId: string): string[] {
-  const ids = new Set<string>();
-  for (const match of matches) {
-    if (match.seasonId !== seasonId || outcomeOf(match) === null) continue;
-    for (const id of [...match.teamA.players, ...match.teamB.players]) ids.add(id);
-  }
-  return [...ids];
 }

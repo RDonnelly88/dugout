@@ -3,17 +3,17 @@
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-export interface PageTab {
+export type PageTab = {
   value: string;
   label: string;
   icon: LucideIcon;
   /** A page of its own. Without one the tab switches part of this page. */
   href?: string;
-}
+};
 
 /** How far a thumb has to travel sideways, in pixels, to turn the page. */
 const SWIPE = 70;
@@ -30,8 +30,9 @@ function ownsSideways(target: EventTarget | null): boolean {
   if (el?.closest("svg, input, textarea, select, [role='slider'], [data-no-swipe]")) return true;
   while (el && el !== document.body) {
     const { overflowX } = getComputedStyle(el);
-    if ((overflowX === "auto" || overflowX === "scroll") && el.scrollWidth > el.clientWidth)
+    if ((overflowX === "auto" || overflowX === "scroll") && el.scrollWidth > el.clientWidth) {
       return true;
+    }
     el = el.parentElement;
   }
   return false;
@@ -82,10 +83,10 @@ export default function PageTabs({
 
   // Read through a ref so the listeners below are added once, not every
   // time the tab changes.
-  const goRef = useRef(go);
-  goRef.current = go;
-  const currentRef = useRef(current);
-  currentRef.current = current;
+  const live = useRef({ go, current });
+  useLayoutEffect(() => {
+    live.current = { go, current };
+  });
 
   useEffect(() => {
     let start: { x: number; y: number } | null = null;
@@ -104,7 +105,7 @@ export default function PageTabs({
       start = null;
       // Clearly sideways, not a scroll that drifted.
       if (Math.abs(dx) < SWIPE || Math.abs(dx) < Math.abs(dy) * 2) return;
-      goRef.current(currentRef.current + (dx < 0 ? 1 : -1));
+      live.current.go(live.current.current + (dx < 0 ? 1 : -1));
     };
     window.addEventListener("touchstart", down, { passive: true });
     window.addEventListener("touchend", up, { passive: true });

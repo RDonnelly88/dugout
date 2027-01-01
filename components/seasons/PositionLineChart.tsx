@@ -15,18 +15,18 @@ import type { ChartTheme } from "@/lib/useChartTheme";
 
 import ChartTooltip from "./ChartTooltip";
 
-export interface ChartLine extends PositionLine {
+export type ChartLine = {
   colour: string;
   /** Past the end of the palette: the colour comes round again, dashed. */
   dashed: boolean;
-}
+} & PositionLine;
 
-interface PositionLineChartProps {
+type PositionLineChartProps = {
   data: Record<string, string | number | null>[];
   lines: ChartLine[];
   hoveredPlayerId: string | null;
   theme: ChartTheme;
-}
+};
 
 const PositionLineChart: React.FC<PositionLineChartProps> = ({
   data,

@@ -8,7 +8,7 @@ async function namesIn(scope: Locator): Promise<string[]> {
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean)
-    .sort();
+    .toSorted();
 }
 
 /**

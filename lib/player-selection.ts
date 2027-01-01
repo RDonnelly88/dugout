@@ -40,5 +40,5 @@ export function selectionOrder(
   return players
     .filter((p) => !activeOnly || p.isActive !== false)
     .filter((p) => !term || p.name.toLowerCase().includes(term))
-    .sort((a, b) => playedOf(b) - playedOf(a) || a.name.localeCompare(b.name));
+    .toSorted((a, b) => playedOf(b) - playedOf(a) || a.name.localeCompare(b.name));
 }

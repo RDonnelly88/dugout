@@ -8,16 +8,9 @@ import { AVATAR_TRANSITION } from "@/components/TransitionLink";
 import { ELO } from "@/lib/config";
 import { displayRating, type PlayerRating } from "@/lib/elo";
 import type { PlayerSeason } from "@/lib/player-seasons";
+import { ordinal } from "@/lib/podium";
 import { cn } from "@/lib/utils";
 import type { Player, PlayerRecord, RecentResult } from "@/types";
-
-const ordinal = (n: number) => {
-  const tail =
-    n % 100 >= 11 && n % 100 <= 13
-      ? "th"
-      : (({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th");
-  return `${n}${tail}`;
-};
 
 function Figure({
   value,
@@ -110,13 +103,13 @@ export default function PlayerHero({
           }
           label="Rating"
           aside={
-            change !== 0 ? (
+            change === 0 ? (
+              <span className="text-muted-foreground">no change</span>
+            ) : (
               <span className={change > 0 ? "text-win" : "text-loss"}>
                 {change > 0 ? "▲" : "▼"} {Math.abs(change)}{" "}
                 {rating?.missed === 0 ? "last match" : "while away"}
               </span>
-            ) : (
-              <span className="text-muted-foreground">no change</span>
             )
           }
         />

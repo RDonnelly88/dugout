@@ -1,6 +1,6 @@
 import fs from "node:fs";
 
-import { test, expect, type Page } from "@playwright/test";
+import { test, type Page } from "@playwright/test";
 
 /**
  * The visual record. Not assertions — a folder of screenshots to look at.
@@ -26,7 +26,7 @@ async function shot(page: Page, project: string, name: string) {
 async function setTheme(page: Page, theme: "light" | "dark") {
   await page.emulateMedia({ colorScheme: theme });
   await page.evaluate((t) => {
-    document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.dataset.theme = t;
   }, theme);
 }
 

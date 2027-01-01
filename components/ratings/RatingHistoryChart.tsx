@@ -56,7 +56,7 @@ export default function RatingHistoryChart({
   // — and a gradient is addressed by id, so they cannot share one. Stripped of
   // anything that is not a name, since `url(#…)` is a CSS reference and a
   // generated id is only promised to be unique.
-  const fillId = `rating-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const fillId = `rating-${useId().replaceAll(/[^a-zA-Z0-9_-]/g, "")}`;
 
   // Recharts wants one row per x value with a key per series, so the per-player
   // histories are pivoted onto a shared date axis. A player who missed a week
@@ -84,7 +84,7 @@ export default function RatingHistoryChart({
     }
 
     return {
-      data: [...byDate.values()].sort((a, b) => String(a.date).localeCompare(String(b.date))),
+      data: [...byDate.values()].toSorted((a, b) => String(a.date).localeCompare(String(b.date))),
       detail,
     };
   }, [players]);

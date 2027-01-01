@@ -2,7 +2,7 @@ import { ELO } from "./config";
 import { expectedScore, gameWeight, type PlayerRating } from "./elo";
 import type { Result } from "./recent-results";
 
-export interface PlayerStake {
+export type PlayerStake = {
   playerId: string;
   side: "a" | "b";
   /** Where they stand going in. */
@@ -14,9 +14,9 @@ export interface PlayerStake {
    * different amounts.
    */
   change: Record<Result, number>;
-}
+};
 
-export interface MatchStakes {
+export type MatchStakes = {
   /** The chance the first side is given, nought to one, a draw counting a half. */
   chanceA: number;
   /** Each side's average rating going in. */
@@ -24,7 +24,7 @@ export interface MatchStakes {
   ratingB: number;
   /** In line-up order, the first side first. */
   players: PlayerStake[];
-}
+};
 
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 

@@ -107,7 +107,7 @@ export function rankBy<T extends { ledger: Ledger }>(
   values: PointValues,
   baseline: number,
 ): T[] {
-  return [...entries].sort(
+  return [...entries].toSorted(
     (x, y) =>
       Number(enoughGames(y.ledger)) - Number(enoughGames(x.ledger)) ||
       lean(y.ledger, measure, values, baseline) - lean(x.ledger, measure, values, baseline) ||

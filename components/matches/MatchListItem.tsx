@@ -10,9 +10,9 @@ import { displayRating } from "@/lib/elo";
 import type { SideSwing } from "@/lib/match-impact";
 import { outcomeOf } from "@/lib/match-result";
 import { cn } from "@/lib/utils";
-import { Match } from "@/types";
+import type { Match } from "@/types";
 
-interface MatchListItemProps {
+type MatchListItemProps = {
   match: Match;
   /** What the two sides were rated going in, and what the result did to them. */
   swing?: { A: SideSwing; B: SideSwing };
@@ -23,7 +23,7 @@ interface MatchListItemProps {
    * somebody else.
    */
   viewpoint?: { side: "a" | "b"; result: Result | null };
-}
+};
 
 type Result = "win" | "draw" | "loss";
 
@@ -194,9 +194,9 @@ const MatchListItem = ({ match, swing, viewpoint }: MatchListItemProps) => {
           </span>
         ) : winner === "draw" ? (
           <span className="hidden shrink-0 text-xs text-draw sm:block">Draw</span>
-        ) : !played ? (
+        ) : played ? null : (
           <span className="hidden shrink-0 text-xs text-muted-foreground sm:block">Not played</span>
-        ) : null}
+        )}
 
         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
       </Link>

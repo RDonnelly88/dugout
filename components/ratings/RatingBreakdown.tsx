@@ -33,7 +33,7 @@ export default function RatingBreakdown({
     () =>
       players
         .filter((p) => (ratings.get(p.id)?.games ?? 0) > 0)
-        .sort((a, b) => ratings.get(b.id)!.rating - ratings.get(a.id)!.rating),
+        .toSorted((a, b) => ratings.get(b.id)!.rating - ratings.get(a.id)!.rating),
     [players, ratings],
   );
   const [picked, setPicked] = useState<string | null>(null);

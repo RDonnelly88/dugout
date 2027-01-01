@@ -1,5 +1,5 @@
 import { supabase } from "@/lib/supabase-browser";
-import { Match } from "@/types";
+import type { Match } from "@/types";
 
 import { mapMatchUpdateToSupabase, mapSupabaseMatchToMatch } from "../supabase-utils";
 
