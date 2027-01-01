@@ -10,7 +10,7 @@ const SIZES = {
 } as const;
 
 const Switch = React.forwardRef<
-  React.ElementRef<typeof SwitchPrimitives.Root>,
+  React.ComponentRef<typeof SwitchPrimitives.Root>,
   React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root> & { size?: keyof typeof SIZES }
 >(({ className, size = "default", ...props }, ref) => (
   <SwitchPrimitives.Root

@@ -13,16 +13,16 @@ import { getCurrentSeason, getSeasonPlayerStats } from "@/lib/db";
 import { displayRating } from "@/lib/elo";
 import { selectionOrder } from "@/lib/player-selection";
 import { calculatePlayerRanks } from "@/lib/ranking-utils";
-import { Player } from "@/types";
+import type { Player } from "@/types";
 
 import PlayerSelectionFilters from "./PlayerSelectionFilters";
 
-interface PlayerSelectionProps {
+type PlayerSelectionProps = {
   players: Player[];
   selectedPlayers: string[];
   togglePlayerSelection: (playerId: string) => void;
   disabled: boolean;
-}
+};
 
 const PlayerSelection = ({
   players,

@@ -93,8 +93,9 @@ const PlayerDetail = () => {
     const games = new Map<string, number>();
     for (const m of inStretch) {
       if (outcomeOf(m) === null) continue;
-      for (const pid of [...m.teamA.players, ...m.teamB.players])
+      for (const pid of [...m.teamA.players, ...m.teamB.players]) {
         games.set(pid, (games.get(pid) ?? 0) + 1);
+      }
     }
     return games;
   }, [inStretch]);
@@ -106,7 +107,7 @@ const PlayerDetail = () => {
     () =>
       inStretch
         .filter((m) => viewpointOf(m))
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
+        .toSorted((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
     [inStretch, viewpointOf],
   );
 

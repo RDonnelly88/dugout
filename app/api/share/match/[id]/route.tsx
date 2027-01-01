@@ -52,7 +52,7 @@ function ladderThatNight(played: Match[], match: Match) {
   return {
     points,
     changes,
-    ranked: [...ratings.values()].sort((a, b) => b.rating - a.rating),
+    ranked: [...ratings.values()].toSorted((a, b) => b.rating - a.rating),
   };
 }
 
@@ -123,9 +123,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     changes,
     played,
     chanceA: night.chanceA,
-    active: new Set(
-      (squad ?? []).filter((player) => player.is_active !== false).map((player) => player.id),
-    ),
+    active: new Set((squad ?? []).filter((player) => player.is_active).map((player) => player.id)),
     results,
     ladder: ranked.map((rating) => ({
       playerId: rating.playerId,

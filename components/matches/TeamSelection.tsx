@@ -4,17 +4,17 @@ import { Shield, Users } from "lucide-react";
 import { useMemo } from "react";
 
 import PlayerAvatar from "@/components/players/PlayerAvatar";
-import { Player } from "@/types";
+import type { Player } from "@/types";
 
 import Formation from "./team-randomizer/Formation";
 
-interface TeamSelectionProps {
+type TeamSelectionProps = {
   teamA: string[];
   teamB: string[];
   players: Player[];
   selectedPlayers: string[];
   togglePlayer: (team: "A" | "B", playerId: string) => void;
-}
+};
 
 /**
  * The sides once they have been picked, and whoever is left over.
@@ -52,7 +52,7 @@ const TeamSelection = ({
             !teamA.includes(player.id) &&
             !teamB.includes(player.id),
         )
-        .sort((a, b) => a.name.localeCompare(b.name)),
+        .toSorted((a, b) => a.name.localeCompare(b.name)),
     [players, selectedPlayers, teamA, teamB],
   );
 

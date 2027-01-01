@@ -56,7 +56,7 @@ describe("calibration", () => {
     expect(bands.reduce((n, band) => n + band.ledger.actual, 0)).toBeCloseTo(all.actual);
     for (const band of bands) {
       const dates = band.ledger.nights.map((night) => night.date);
-      expect(dates).toEqual([...dates].sort());
+      expect(dates).toEqual([...dates].toSorted());
     }
   });
 

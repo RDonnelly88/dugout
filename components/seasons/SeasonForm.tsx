@@ -19,11 +19,11 @@ import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
-import { Season } from "@/types";
+import type { Season } from "@/types";
 
 const formSchema = z.object({
   name: z.string().min(2, {
-    message: "Season name must be at least 2 characters.",
+    error: "Season name must be at least 2 characters.",
   }),
   startDate: z.date({
     error: "Start date is required.",
@@ -37,17 +37,17 @@ const formSchema = z.object({
   isFinished: z.boolean(),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+export type SeasonValues = z.infer<typeof formSchema>;
 
-interface SeasonFormProps {
-  onSubmit: (values: FormValues) => void;
+type SeasonFormProps = {
+  onSubmit: (values: SeasonValues) => void;
   initialData?: Season;
   isSubmitting: boolean;
-}
+};
 
 const SeasonForm = ({ onSubmit, initialData, isSubmitting }: SeasonFormProps) => {
   // Set up form with initial values if editing
-  const form = useForm<FormValues>({
+  const form = useForm<SeasonValues>({
     resolver: zodResolver(formSchema),
     defaultValues: initialData
       ? {
@@ -101,7 +101,7 @@ const SeasonForm = ({ onSubmit, initialData, isSubmitting }: SeasonFormProps) =>
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button
-                        variant={"outline"}
+                        variant="outline"
                         className={cn(
                           "w-full pl-3 text-left font-normal",
                           !field.value && "text-muted-foreground",
@@ -138,7 +138,7 @@ const SeasonForm = ({ onSubmit, initialData, isSubmitting }: SeasonFormProps) =>
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button
-                        variant={"outline"}
+                        variant="outline"
                         className={cn(
                           "w-full pl-3 text-left font-normal",
                           !field.value && "text-muted-foreground",

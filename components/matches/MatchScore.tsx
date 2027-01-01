@@ -1,6 +1,6 @@
 "use client";
 
-import { UseMutationResult } from "@tanstack/react-query";
+import type { UseMutationResult } from "@tanstack/react-query";
 import { Check, Trophy } from "lucide-react";
 
 import RollingNumber from "@/components/RollingNumber";
@@ -11,9 +11,9 @@ import Stamp from "@/components/ui/stamp";
 import { useSideNames } from "@/hooks/useSideNames";
 import { outcomeOf, type Outcome } from "@/lib/match-result";
 import { cn } from "@/lib/utils";
-import { Match } from "@/types";
+import type { Match } from "@/types";
 
-interface MatchScoreProps {
+type MatchScoreProps = {
   match: Match;
   isCompleted: boolean;
   isEditing: boolean;
@@ -28,8 +28,8 @@ interface MatchScoreProps {
   };
   onCancel: () => void;
   onSave: () => void;
-  updateMatchMutation: UseMutationResult<any, any, any, any>;
-}
+  updateMatchMutation: Pick<UseMutationResult, "isPending">;
+};
 
 /**
  * The result of a match, and recording one.
@@ -176,7 +176,7 @@ const MatchScore = ({
                 value={teamAScore ?? ""}
                 onChange={(e) =>
                   onScoreChange.teamA(
-                    e.target.value === "" ? undefined : parseInt(e.target.value, 10),
+                    e.target.value === "" ? undefined : Number.parseInt(e.target.value, 10),
                   )
                 }
                 className="tabular mt-1 text-center text-lg font-bold"
@@ -195,7 +195,7 @@ const MatchScore = ({
                 value={teamBScore ?? ""}
                 onChange={(e) =>
                   onScoreChange.teamB(
-                    e.target.value === "" ? undefined : parseInt(e.target.value, 10),
+                    e.target.value === "" ? undefined : Number.parseInt(e.target.value, 10),
                   )
                 }
                 className="tabular mt-1 text-center text-lg font-bold"

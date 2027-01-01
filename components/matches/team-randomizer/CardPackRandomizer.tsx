@@ -99,7 +99,18 @@ export default function CardPackRandomizer({
       </div>
 
       <div className="mt-6 flex flex-col items-center gap-3">
-        {!done ? (
+        {done ? (
+          <>
+            <Button onClick={() => onComplete(split.teamA, split.teamB)} className="gap-2">
+              <Check className="h-4 w-4" />
+              Use these teams
+            </Button>
+            <Button variant="ghost" size="sm" onClick={onCancel} className="gap-2">
+              <X className="h-4 w-4" />
+              Start again
+            </Button>
+          </>
+        ) : (
           <>
             {current && (
               <motion.div
@@ -124,17 +135,6 @@ export default function CardPackRandomizer({
             </Button>
             <Button variant="ghost" size="sm" onClick={() => setRevealed(order.length)}>
               Skip to the end
-            </Button>
-          </>
-        ) : (
-          <>
-            <Button onClick={() => onComplete(split.teamA, split.teamB)} className="gap-2">
-              <Check className="h-4 w-4" />
-              Use these teams
-            </Button>
-            <Button variant="ghost" size="sm" onClick={onCancel} className="gap-2">
-              <X className="h-4 w-4" />
-              Start again
             </Button>
           </>
         )}

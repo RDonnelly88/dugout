@@ -12,10 +12,10 @@ import { calculatePlayerRanks, type Rankable } from "./ranking-utils";
  * `calculatePlayerRanks`, the one set of ranking rules in the app.
  */
 
-export interface PointValues {
+export type PointValues = {
   win: number;
   draw: number;
-}
+};
 
 /** A row of the league as the view returns it. */
 type TableRow = Pick<Rankable, "points" | "wins"> & { draws: number };
@@ -65,7 +65,7 @@ export function pointValues(rows: TableRow[]): PointValues | null {
 /** Least squares on whole numbers lands a hair off them. */
 const tidy = (value: number) => Math.round(value * 1000) / 1000;
 
-export interface SeasonPositions {
+export type SeasonPositions = {
   /** The season's played matches, in order: one step on the chart each. */
   matches: { id: string; date: string }[];
   /**
@@ -73,12 +73,12 @@ export interface SeasonPositions {
    * In the order they finish, top first.
    */
   lines: { playerId: string; positions: (number | null)[] }[];
-}
+};
 
 /** A player's line in a season's table, as the view would give it. */
-export interface LeagueRow extends Rankable {
+export type LeagueRow = {
   draws: number;
-}
+} & Rankable;
 
 /** The played matches, oldest first. */
 function inOrder(matches: Match[]): Match[] {
@@ -87,7 +87,7 @@ function inOrder(matches: Match[]): Match[] {
     // Stable on equal dates, so two games on one night keep the order they
     // were entered in rather than shuffling between renders.
     .map((m, i) => ({ m, i }))
-    .sort((a, b) => new Date(a.m.date).getTime() - new Date(b.m.date).getTime() || a.i - b.i)
+    .toSorted((a, b) => new Date(a.m.date).getTime() - new Date(b.m.date).getTime() || a.i - b.i)
     .map(({ m }) => m);
 }
 
@@ -128,7 +128,7 @@ export function seasonPositions(matches: Match[], values: PointValues): SeasonPo
   played.forEach((match, step) => {
     count(tally, match, values);
     for (const playerId of tally.keys()) {
-      if (!positions.has(playerId)) positions.set(playerId, Array(step).fill(null));
+      if (!positions.has(playerId)) positions.set(playerId, new Array(step).fill(null));
     }
 
     const ranks = calculatePlayerRanks([...tally.values()]);
@@ -140,6 +140,6 @@ export function seasonPositions(matches: Match[], values: PointValues): SeasonPo
     matches: played.map((m) => ({ id: m.id, date: m.date })),
     lines: [...positions]
       .map(([playerId, line]) => ({ playerId, positions: line }))
-      .sort((a, b) => final(a.positions) - final(b.positions)),
+      .toSorted((a, b) => final(a.positions) - final(b.positions)),
   };
 }

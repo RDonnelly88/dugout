@@ -20,7 +20,7 @@ import { outcomeOf } from "./match-result";
  * everybody on the pitch, the rest of the line-up is already accounted for.
  */
 
-export interface Night {
+export type Night = {
   matchId: string;
   date: string;
   /** From the point of view of the players being asked about. */
@@ -29,7 +29,7 @@ export interface Night {
   actual: number;
   /** The chance their side was given before kick-off. */
   expected: number;
-}
+};
 
 /**
  * Whether the gap between what happened and what was expected says anything.
@@ -40,7 +40,7 @@ export interface Night {
  */
 export type Verdict = "early" | "luck" | "above" | "below";
 
-export interface Ledger {
+export type Ledger = {
   played: number;
   wins: number;
   draws: number;
@@ -60,7 +60,7 @@ export interface Ledger {
   verdict: Verdict;
   /** Oldest first. */
   nights: Night[];
-}
+};
 
 const computed = new WeakMap<Match[], Map<string, number>>();
 
@@ -134,7 +134,7 @@ export function nightsFor(
     }
   }
 
-  return nights.sort((x, y) => new Date(x.date).getTime() - new Date(y.date).getTime());
+  return nights.toSorted((x, y) => new Date(x.date).getTime() - new Date(y.date).getTime());
 }
 
 /** The sums, the luck band and what they amount to, for a set of nights. */

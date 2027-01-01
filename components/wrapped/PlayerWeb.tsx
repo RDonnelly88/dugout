@@ -91,7 +91,7 @@ export default function PlayerWeb({
   );
   const ring = useMemo(
     () =>
-      [...entries].sort(
+      [...entries].toSorted(
         (x, y) =>
           lean(y.ledger, measure, points, baseline) - lean(x.ledger, measure, points, baseline) ||
           y.ledger.played - x.ledger.played,

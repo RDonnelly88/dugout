@@ -6,6 +6,8 @@
  * columns shifted.
  */
 
+type Cell = string | number | boolean | null | undefined;
+
 /**
  * Quote a value if it could otherwise break the row.
  *
@@ -15,7 +17,7 @@
  * a formula, so a player called "-Baz" would otherwise be executed rather than
  * displayed.
  */
-export function escapeCell(value: unknown): string {
+export function escapeCell(value: Cell): string {
   if (value === null || value === undefined) return "";
 
   let text = String(value);
@@ -23,7 +25,7 @@ export function escapeCell(value: unknown): string {
   if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
 
   if (/[",\n\r]/.test(text)) {
-    return `"${text.replace(/"/g, '""')}"`;
+    return `"${text.replaceAll('"', '""')}"`;
   }
 
   return text;
@@ -32,12 +34,12 @@ export function escapeCell(value: unknown): string {
 /** A row per record, with the header taken from the column list. */
 export function toCsv<T>(
   rows: T[],
-  columns: { header: string; value: (row: T) => unknown }[],
+  columns: { header: string; value: (row: T) => Cell }[],
 ): string {
   const header = columns.map((c) => escapeCell(c.header)).join(",");
   const body = rows.map((row) => columns.map((c) => escapeCell(c.value(row))).join(","));
   // A trailing newline: some tools drop the last row without one.
-  return [header, ...body].join("\r\n") + "\r\n";
+  return `${[header, ...body].join("\r\n")}\r\n`;
 }
 
 /**
@@ -58,7 +60,7 @@ export function downloadCsv(filename: string, csv: string): void {
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
-  document.body.appendChild(link);
+  document.body.append(link);
   link.click();
   link.remove();
 

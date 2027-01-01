@@ -5,7 +5,7 @@ import { useCallback } from "react";
 import { useTeam } from "@/contexts/TeamContext";
 import { getPlayer, getMatches, getSeasons } from "@/lib/db";
 import { resultFor, sideOf } from "@/lib/match-result";
-import { Match } from "@/types";
+import type { Match } from "@/types";
 
 /**
  * What a player's page reads: the player, and the squad's matches and seasons
@@ -19,7 +19,7 @@ export const usePlayerDetail = () => {
 
   const { data: player, isLoading: isLoadingPlayer } = useQuery({
     queryKey: ["player", id],
-    queryFn: () => getPlayer(id!),
+    queryFn: () => getPlayer(id),
     enabled: !!id,
   });
 
@@ -43,7 +43,7 @@ export const usePlayerDetail = () => {
   const viewpointOf = useCallback(
     (match: Match) => {
       const side = id ? sideOf(match, id) : null;
-      return side ? { side, result: resultFor(match, id!) } : undefined;
+      return side ? { side, result: resultFor(match, id) } : undefined;
     },
     [id],
   );

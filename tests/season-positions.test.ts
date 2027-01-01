@@ -97,7 +97,7 @@ describe("seasonPositions", () => {
     const first = night(["x"], ["y"], "b", "2026-01-06");
     const second = night(["x"], ["y"], "b", "2026-01-06");
 
-    const { matches } = seasonPositions([second, fixture, first].reverse(), VALUES);
+    const { matches } = seasonPositions([second, fixture, first].toReversed(), VALUES);
 
     expect(matches.map((m) => m.id)).toEqual([first.id, second.id]);
   });
@@ -139,7 +139,7 @@ describe("seasonTable", () => {
       night(["ally", "dan"], ["sam", "chris"], "draw", "2026-01-15"),
     ];
     const { lines } = seasonPositions(matches, VALUES);
-    const order = [...seasonTable(matches, VALUES)].sort(
+    const order = [...seasonTable(matches, VALUES)].toSorted(
       (x, y) => y.points - x.points || y.played - x.played || y.wins - x.wins,
     );
 

@@ -104,7 +104,7 @@ function ResultRun({ results, box }: { results: RecentResult[]; box: number }) {
     >
       {[...results]
         .slice(0, RESULTS_SHOWN)
-        .reverse()
+        .toReversed()
         .map((result, index) => (
           <div
             key={index}
@@ -308,7 +308,7 @@ function LineUp({
           >
             <Moved by={player.moved} size={Math.min(20, Math.round(height * 0.4))} />
             <div style={{ display: "flex", justifyContent: "flex-end", width: 64 }}>
-              {player.rank !== undefined ? ordinal(player.rank) : ""}
+              {player.rank === undefined ? "" : ordinal(player.rank)}
             </div>
           </div>
         </div>
@@ -663,12 +663,12 @@ export function matchCardImage(card: ShareCard, fonts: ImageFont[]): ImageRespon
 }
 
 /** What `ImageResponse` wants a font as. */
-export interface ImageFont {
+export type ImageFont = {
   name: string;
   data: ArrayBuffer;
   weight: 400 | 700;
   style: "normal";
-}
+};
 
 /**
  * The app's own typeface, read off disk rather than fetched.
@@ -686,7 +686,7 @@ export async function cardFonts(): Promise<ImageFont[]> {
   ]);
 
   return [
-    { name: "Archivo", data: regular.buffer as ArrayBuffer, weight: 400, style: "normal" },
-    { name: "Archivo", data: bold.buffer as ArrayBuffer, weight: 700, style: "normal" },
+    { name: "Archivo", data: regular.buffer, weight: 400, style: "normal" },
+    { name: "Archivo", data: bold.buffer, weight: 700, style: "normal" },
   ];
 }

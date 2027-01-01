@@ -3,20 +3,20 @@ import type { Match } from "@/types";
 import { ledger, type Ledger, type Night } from "./expected-wins";
 import { outcomeOf } from "./match-result";
 
-export interface WebLink {
+export type WebLink = {
   /** The pair, in a fixed order so a link has one identity. */
   a: string;
   b: string;
   /** The two of them on the same side, against the odds they were given. */
   ledger: Ledger;
-}
+};
 
-export interface SquadWeb {
+export type SquadWeb = {
   /** Everybody who played in the stretch, with their own sheet. */
   players: { playerId: string; ledger: Ledger }[];
   /** Every pair who shared a side at least once. */
   links: WebLink[];
-}
+};
 
 const key = (x: string, y: string) => (x < y ? `${x}|${y}` : `${y}|${x}`);
 
@@ -42,7 +42,7 @@ export function squadWeb(
     else map.set(id, [night]);
   };
 
-  const ordered = [...matches].sort(
+  const ordered = [...matches].toSorted(
     (x, y) => new Date(x.date).getTime() - new Date(y.date).getTime(),
   );
 
@@ -73,7 +73,9 @@ export function squadWeb(
   return {
     players: [...own.entries()]
       .map(([playerId, nights]) => ({ playerId, ledger: ledger(nights) }))
-      .sort((x, y) => y.ledger.played - x.ledger.played || x.playerId.localeCompare(y.playerId)),
+      .toSorted(
+        (x, y) => y.ledger.played - x.ledger.played || x.playerId.localeCompare(y.playerId),
+      ),
     links: [...pairs.entries()].map(([pair, nights]) => {
       const [a, b] = pair.split("|");
       return { a, b, ledger: ledger(nights) };

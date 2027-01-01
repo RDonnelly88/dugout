@@ -11,6 +11,7 @@ import Verdict from "@/components/xw/Verdict";
 import { displayRating } from "@/lib/elo";
 import { signedWins } from "@/lib/expected-wins";
 import { pointsPerGame, ppg } from "@/lib/measure";
+import { ordinal } from "@/lib/podium";
 import type { PointValues } from "@/lib/season-positions";
 import type { Wrapped } from "@/lib/season-wrapped";
 import { cn } from "@/lib/utils";
@@ -31,12 +32,6 @@ const BODY = "text-base leading-relaxed opacity-90";
 /** Dates arrive as either a plain day or a full timestamp. */
 const day = (value: string) =>
   format(value.includes("T") ? parseISO(value) : new Date(`${value}T12:00:00`), "d MMMM");
-
-const ordinal = (n: number) => {
-  const tens = n % 100;
-  if (tens >= 11 && tens <= 13) return `${n}th`;
-  return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
-};
 
 const isSet = (position: number | null | undefined): position is number =>
   typeof position === "number";
@@ -444,7 +439,7 @@ export function wrappedSlides({
         <div className="flex flex-wrap gap-2">
           <ShareImageButton
             src={`/api/share/wrapped/${season.id}/${player.id}`}
-            fileName={`${season.name}-${name}-wrapped.png`.replace(/\s+/g, "-").toLowerCase()}
+            fileName={`${season.name}-${name}-wrapped.png`.replaceAll(/\s+/g, "-").toLowerCase()}
             title={`${name}'s ${season.name}, as a picture`}
             alt={`${name}'s ${season.name} wrapped`}
             label="Share the picture"

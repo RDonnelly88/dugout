@@ -26,6 +26,6 @@ describe("match status", () => {
 
     const allowed = [...constraint![1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
 
-    expect([...MATCH_STATUSES].sort()).toEqual(allowed.sort());
+    expect([...MATCH_STATUSES].toSorted()).toEqual(allowed.toSorted());
   });
 });

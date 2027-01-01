@@ -14,7 +14,7 @@ import type { PointValues } from "./season-positions";
  * One reading for the player page and a season wrapped alike, so the two
  * cannot name a different best partner for the same games.
  */
-export interface Highlights {
+export type Highlights = {
   /** Their own games, against the odds — which also carries W/D/L. */
   record: Ledger;
   /** Everybody they shared a side with, and everybody they faced. */
@@ -38,7 +38,7 @@ export interface Highlights {
   /** Longest runs over their own games. */
   winRun: number;
   unbeatenRun: number;
-}
+};
 
 /** The longest run of consecutive entries that pass. */
 export function longestRun<T>(items: T[], passes: (item: T) => boolean): number {
@@ -93,7 +93,7 @@ export function highlightsFor(
   const regular =
     [...together]
       .map(([id, tally]) => ({ playerId: id, ...tally }))
-      .sort((a, b) => b.played - a.played || b.wins - a.wins)[0] ?? null;
+      .toSorted((a, b) => b.played - a.played || b.wins - a.wins)[0] ?? null;
 
   // On the record, not the odds: "what was my record with him" is the
   // question this answers. Points a game need the table's values.
@@ -102,7 +102,7 @@ export function highlightsFor(
       ? entries
           .filter((e) => enoughGames(e.ledger))
           .map((e) => ({ entry: e, ppg: pointsPerGame(e.ledger, values) }))
-          .sort((x, y) => y.ppg - x.ppg || y.entry.ledger.played - x.entry.ledger.played)
+          .toSorted((x, y) => y.ppg - x.ppg || y.entry.ledger.played - x.entry.ledger.played)
       : [];
   const own = values ? pointsPerGame(record, values) : 0;
   const partner = byRecord(chemistry.withPlayers)[0]?.entry ?? null;

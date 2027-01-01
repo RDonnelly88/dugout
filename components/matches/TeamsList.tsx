@@ -6,13 +6,13 @@ import Link from "next/link";
 import PlayerAvatar from "@/components/players/PlayerAvatar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useSideNames } from "@/hooks/useSideNames";
-import { Match, Player } from "@/types";
+import type { Match, Player } from "@/types";
 
-interface TeamsListProps {
+type TeamsListProps = {
   match: Match;
   players: Player[];
   getPlayerName: (id: string) => string;
-}
+};
 
 /**
  * Who lined up on each side.

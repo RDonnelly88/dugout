@@ -10,17 +10,18 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Team } from "@/types/team";
+import { errorMessage } from "@/lib/error-message";
+import type { Team } from "@/types/team";
 
-interface InviteMemberFormProps {
+type InviteMemberFormProps = {
   currentTeam: Team;
   inviteToTeam: (
     teamId: string,
     email: string,
     role: "admin" | "viewer",
-  ) => Promise<{ error: any | null }>;
+  ) => Promise<{ error: unknown }>;
   refetch: () => void;
-}
+};
 
 const InviteMemberForm = ({ currentTeam, inviteToTeam, refetch }: InviteMemberFormProps) => {
   const { toast } = useToast();
@@ -39,7 +40,7 @@ const InviteMemberForm = ({ currentTeam, inviteToTeam, refetch }: InviteMemberFo
       if (error) {
         toast({
           title: "Invitation failed",
-          description: error.message || "Failed to invite user",
+          description: errorMessage(error, "Failed to invite user"),
           variant: "destructive",
         });
       } else {
@@ -50,10 +51,10 @@ const InviteMemberForm = ({ currentTeam, inviteToTeam, refetch }: InviteMemberFo
         setInviteEmail("");
         refetch();
       }
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Invitation failed",
-        description: error.message || "An error occurred",
+        description: errorMessage(error, "An error occurred"),
         variant: "destructive",
       });
     } finally {
@@ -66,7 +67,7 @@ const InviteMemberForm = ({ currentTeam, inviteToTeam, refetch }: InviteMemberFo
       className="space-y-4"
       onSubmit={(e) => {
         e.preventDefault();
-        handleInvite();
+        void handleInvite();
       }}
     >
       <div className="space-y-2">

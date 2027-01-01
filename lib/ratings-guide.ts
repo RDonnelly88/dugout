@@ -14,7 +14,7 @@ import type { Result } from "./recent-results";
  * time a setting changes — and because the answer to "why did I get that"
  * is far more convincing when it is that player's own night.
  */
-interface GuidePlayer {
+type GuidePlayer = {
   playerId: string;
   /** How many games they had played going in; nought on a debut. */
   gamesBefore: number;
@@ -26,18 +26,18 @@ interface GuidePlayer {
    */
   faded: number;
   after: number;
-}
+};
 
-interface GuideSide {
+type GuideSide = {
   name: string;
   /** Mean rating of the side going into the match. */
   ratingBefore: number;
   /** What the result alone was worth to every one of them. */
   settled: number;
   players: GuidePlayer[];
-}
+};
 
-export interface WorkedExample {
+export type WorkedExample = {
   matchId: string;
   date: string;
   /** The side that took the points, and the side that did not. */
@@ -46,7 +46,7 @@ export interface WorkedExample {
   drawn: boolean;
   /** What the ratings gave the winning side before a ball was kicked. */
   expected: number;
-}
+};
 
 /**
  * The most recent result, broken into the steps the guide describes.
@@ -61,7 +61,7 @@ export function workedExample(
 ): WorkedExample | null {
   const played = matches
     .filter((m) => outcomeOf(m) !== null)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    .toSorted((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   const match = played[0];
   if (!match) return null;
@@ -142,7 +142,7 @@ export function threeWays(favourite = ELO.start + 50, underdog = ELO.start - 50)
   };
 }
 
-interface Piece {
+type Piece = {
   matchId: string;
   date: string;
   result: Result;
@@ -158,7 +158,7 @@ interface Piece {
    * same share of what it has left as every other game gives up.
    */
   next: number;
-}
+};
 
 /**
  * A player's rating taken apart into the games it is made of, newest first:
@@ -187,11 +187,11 @@ export function ratingBreakdown(rating: PlayerRating): Piece[] {
         next: point.settled * (gameWeight(age + 1) - weight),
       };
     })
-    .reverse();
+    .toReversed();
 }
 
 /** One column of `fadingSummary`: a set of games, added up four ways. */
-export interface FadingColumn {
+export type FadingColumn = {
   games: number;
   /** What they were worth on their nights. */
   night: number;
@@ -201,7 +201,7 @@ export interface FadingColumn {
   now: number;
   /** What the next match does to them before anybody plays. */
   next: number;
-}
+};
 
 /**
  * A rating's games added up three ways: the games that put points on, the

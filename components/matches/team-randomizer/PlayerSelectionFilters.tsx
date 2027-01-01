@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { usePermission } from "@/lib/permission-utils";
 
-interface PlayerSelectionFiltersProps {
+type PlayerSelectionFiltersProps = {
   searchTerm: string;
   setSearchTerm: (term: string) => void;
   showActiveOnly: boolean;
@@ -17,7 +17,7 @@ interface PlayerSelectionFiltersProps {
   selectedCount: number;
   /** Picked but filtered out of view. */
   hiddenSelectedCount: number;
-}
+};
 
 const PlayerSelectionFilters = ({
   searchTerm,

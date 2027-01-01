@@ -13,12 +13,12 @@ import { outcomeOf, sideOf } from "./match-result";
  * games, the kind of gap luck makes, or more than luck usually manages.
  */
 
-export interface ChemistryEntry {
+export type ChemistryEntry = {
   playerId: string;
   ledger: Ledger;
-}
+};
 
-export interface ChemistryReport {
+export type ChemistryReport = {
   /** The subject's own games over the same stretch. */
   own: Ledger;
   /** Best against the odds first. */
@@ -28,7 +28,7 @@ export interface ChemistryReport {
    * a high figure here means the subject tends to get the better of them.
    */
   againstPlayers: ChemistryEntry[];
-}
+};
 
 /**
  * Every pairing the subject has, in one pass.
@@ -51,7 +51,7 @@ export function chemistryFor(
     else map.set(id, [night]);
   };
 
-  const ordered = [...matches].sort(
+  const ordered = [...matches].toSorted(
     (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
   );
 
@@ -82,7 +82,7 @@ export function chemistryFor(
   const rank = (map: Map<string, Night[]>) =>
     [...map.entries()]
       .map(([id, nights]) => ({ playerId: id, ledger: ledger(nights) }))
-      .sort((a, b) => b.ledger.above - a.ledger.above || b.ledger.played - a.ledger.played);
+      .toSorted((a, b) => b.ledger.above - a.ledger.above || b.ledger.played - a.ledger.played);
 
   return {
     own: ledger(own),
@@ -90,17 +90,3 @@ export function chemistryFor(
     againstPlayers: rank(againstNights),
   };
 }
-
-/**
- * The best few, only where there are games enough to say anything.
- *
- * `worst` flips the order rather than sorting separately, so the two ends of
- * the same list can never disagree about what counts as enough.
- */
-export const pick = (
-  entries: ChemistryEntry[],
-  { count = 4, worst = false } = {},
-): ChemistryEntry[] => {
-  const eligible = entries.filter((e) => e.ledger.verdict !== "early");
-  return (worst ? [...eligible].reverse() : eligible).slice(0, count);
-};

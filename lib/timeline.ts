@@ -27,7 +27,7 @@ const time = (value: string) => new Date(value).getTime();
 export function withinTimeline(matches: Match[], timeline: Timeline): Match[] {
   const played = matches
     .filter((m) => outcomeOf(m) !== null)
-    .sort((a, b) => time(a.date) - time(b.date));
+    .toSorted((a, b) => time(a.date) - time(b.date));
 
   switch (timeline.kind) {
     case "all":

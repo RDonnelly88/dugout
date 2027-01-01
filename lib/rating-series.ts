@@ -1,6 +1,6 @@
 import type { PlayerRating } from "./elo";
 
-export interface SeriesPoint {
+export type SeriesPoint = {
   date: string;
   /** Where the rating stood after this. */
   rating: number;
@@ -14,7 +14,7 @@ export interface SeriesPoint {
    * the drift towards the start as their games grow a match older.
    */
   change: number;
-}
+};
 
 /**
  * One line's worth of a player's rating, matches and misses together.
@@ -42,7 +42,7 @@ export function ratingSeries(rating: PlayerRating): SeriesPoint[] {
     change: 0,
   }));
 
-  const all = [...played, ...missed].sort((a, b) => a.date.localeCompare(b.date));
+  const all = [...played, ...missed].toSorted((a, b) => a.date.localeCompare(b.date));
 
   // A miss says only where the rating ended up, so the step is the distance
   // from the point before it.

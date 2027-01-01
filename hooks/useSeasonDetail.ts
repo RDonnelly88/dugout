@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter, useParams } from "next/navigation";
 import { useState, useEffect } from "react";
 
+import type { SeasonValues } from "@/components/seasons/SeasonForm";
 import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -25,7 +26,7 @@ export const useSeasonDetail = () => {
   // Get current season data
   const { data: season, isLoading: isLoadingSeason } = useQuery({
     queryKey: ["seasons", id],
-    queryFn: () => getSeason(id!),
+    queryFn: () => getSeason(id),
     enabled: !!id,
   });
 
@@ -38,7 +39,7 @@ export const useSeasonDetail = () => {
   // Get player stats for this season
   const { data: playerStats = [], isLoading: isLoadingStats } = useQuery({
     queryKey: ["seasonPlayerStats", id],
-    queryFn: () => getSeasonPlayerStats(id!),
+    queryFn: () => getSeasonPlayerStats(id),
     enabled: !!id,
     staleTime: 0, // Don't cache results to ensure fresh data
     refetchOnWindowFocus: true, // Refetch when window gets focus
@@ -56,16 +57,17 @@ export const useSeasonDetail = () => {
 
   // Update season mutation
   const updateSeasonMutation = useMutation({
-    mutationFn: (data: { id: string; updates: any }) => updateSeason(data.id, data.updates),
+    mutationFn: (data: { id: string; updates: Parameters<typeof updateSeason>[1] }) =>
+      updateSeason(data.id, data.updates),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["seasons"] });
+      void queryClient.invalidateQueries({ queryKey: ["seasons"] });
       toast({
         title: "Season updated",
         description: "The season has been updated successfully.",
       });
       setIsEditing(false);
     },
-    onError: (error: any) => {
+    onError: (error) => {
       toast({
         title: "Error",
         description: "Failed to update the season. Please try again.",
@@ -79,14 +81,14 @@ export const useSeasonDetail = () => {
   const deleteSeasonMutation = useMutation({
     mutationFn: (id: string) => deleteSeason(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["seasons"] });
+      void queryClient.invalidateQueries({ queryKey: ["seasons"] });
       toast({
         title: "Season deleted",
         description: "The season has been deleted successfully.",
       });
       router.push("/seasons");
     },
-    onError: (error: any) => {
+    onError: (error) => {
       toast({
         title: "Error",
         description: "Failed to delete the season. Please try again.",
@@ -96,7 +98,7 @@ export const useSeasonDetail = () => {
     },
   });
 
-  const handleUpdateSeason = (values: any) => {
+  const handleUpdateSeason = (values: SeasonValues) => {
     if (!season) return;
 
     updateSeasonMutation.mutate({
@@ -120,7 +122,7 @@ export const useSeasonDetail = () => {
   // Force a refetch of player stats when the component mounts
   useEffect(() => {
     if (id) {
-      queryClient.invalidateQueries({ queryKey: ["seasonPlayerStats", id] });
+      void queryClient.invalidateQueries({ queryKey: ["seasonPlayerStats", id] });
     }
   }, [id, queryClient]);
 

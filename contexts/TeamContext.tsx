@@ -4,8 +4,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 
 import { useToast } from "@/hooks/use-toast";
+import { errorMessage } from "@/lib/error-message";
 import { supabase } from "@/lib/supabase-browser";
-import { Team, TeamRole } from "@/types/team";
+import type { Team, TeamRole } from "@/types/team";
 
 import { useAuth } from "./AuthContext";
 
@@ -17,15 +18,15 @@ type TeamContextType = {
   userTeams: Team[];
   userRole: TeamRole | null;
   loading: boolean;
-  createTeam: (name: string) => Promise<{ error: any | null }>;
+  createTeam: (name: string) => Promise<{ error: unknown }>;
   switchTeam: (teamId: string) => void;
-  inviteToTeam: (teamId: string, email: string, role: TeamRole) => Promise<{ error: any | null }>;
-  joinTeamById: (teamId: string) => Promise<{ error: any | null; success: boolean }>;
-  leaveTeam: (teamId: string) => Promise<{ error: any | null }>;
-  updateTeam: (teamId: string, updates: TeamUpdate) => Promise<{ error: any | null }>;
-  deleteTeam: (teamId: string) => Promise<{ error: any | null }>;
+  inviteToTeam: (teamId: string, email: string, role: TeamRole) => Promise<{ error: unknown }>;
+  joinTeamById: (teamId: string) => Promise<{ error: unknown; success: boolean }>;
+  leaveTeam: (teamId: string) => Promise<{ error: unknown }>;
+  updateTeam: (teamId: string, updates: TeamUpdate) => Promise<{ error: unknown }>;
+  deleteTeam: (teamId: string) => Promise<{ error: unknown }>;
   isTeamAdmin: () => boolean;
-  updateMemberRole: (memberId: string, newRole: TeamRole) => Promise<{ error: any | null }>;
+  updateMemberRole: (memberId: string, newRole: TeamRole) => Promise<{ error: unknown }>;
 };
 
 const TeamContext = createContext<TeamContextType | undefined>(undefined);
@@ -71,7 +72,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // fields across by name meant the side names were dropped on every
         // load, so a team that had set them reverted to Bibs and No bibs the
         // moment the page was refreshed.
-        const teams: (Team & { role?: TeamRole })[] = memberships.map((m: any) => ({
+        const teams: (Team & { role?: TeamRole })[] = memberships.map((m) => ({
           ...m.team,
           role: m.role,
         }));
@@ -119,7 +120,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     };
 
-    fetchUserTeams();
+    void fetchUserTeams();
     // Keyed on the id, not the object: an auth event hands back a fresh `User`
     // every time, and depending on the reference would refetch every team on
     // each token refresh.
@@ -149,7 +150,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     };
 
-    updateUserRole();
+    void updateUserRole();
   }, [currentTeamId, userId]);
 
   const ensureProfileExists = async () => {
@@ -158,7 +159,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const { error } = await supabase.from("profiles").select("id").eq("id", user.id).single();
 
-      if (error && error.code === "PGRST116") {
+      if (error?.code === "PGRST116") {
         console.log("Creating new profile for user", user.id);
         const { error: createError } = await supabase.from("profiles").insert([
           {
@@ -216,7 +217,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
         console.error("Team creation error:", error);
         toast({
           title: "Team creation failed",
-          description: error.message || "There was an error creating your team",
+          description: errorMessage(error, "There was an error creating your team"),
           variant: "destructive",
         });
         return { error };
@@ -283,11 +284,11 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
 
       return { error: null };
-    } catch (error: any) {
+    } catch (error) {
       console.error("Team creation exception:", error);
       toast({
         title: "Team creation failed",
-        description: error.message || "An unexpected error occurred. Please try again.",
+        description: errorMessage(error, "An unexpected error occurred. Please try again."),
         variant: "destructive",
       });
       return { error };
@@ -324,7 +325,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
       };
 
-      findRole();
+      void findRole();
 
       toast({
         title: "Team switched",
@@ -423,7 +424,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       setUserTeams(userTeams.filter((t) => t.id !== teamId));
 
-      if (currentTeam && currentTeam.id === teamId) {
+      if (currentTeam?.id === teamId) {
         if (userTeams.length > 1) {
           const nextTeam = userTeams.find((t) => t.id !== teamId);
           if (nextTeam) {
@@ -465,7 +466,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
       );
       setUserTeams(updatedTeams);
 
-      if (currentTeam && currentTeam.id === teamId) {
+      if (currentTeam?.id === teamId) {
         setCurrentTeam({ ...currentTeam, ...updates });
       }
 
@@ -495,7 +496,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const updatedTeams = userTeams.filter((team) => team.id !== teamId);
       setUserTeams(updatedTeams);
 
-      if (currentTeam && currentTeam.id === teamId) {
+      if (currentTeam?.id === teamId) {
         if (updatedTeams.length > 0) {
           setCurrentTeam(updatedTeams[0]);
           localStorage.setItem("currentTeamId", updatedTeams[0].id);
@@ -523,9 +524,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const isTeamAdmin = () => {
-    return userRole === "admin";
-  };
+  const isTeamAdmin = () => userRole === "admin";
 
   const joinTeamById = async (teamId: string) => {
     if (!user) return { error: "Not authenticated", success: false };

@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
+import { errorMessage } from "@/lib/error-message";
 
 const JoinTeamForm = () => {
   const [teamId, setTeamId] = useState("");
@@ -15,7 +16,7 @@ const JoinTeamForm = () => {
   const { joinTeamById } = useTeam();
   const { toast } = useToast();
 
-  const handleJoinTeam = async (e: React.FormEvent) => {
+  const handleJoinTeam = async (e: React.SubmitEvent) => {
     e.preventDefault();
     setFormError("");
 
@@ -36,10 +37,10 @@ const JoinTeamForm = () => {
 
       if (error) {
         console.error("Failed to join team:", error);
-        setFormError(error.message || String(error));
+        setFormError(errorMessage(error, "An unknown error occurred"));
         toast({
           title: "Failed to join team",
-          description: error.message || String(error),
+          description: errorMessage(error, "An unknown error occurred"),
           variant: "destructive",
         });
       } else if (success) {
@@ -50,12 +51,12 @@ const JoinTeamForm = () => {
         setTeamId("");
         setFormError("");
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error("Error joining team:", error);
-      setFormError(error.message || "An unknown error occurred");
+      setFormError(errorMessage(error, "An unknown error occurred"));
       toast({
         title: "Error joining team",
-        description: error.message || "An unknown error occurred",
+        description: errorMessage(error, "An unknown error occurred"),
         variant: "destructive",
       });
     } finally {

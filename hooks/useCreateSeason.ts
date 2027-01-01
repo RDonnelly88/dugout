@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
+import type { SeasonValues } from "@/components/seasons/SeasonForm";
 import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
 import { addSeason } from "@/lib/db";
@@ -12,12 +13,12 @@ export const useCreateSeason = () => {
   const { currentTeam } = useTeam();
 
   const createSeasonMutation = useMutation({
-    mutationFn: (seasonData: any) => addSeason(seasonData),
+    mutationFn: (seasonData: Parameters<typeof addSeason>[0]) => addSeason(seasonData),
     onSuccess: (data) => {
       // Force invalidate all team-specific queries to ensure data is refreshed
       if (currentTeam) {
-        queryClient.invalidateQueries({ queryKey: ["seasons"] });
-        queryClient.invalidateQueries({ queryKey: ["currentSeason"] });
+        void queryClient.invalidateQueries({ queryKey: ["seasons"] });
+        void queryClient.invalidateQueries({ queryKey: ["currentSeason"] });
       }
 
       toast({
@@ -28,7 +29,7 @@ export const useCreateSeason = () => {
       // Navigate to the newly created season
       router.push(`/seasons/${data.id}`);
     },
-    onError: (error: any) => {
+    onError: (error) => {
       console.error("Error creating season:", error);
       toast({
         title: "Error",
@@ -38,7 +39,7 @@ export const useCreateSeason = () => {
     },
   });
 
-  const handleSubmit = (values: any) => {
+  const handleSubmit = (values: SeasonValues) => {
     if (!currentTeam) {
       toast({
         title: "No team selected",
@@ -53,6 +54,7 @@ export const useCreateSeason = () => {
       startDate: values.startDate.toISOString(),
       endDate: values.endDate ? values.endDate.toISOString() : null,
       isCurrent: values.isCurrent,
+      isFinished: false,
       teamId: currentTeam.id,
     });
   };

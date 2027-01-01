@@ -1,7 +1,7 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 
-interface ConfettiPiece {
+type ConfettiPiece = {
   id: number;
   x: number;
   y: number;
@@ -11,7 +11,7 @@ interface ConfettiPiece {
   colour: string;
   animationDuration: number;
   animationDelay: number;
-}
+};
 
 /**
  * The app's own colours, read from the tokens so the paper matches the theme

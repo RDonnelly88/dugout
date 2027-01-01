@@ -61,10 +61,11 @@ editing real matches.
 ## Before you push
 
 ```bash
-npm run check    # typecheck → lint → knip → unit tests
+npm run check    # typecheck → lint → format → knip → unit tests
 ```
 
-CI runs the same four plus a build. Run `npm run build` yourself if you've
+CI runs all of that, a build, and the browser tests against a local Supabase
+of its own. Run `npm run build` yourself if you've
 touched routes, `proxy.ts`, or anything else Next resolves at build time —
 several classes of error only appear there.
 
@@ -72,15 +73,11 @@ several classes of error only appear there.
 | ------------------- | ---------------------------------------------------------- |
 | `npm run typecheck` | `tsc --noEmit`, strict                                     |
 | `npm run lint`      | oxlint                                                     |
+| `npm run format`    | oxfmt, over everything                                     |
 | `npm run knip`      | unused files, exports and dependencies                     |
 | `npm run test`      | vitest, over the pure logic in `lib/`                      |
 | `npm run build`     | production build, including route collection               |
 | `npm run types:db`  | regenerate `lib/database.types.ts` from the linked project |
-
-Lint currently reports warnings but no errors — unused imports and missing
-effect dependencies inherited from the generated code. They don't fail the
-build. Clear the ones in a file you're already editing rather than doing a
-sweep.
 
 ## Testing
 

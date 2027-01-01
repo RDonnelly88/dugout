@@ -12,14 +12,14 @@ import { sortPlayersByRank, type Rankable } from "./ranking-utils";
 
 export type BalanceMethod = "random" | "rating";
 
-export interface Split<T> {
+export type Split<T> = {
   teamA: T[];
   teamB: T[];
   /** Mean weight of each side, and the gap between them. */
   strengthA: number;
   strengthB: number;
   difference: number;
-}
+};
 
 /**
  * Above this, every arrangement is no longer worth enumerating and the greedy
@@ -114,7 +114,7 @@ function exhaustiveSplit<T>(players: T[], weightOf: (item: T) => number): Split<
  * Not optimal, but close, and it stays quick however many turn up.
  */
 function greedySplit<T>(players: T[], weightOf: (item: T) => number): Split<T> {
-  const ordered = [...players].sort((a, b) => weightOf(b) - weightOf(a));
+  const ordered = [...players].toSorted((a, b) => weightOf(b) - weightOf(a));
   const sizeA = Math.ceil(ordered.length / 2);
 
   const teamA: T[] = [];
@@ -194,9 +194,9 @@ export function leagueOrder<T extends { id: string }>(
   const position = new Map(sortPlayersByRank(standings).map((row, i) => [row.playerId, i]));
   const inTable = players
     .filter((p) => position.has(p.id))
-    .sort((a, b) => position.get(a.id)! - position.get(b.id)!);
+    .toSorted((a, b) => position.get(a.id)! - position.get(b.id)!);
   const outside = players
     .filter((p) => !position.has(p.id))
-    .sort((a, b) => fallbackOf(b) - fallbackOf(a));
+    .toSorted((a, b) => fallbackOf(b) - fallbackOf(a));
   return [...inTable, ...outside];
 }

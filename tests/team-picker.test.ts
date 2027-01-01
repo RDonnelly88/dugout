@@ -94,7 +94,7 @@ describe("what a drag carries", () => {
    */
   it("takes the whole selection when the dragged player is in it", () => {
     const picked = new Set(["a", "b", "c"]);
-    expect([...dragged("b", picked)].sort()).toEqual(["a", "b", "c"]);
+    expect([...dragged("b", picked)].toSorted()).toEqual(["a", "b", "c"]);
   });
 
   it("takes only the one when they are not in the selection", () => {

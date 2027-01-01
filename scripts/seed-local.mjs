@@ -46,7 +46,8 @@ const admin = {
 };
 
 /** Mulberry32. Small, fast, and the same sequence every run. */
-function rng(seed) {
+function rng(from) {
+  let seed = from;
   return function () {
     seed |= 0;
     seed = (seed + 0x6d2b79f5) | 0;
@@ -60,13 +61,13 @@ const pick = (xs) => xs[Math.floor(rand() * xs.length)];
 const shuffled = (xs) =>
   xs
     .map((x) => [rand(), x])
-    .sort((a, b) => a[0] - b[0])
+    .toSorted((a, b) => a[0] - b[0])
     .map(([, x]) => x);
 
 async function rest(path, init) {
   const res = await fetch(`${API}/rest/v1/${path}`, {
     ...init,
-    headers: { ...admin, Prefer: "return=representation", ...(init?.headers ?? {}) },
+    headers: { ...admin, Prefer: "return=representation", ...init?.headers },
   });
   if (!res.ok) {
     throw new Error(`${init?.method ?? "GET"} ${path} → ${res.status} ${await res.text()}`);
@@ -108,13 +109,14 @@ if (!user?.id) {
 }
 
 // ── clear ─────────────────────────────────────────────────────────────────
-// Order matters: matches and players reference seasons and teams.
+// Order matters: matches and players reference seasons and teams. The demo team
+// stays, as it comes from a migration that won't run again to put it back.
+
+const DEMO_TEAM = "0d000000-0000-4000-8000-000000000001";
 
 for (const table of ["matches", "players", "seasons", "team_members", "teams"]) {
-  await fetch(`${API}/rest/v1/${table}?id=not.is.null`, {
-    method: "DELETE",
-    headers: admin,
-  });
+  const team = table === "teams" ? "id" : "team_id";
+  await rest(`${table}?${team}=neq.${DEMO_TEAM}`, { method: "DELETE" });
 }
 
 // ── squad ─────────────────────────────────────────────────────────────────
@@ -229,7 +231,7 @@ function fixture(seasonId, date, progress) {
   // A five-a-side ends somewhere in the low single figures; the edge nudges
   // which way rather than deciding it.
   const base = () => 2 + Math.floor(rand() * 5);
-  let scoreA = Math.max(0, base() + Math.round(edge * 6));
+  const scoreA = Math.max(0, base() + Math.round(edge * 6));
   let scoreB = Math.max(0, base() - Math.round(edge * 6));
 
   // Level them up now and then. Draws are worth a point, so a season without

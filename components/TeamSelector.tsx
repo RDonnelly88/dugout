@@ -17,6 +17,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useAuth } from "@/contexts/AuthContext";
 import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
+import { errorMessage } from "@/lib/error-message";
 
 const TeamSelector = () => {
   const { currentTeam, userTeams, userRole, switchTeam, createTeam } = useTeam();
@@ -51,7 +52,10 @@ const TeamSelector = () => {
         setDebugInfo(`Error: ${JSON.stringify(error)}`);
         toast({
           title: "Team creation failed",
-          description: error.message || "There was an error creating your team. Please try again.",
+          description: errorMessage(
+            error,
+            "There was an error creating your team. Please try again.",
+          ),
           variant: "destructive",
         });
       } else {
@@ -63,9 +67,9 @@ const TeamSelector = () => {
           description: `Team "${newTeamName}" has been created successfully`,
         });
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error("Team creation error:", error);
-      setDebugInfo(`Exception: ${error.message}`);
+      setDebugInfo(`Exception: ${errorMessage(error, "unknown")}`);
       toast({
         title: "Team creation failed",
         description: "There was an error creating your team. Please try again.",
@@ -95,7 +99,7 @@ const TeamSelector = () => {
   const handleSignOut = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    signOut();
+    void signOut();
   };
 
   return (

@@ -1,6 +1,6 @@
 import type { Database } from "@/lib/database.types";
 import { supabase } from "@/lib/supabase-browser";
-import { Player } from "@/types";
+import type { New, Player } from "@/types";
 
 import { mapSupabasePlayerToPlayer, mapPlayerToSupabase } from "./supabase-utils";
 
@@ -57,9 +57,7 @@ export const getPlayer = async (id: string): Promise<Player | undefined> => {
   return data ? mapSupabasePlayerToPlayer(data) : undefined;
 };
 
-export const addPlayer = async (
-  player: Omit<Player, "id" | "createdAt" | "updatedAt">,
-): Promise<Player> => {
+export const addPlayer = async (player: New<Player>): Promise<Player> => {
   const { data, error } = await supabase
     .from("players")
     .insert(mapPlayerToSupabase(player))

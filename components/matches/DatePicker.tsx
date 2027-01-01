@@ -8,11 +8,11 @@ import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
-interface DatePickerProps {
+type DatePickerProps = {
   date: Date | undefined;
   setDate: (date: Date | undefined) => void;
   label?: string;
-}
+};
 
 const DatePicker = ({ date, setDate, label = "Date" }: DatePickerProps) => {
   // The control owns its label so the two can be associated. A caller that
@@ -29,7 +29,7 @@ const DatePicker = ({ date, setDate, label = "Date" }: DatePickerProps) => {
         <PopoverTrigger asChild>
           <Button
             id={id}
-            variant={"outline"}
+            variant="outline"
             className={cn(
               "w-full justify-start text-left font-normal",
               !date && "text-muted-foreground",

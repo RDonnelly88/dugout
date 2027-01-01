@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils";
 
 import type { ChartLine } from "./PositionLineChart";
 
-interface PlayerLegendProps {
+type PlayerLegendProps = {
   lines: ChartLine[];
   hoveredPlayerId: string | null;
   setHoveredPlayerId: (id: string | null) => void;
-}
+};
 
 const PlayerLegend: React.FC<PlayerLegendProps> = ({
   lines,

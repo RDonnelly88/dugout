@@ -38,8 +38,8 @@ export function useSetActive() {
       });
     },
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ["players"] });
-      queryClient.invalidateQueries({ queryKey: ["playerRecords"] });
+      void queryClient.invalidateQueries({ queryKey: ["players"] });
+      void queryClient.invalidateQueries({ queryKey: ["playerRecords"] });
     },
   });
 }

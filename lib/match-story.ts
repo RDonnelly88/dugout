@@ -63,7 +63,7 @@ function onRuns(
   return ids
     .map((id) => ({ id, n: count(id) }))
     .filter((r) => r.n >= least)
-    .sort((x, y) => y.n - x.n || name(x.id).localeCompare(name(y.id)));
+    .toSorted((x, y) => y.n - x.n || name(x.id).localeCompare(name(y.id)));
 }
 
 /**
@@ -180,7 +180,7 @@ export function currentRuns({
 }
 
 const newestFirst = (matches: Match[]) =>
-  [...matches].sort((x, y) => new Date(y.date).getTime() - new Date(x.date).getTime());
+  [...matches].toSorted((x, y) => new Date(y.date).getTime() - new Date(x.date).getTime());
 
 /** Whoever is top of the ladder once `matches` are counted, among `who`. */
 function leaderOf(matches: Match[], who: (playerId: string) => boolean): string | undefined {
@@ -205,7 +205,7 @@ function leaderOf(matches: Match[], who: (playerId: string) => boolean): string 
 export function nightContext(match: Match, history: Match[], values: PointValues | null) {
   const ordered = history
     .filter((m) => outcomeOf(m) !== null)
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    .toSorted((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   const index = ordered.findIndex((m) => m.id === match.id);
   const played = index === -1 ? [] : ordered.slice(0, index + 1);
   const season = match.seasonId ? played.filter((m) => m.seasonId === match.seasonId) : [];
@@ -398,8 +398,9 @@ export function matchStory({
     const percent = (chance: number) => Math.round(chance * 100);
     if (outcome === "draw") {
       const chance = Math.max(chanceA, 1 - chanceA);
-      if (chance >= HELD)
+      if (chance >= HELD) {
         lines.push(`The favourites had a ${percent(chance)}% chance and were held`);
+      }
     } else {
       const chance = outcome === "a" ? chanceA : 1 - chanceA;
       if (chance <= UPSET) lines.push(`An upset: the winners had a ${percent(chance)}% chance`);
@@ -472,7 +473,7 @@ export function matchStory({
     lines.push(
       ids.length === 1
         ? `${name(ids[0])}'s ${said}`
-        : `${said.replace(/\b(game|win)\b/g, "$1s")} for ${together(ids.map(name))}`,
+        : `${said.replaceAll(/\b(game|win)\b/g, "$1s")} for ${together(ids.map(name))}`,
     );
   }
 
@@ -482,7 +483,7 @@ export function matchStory({
     );
     const climb = most(ranked, (id) => league.before[id] - league.after[id], CLIMB);
     // One climber is a story; several level is a reshuffle.
-    if (climb && climb.ids.length === 1) {
+    if (climb?.ids.length === 1) {
       const id = climb.ids[0];
       lines.push(`${name(id)} climbs ${climb.n} places to ${ordinal(league.after[id])}`);
     }

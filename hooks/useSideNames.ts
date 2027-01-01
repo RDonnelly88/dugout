@@ -3,10 +3,10 @@
 import { useTeam } from "@/contexts/TeamContext";
 import { SIDE_NAMES } from "@/lib/config";
 
-export interface SideNames {
+export type SideNames = {
   A: string;
   B: string;
-}
+};
 
 /**
  * What this team calls its two sides.

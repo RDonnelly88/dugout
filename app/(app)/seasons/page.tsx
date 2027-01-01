@@ -72,9 +72,11 @@ const Seasons = () => {
   }, [matches]);
 
   const podium = (seasonId: string) =>
-    champions.filter((c) => c.seasonId === seasonId && c.rank <= 3).sort((a, b) => a.rank - b.rank);
+    champions
+      .filter((c) => c.seasonId === seasonId && c.rank <= 3)
+      .toSorted((a, b) => a.rank - b.rank);
 
-  const ordered = [...seasons].sort((a, b) => time(b.startDate) - time(a.startDate));
+  const ordered = [...seasons].toSorted((a, b) => time(b.startDate) - time(a.startDate));
   const running = ordered.find((s) => !s.isFinished);
   const finished = ordered.filter((s) => s.isFinished);
 
@@ -83,10 +85,11 @@ const Seasons = () => {
     const done = new Set(seasons.filter((s) => s.isFinished).map((s) => s.id));
     const titles = new Map<string, number>();
     for (const c of champions) {
-      if (c.rank === 1 && done.has(c.seasonId))
+      if (c.rank === 1 && done.has(c.seasonId)) {
         titles.set(c.playerId, (titles.get(c.playerId) ?? 0) + 1);
+      }
     }
-    return [...titles].sort((a, b) => b[1] - a[1]);
+    return [...titles].toSorted((a, b) => b[1] - a[1]);
   }, [champions, seasons]);
 
   const face = (c: SeasonChampion, size: "xs" | "sm" | "md" = "sm") => (

@@ -48,10 +48,10 @@ const TeamShareCard = () => {
           description: "Team sharing dialog opened",
         });
       } catch {
-        handleCopyTeamId();
+        void handleCopyTeamId();
       }
     } else {
-      handleCopyTeamId();
+      void handleCopyTeamId();
     }
   };
 

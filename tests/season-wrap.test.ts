@@ -191,7 +191,7 @@ describe("seasonWrap", () => {
 
       const wrap = seasonWrap(fixtures, fixtures, VALUES);
       expect(wrap.partnership).toMatchObject({ played: 6, wins: 6, losses: 0, pointsPerGame: 3 });
-      expect([...wrap.partnership!.playerIds].sort()).toEqual(["pal1", "pal2"]);
+      expect([...wrap.partnership!.playerIds].toSorted()).toEqual(["pal1", "pal2"]);
     });
 
     it("prefers more games between two pairs level on points", () => {
@@ -200,10 +200,9 @@ describe("seasonWrap", () => {
         ...Array.from({ length: 8 }, () => match(["c", "d"], ["y"], 1, 0)),
       ];
 
-      expect([...seasonWrap(fixtures, fixtures, VALUES).partnership!.playerIds].sort()).toEqual([
-        "c",
-        "d",
-      ]);
+      expect([...seasonWrap(fixtures, fixtures, VALUES).partnership!.playerIds].toSorted()).toEqual(
+        ["c", "d"],
+      );
     });
 
     it("says nothing when no pair has played enough together to tell", () => {

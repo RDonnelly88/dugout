@@ -67,7 +67,7 @@ export default function MatchCard({
             className={cn(
               "h-2 w-2 shrink-0 rounded-full",
               theirs
-                ? DOT[result!]
+                ? DOT[result]
                 : side
                   ? "bg-border"
                   : won
@@ -77,7 +77,7 @@ export default function MatchCard({
                       : "bg-border",
             )}
           />
-          <span className={cn("truncate", theirs && TEXT[result!])}>{name}</span>
+          <span className={cn("truncate", theirs && TEXT[result])}>{name}</span>
         </span>
         {scored && (
           <span

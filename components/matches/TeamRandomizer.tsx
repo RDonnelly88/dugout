@@ -13,7 +13,7 @@ import { ELO } from "@/lib/config";
 import { getCurrentSeason, getSeasonPlayerStats } from "@/lib/db";
 import { keepSelection } from "@/lib/player-selection";
 import { alternateSplit, leagueOrder, splitTeams, type Split } from "@/lib/team-balance";
-import { Player } from "@/types";
+import type { Player } from "@/types";
 
 import CardPackRandomizer from "./team-randomizer/CardPackRandomizer";
 import ManualPicker from "./team-randomizer/ManualPicker";
@@ -21,13 +21,13 @@ import MethodPicker from "./team-randomizer/MethodPicker";
 import { isBalanceMethod, type PickMethod } from "./team-randomizer/pick-method";
 import PlayerSelection from "./team-randomizer/PlayerSelection";
 
-interface TeamRandomizerProps {
+type TeamRandomizerProps = {
   players: Player[];
   /** The two sides, already decided. Not a flat list to be split again. */
   onRandomize: (teamA: Player[], teamB: Player[]) => void;
   onSelectionChange?: (selectedPlayerIds: string[]) => void;
   disabled?: boolean;
-}
+};
 
 /**
  * Picking the sides, in two steps: who is playing, then how to split them.
@@ -96,13 +96,12 @@ const TeamRandomizer = ({
   );
 
   const preview = useMemo(
-    () =>
-      ({
-        random: null,
-        manual: null,
-        rating: canRandomize ? splitTeams(availablePlayers, "rating", weightFor.rating) : null,
-        standing: canRandomize ? byStanding : null,
-      }) as Record<PickMethod, Split<Player> | null>,
+    () => ({
+      random: null,
+      manual: null,
+      rating: canRandomize ? splitTeams(availablePlayers, "rating", weightFor.rating) : null,
+      standing: canRandomize ? byStanding : null,
+    }),
     [availablePlayers, canRandomize, weightFor, byStanding],
   );
 

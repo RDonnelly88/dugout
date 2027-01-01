@@ -4,11 +4,11 @@ import React from "react";
 import { usePlayerSeasonAwards } from "@/hooks/usePlayerSeasonAwards";
 import { MEDAL } from "@/lib/podium";
 
-interface PlayerSeasonStarsProps {
+type PlayerSeasonStarsProps = {
   playerId: string;
   size?: "sm" | "md" | "lg";
   className?: string;
-}
+};
 
 const PlayerSeasonStars = ({ playerId, size = "sm", className = "" }: PlayerSeasonStarsProps) => {
   const { playerSeasonAwards, isLoading } = usePlayerSeasonAwards();

@@ -32,7 +32,7 @@ describe("keepSelection", () => {
     const squad = [player("a"), player("b"), player("c", false)];
     const picked = ["c"];
 
-    expect(keepSelection(picked, [...squad].reverse())).toEqual(["c"]);
+    expect(keepSelection(picked, [...squad].toReversed())).toEqual(["c"]);
   });
 
   it("keeps nobody picked when nobody was", () => {

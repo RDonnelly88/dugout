@@ -19,16 +19,17 @@ import {
 import { useAuth } from "@/contexts/AuthContext";
 import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
+import { errorMessage } from "@/lib/error-message";
 import { supabase } from "@/lib/supabase-browser";
-import { TeamMember } from "@/types/team";
+import type { TeamMember } from "@/types/team";
 
-interface TeamMembersTableProps {
+type TeamMembersTableProps = {
   teamMembers: TeamMember[];
   isLoading: boolean;
   userRole: string | null;
   currentTeamId: string;
   refetch: () => void;
-}
+};
 
 const TeamMembersTable = ({
   teamMembers,
@@ -55,10 +56,10 @@ const TeamMembersTable = ({
       });
 
       refetch();
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Error removing member",
-        description: error.message || "Failed to remove team member",
+        description: errorMessage(error, "Failed to remove team member"),
         variant: "destructive",
       });
     }
@@ -70,13 +71,13 @@ const TeamMembersTable = ({
     try {
       const { error } = await updateMemberRole(memberId, newRole);
 
-      if (error) throw error;
+      if (error) throw new Error(errorMessage(error, "Failed to update member role"));
 
       refetch();
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Error updating role",
-        description: error.message || "Failed to update member role",
+        description: errorMessage(error, "Failed to update member role"),
         variant: "destructive",
       });
     }
@@ -85,7 +86,7 @@ const TeamMembersTable = ({
   if (isLoading) {
     return (
       <div className="flex justify-center py-8">
-        <div className="h-8 w-8 animate-spin rounded-full border-t-2 border-b-2 border-primary"></div>
+        <div className="h-8 w-8 animate-spin rounded-full border-t-2 border-b-2 border-primary" />
       </div>
     );
   }

@@ -223,7 +223,7 @@ export default function RatingsGuide({ players }: { players: Player[] }) {
                 </span>
                 {example.winner.players
                   .slice()
-                  .sort((a, b) => b.change - a.change)
+                  .toSorted((a, b) => b.change - a.change)
                   .map((p) => (
                     <div key={p.playerId} className="contents">
                       <span className="flex min-w-0 items-center gap-2">

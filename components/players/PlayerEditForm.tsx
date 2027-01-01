@@ -25,17 +25,13 @@ const playerFormSchema = z.object({
   isActive: z.boolean().optional(),
 });
 
-type PlayerFormValues = z.infer<typeof playerFormSchema>;
+export type PlayerFormValues = z.infer<typeof playerFormSchema>;
 
-interface PlayerEditFormProps {
-  initialValues: {
-    name: string;
-    imageUrl?: string | null;
-    isActive?: boolean;
-  };
-  onSubmit: (values: PlayerFormValues) => Promise<void>;
+type PlayerEditFormProps = {
+  initialValues: PlayerFormValues;
+  onSubmit: (values: PlayerFormValues) => void;
   isSubmitting: boolean;
-}
+};
 
 const PlayerEditForm = ({ initialValues, onSubmit, isSubmitting }: PlayerEditFormProps) => {
   const form = useForm<PlayerFormValues>({
@@ -43,13 +39,9 @@ const PlayerEditForm = ({ initialValues, onSubmit, isSubmitting }: PlayerEditFor
     defaultValues: initialValues,
   });
 
-  const handleSubmit = async (values: PlayerFormValues) => {
-    await onSubmit(values);
-  };
-
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
+      <form onSubmit={form.handleSubmit((values) => onSubmit(values))} className="space-y-6">
         <FormField
           control={form.control}
           name="imageUrl"

@@ -1,12 +1,11 @@
+import type { TablesUpdate } from "@/lib/database.types";
 import { supabase } from "@/lib/supabase-browser";
-import { Season } from "@/types";
+import type { New, Season } from "@/types";
 
 import { mapSeasonToSupabase, mapSupabaseToSeason } from "../supabase-utils";
 
 // Add a new season
-export const addSeason = async (
-  season: Omit<Season, "id" | "createdAt" | "updatedAt">,
-): Promise<Season> => {
+export const addSeason = async (season: New<Season>): Promise<Season> => {
   const now = new Date().toISOString();
 
   // Convert to the format expected by Supabase
@@ -44,7 +43,7 @@ export const updateSeason = async (
   const now = new Date().toISOString();
 
   // Format updates for Supabase
-  const formattedUpdates: any = {
+  const formattedUpdates: TablesUpdate<"seasons"> = {
     updated_at: now,
   };
 

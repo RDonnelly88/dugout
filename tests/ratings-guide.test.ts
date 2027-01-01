@@ -13,11 +13,11 @@ import {
 import type { Match } from "@/types";
 
 let counter = 0;
-function match(a: string[], b: string[], scoreA: number, scoreB: number, date?: string): Match {
+function match(a: string[], b: string[], scoreA: number, scoreB: number, on?: string): Match {
   // Numbered here rather than in the default date, so two matches given dates
   // of their own still get ids of their own.
   const n = ++counter;
-  date ??= `2026-01-${String(n).padStart(2, "0")}`;
+  const date = on ?? `2026-01-${String(n).padStart(2, "0")}`;
   return {
     id: `m${n}`,
     date,

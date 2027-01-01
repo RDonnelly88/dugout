@@ -118,40 +118,38 @@ export default function RatingMakeup({
                 Next
               </span>
 
-              {shown.map((piece) => {
-                return (
-                  <div key={piece.matchId} className="contents">
-                    <span className="flex min-w-0 items-center gap-2">
-                      <ResultStrip results={[piece.result]} size="xs" />
-                      <span className="min-w-0 leading-tight">
-                        <span className="block truncate">
-                          {format(parseISO(piece.date), "d MMM yy")}
-                        </span>
-                        <span className="block truncate text-xs text-muted-foreground">
-                          {piece.age === 0
-                            ? "the latest match"
-                            : `${piece.age} ${piece.age === 1 ? "match" : "matches"} ago`}
-                        </span>
+              {shown.map((piece) => (
+                <div key={piece.matchId} className="contents">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <ResultStrip results={[piece.result]} size="xs" />
+                    <span className="min-w-0 leading-tight">
+                      <span className="block truncate">
+                        {format(parseISO(piece.date), "d MMM yy")}
+                      </span>
+                      <span className="block truncate text-xs text-muted-foreground">
+                        {piece.age === 0
+                          ? "the latest match"
+                          : `${piece.age} ${piece.age === 1 ? "match" : "matches"} ago`}
                       </span>
                     </span>
-                    <span className={cn("text-right", tone(piece.settled))}>
-                      {signed(piece.settled)}
+                  </span>
+                  <span className={cn("text-right", tone(piece.settled))}>
+                    {signed(piece.settled)}
+                  </span>
+                  <span className="text-right leading-tight">
+                    <span className={cn("block font-medium", tone(piece.now))}>
+                      {signed(piece.now)}
                     </span>
-                    <span className="text-right leading-tight">
-                      <span className={cn("block font-medium", tone(piece.now))}>
-                        {signed(piece.now)}
-                      </span>
-                      <span className="block text-[11px] text-muted-foreground">
-                        {/* The oldest are never quite gone, and "0% left" would say they were. */}
-                        {piece.weight >= 0.01 ? Math.round(piece.weight * 100) : "<1"}% left
-                      </span>
+                    <span className="block text-[11px] text-muted-foreground">
+                      {/* The oldest are never quite gone, and "0% left" would say they were. */}
+                      {piece.weight >= 0.01 ? Math.round(piece.weight * 100) : "<1"}% left
                     </span>
-                    <span className={cn("text-right text-xs", tone1(piece.next))}>
-                      {signed1(piece.next)}
-                    </span>
-                  </div>
-                );
-              })}
+                  </span>
+                  <span className={cn("text-right text-xs", tone1(piece.next))}>
+                    {signed1(piece.next)}
+                  </span>
+                </div>
+              ))}
 
               {rest.length > 0 && (
                 <div className="contents">

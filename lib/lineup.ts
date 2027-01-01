@@ -5,7 +5,7 @@ import { ledger, nightsFor, type Ledger } from "./expected-wins";
 /** The most players a line-up can be asked about at once: a full side. */
 export const LINEUP_MAX = 5;
 
-export interface LineupReport {
+export type LineupReport = {
   /** Every one of them on the same side. */
   together: Ledger;
   /**
@@ -21,7 +21,7 @@ export interface LineupReport {
    * the rest, so a single lucky night cannot top it.
    */
   additions: { playerId: string; ledger: Ledger }[];
-}
+};
 
 /**
  * How a set of players does on the same side, and what each of them brings.
@@ -63,7 +63,7 @@ export function lineupReport(
           .filter((id) => !ids.includes(id))
           .map((playerId) => ({ playerId, ledger: sheet([...ids, playerId]) }))
           .filter((entry) => entry.ledger.played > 0)
-          .sort(
+          .toSorted(
             (a, b) =>
               Number(a.ledger.verdict === "early") - Number(b.ledger.verdict === "early") ||
               b.ledger.above - a.ledger.above ||

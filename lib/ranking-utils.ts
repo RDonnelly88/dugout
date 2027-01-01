@@ -3,12 +3,12 @@
  * a season row, so anything holding a league — a table, a share card — is
  * ranked by these rules rather than growing a second set of its own.
  */
-export interface Rankable {
+export type Rankable = {
   playerId: string;
   points: number;
   played: number;
   wins: number;
-}
+};
 
 /**
  * Calculate golf-style player rankings based on points, games played, and wins
@@ -16,12 +16,12 @@ export interface Rankable {
  * @param players Array of anything carrying a placing’s four numbers
  * @returns Object mapping player IDs to their ranks
  */
-export const calculatePlayerRanks = <T extends Rankable>(players: T[]): Record<string, number> => {
+export const calculatePlayerRanks = (players: Rankable[]): Record<string, number> => {
   // Filter out players with zero matches played
   const activePlayers = players.filter((player) => player.played > 0);
 
   // Sort by points (descending), then games played (descending if points are equal), then wins
-  const sortedPlayers = [...activePlayers].sort((a, b) => {
+  const sortedPlayers = [...activePlayers].toSorted((a, b) => {
     if (b.points !== a.points) {
       return b.points - a.points;
     }
@@ -72,7 +72,7 @@ export const sortPlayersByRank = <T extends Rankable>(players: T[]): T[] => {
   const activePlayers = players.filter((player) => player.played > 0);
 
   // Sort by points, then games played, then wins
-  return [...activePlayers].sort((a, b) => {
+  return [...activePlayers].toSorted((a, b) => {
     if (b.points !== a.points) {
       return b.points - a.points;
     }

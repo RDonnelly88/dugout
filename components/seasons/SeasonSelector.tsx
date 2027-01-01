@@ -9,12 +9,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Season } from "@/types";
+import type { Season } from "@/types";
 
-interface SeasonSelectorProps {
+type SeasonSelectorProps = {
   seasons: Season[];
   currentSeasonId?: string;
-}
+};
 
 const SeasonSelector = ({ seasons, currentSeasonId }: SeasonSelectorProps) => {
   const router = useRouter();
@@ -42,7 +42,7 @@ const SeasonSelector = ({ seasons, currentSeasonId }: SeasonSelectorProps) => {
             className={season.id === currentSeason.id ? "bg-muted" : ""}
           >
             {season.name}
-            {season.isCurrent && <span className="ml-2 h-2 w-2 rounded-full bg-win"></span>}
+            {season.isCurrent && <span className="ml-2 h-2 w-2 rounded-full bg-win" />}
           </DropdownMenuItem>
         ))}
         <DropdownMenuItem onClick={() => router.push("/seasons")}>

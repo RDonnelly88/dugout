@@ -85,7 +85,7 @@ export function readAvatar(image: string | null | undefined): Avatar {
     // default rather than rendering an empty circle.
     // An explicit comparison, not a truthiness test: TypeScript reads
     // `if (fn)` on a function-typed value as a mistaken call.
-    return Icon !== undefined ? { kind: "icon", Icon } : { kind: "none" };
+    return Icon === undefined ? { kind: "none" } : { kind: "icon", Icon };
   }
 
   if (image.startsWith("data:") || image.startsWith("http")) {

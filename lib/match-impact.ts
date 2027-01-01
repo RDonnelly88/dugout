@@ -2,7 +2,7 @@ import type { Match, RecentResult } from "@/types";
 
 import { computeRatings } from "./elo";
 
-interface PlayerImpact {
+type PlayerImpact = {
   playerId: string;
   /** Rating carried into the match, and the one carried out. */
   before: number;
@@ -17,20 +17,20 @@ interface PlayerImpact {
    * than left to be guessed at.
    */
   gamesBefore: number;
-}
+};
 
-export interface SideImpact {
+export type SideImpact = {
   /** Mean rating of the side, going in and coming out. */
   ratingBefore: number;
   ratingAfter: number;
   /** Biggest mover first. */
   players: PlayerImpact[];
-}
+};
 
-export interface MatchImpact {
+export type MatchImpact = {
   A: SideImpact;
   B: SideImpact;
-}
+};
 
 const mean = (xs: number[], fallback = 0) =>
   xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : fallback;
@@ -67,7 +67,7 @@ export function matchImpact(matches: Match[], match: Match): MatchImpact | null 
     const impacts = playerIds
       .map(point)
       .filter((p): p is PlayerImpact => p !== null)
-      .sort((a, b) => Math.abs(b.change) - Math.abs(a.change));
+      .toSorted((a, b) => Math.abs(b.change) - Math.abs(a.change));
 
     return {
       ratingBefore: mean(impacts.map((p) => p.before)),
@@ -85,12 +85,12 @@ export function matchImpact(matches: Match[], match: Match): MatchImpact | null 
   return { A: a, B: b };
 }
 
-export interface SideSwing {
+export type SideSwing = {
   /** Mean rating of the side going into the match, and coming out. */
   before: number;
   after: number;
   change: number;
-}
+};
 
 /**
  * The rating swing for every match at once, keyed by match id.

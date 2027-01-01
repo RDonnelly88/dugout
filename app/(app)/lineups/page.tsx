@@ -70,12 +70,12 @@ function Record({ ledger }: { ledger: Ledger }) {
 }
 
 /** How the page is being read, and the baseline a figure is set against. */
-interface Reading {
+type Reading = {
   measure: Measure;
   values: PointValues;
   /** Points a game a figure is compared with, on the record. */
   baseline: number;
-}
+};
 
 const LEAN_TEXT = { ahead: "text-win", behind: "text-loss", level: "text-foreground" } as const;
 
@@ -382,7 +382,7 @@ function LineupLab() {
 
   const listed = players
     .filter((p) => scope === "all" || isActivePlayer(p) || picked.includes(p.id))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .toSorted((a, b) => a.name.localeCompare(b.name));
   const pickedPlayers = picked.map((id) => byId.get(id)!);
   const nameOf = (id: string) => byId.get(id)?.name ?? "Unknown";
 
@@ -416,7 +416,7 @@ function LineupLab() {
   const nightsTogether: Match[] = useMemo(() => {
     if (!report) return [];
     const ids = new Set(report.together.nights.map((n) => n.matchId));
-    return scoped.filter((m) => ids.has(m.id)).reverse();
+    return scoped.filter((m) => ids.has(m.id)).toReversed();
   }, [report, scoped]);
 
   const range = timeline.kind === "range" ? timeline : { from: undefined, to: undefined };
@@ -543,28 +543,7 @@ function LineupLab() {
         <div className="space-y-6">
           {loadingMatches ? (
             <div className="sheen h-64 rounded-xl" />
-          ) : !report ? (
-            <>
-              <Card>
-                <CardContent className="py-12 text-center sm:py-12">
-                  <Handshake className="mx-auto mb-3 h-8 w-8 text-accent" />
-                  <p className="font-medium">Who plays well together?</p>
-                  <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
-                    Pick two or three of the squad for their record on the same side, or find a pair
-                    on the squad web. Switch to against the odds to allow for who else was on each
-                    side.
-                  </p>
-                  <Link
-                    href="/web"
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-                  >
-                    <Network className="h-4 w-4" />
-                    The squad web
-                  </Link>
-                </CardContent>
-              </Card>
-            </>
-          ) : (
+          ) : report ? (
             <>
               {values && (
                 <div className="flex items-center justify-end">
@@ -702,6 +681,25 @@ function LineupLab() {
                 </Card>
               )}
             </>
+          ) : (
+            <Card>
+              <CardContent className="py-12 text-center sm:py-12">
+                <Handshake className="mx-auto mb-3 h-8 w-8 text-accent" />
+                <p className="font-medium">Who plays well together?</p>
+                <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
+                  Pick two or three of the squad for their record on the same side, or find a pair
+                  on the squad web. Switch to against the odds to allow for who else was on each
+                  side.
+                </p>
+                <Link
+                  href="/web"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                >
+                  <Network className="h-4 w-4" />
+                  The squad web
+                </Link>
+              </CardContent>
+            </Card>
           )}
         </div>
       </div>

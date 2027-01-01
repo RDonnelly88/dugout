@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import { useTeam } from "@/contexts/TeamContext";
 import { useToast } from "@/hooks/use-toast";
 import { addPlayer, updatePlayer, deletePlayer } from "@/lib/db";
-import { Player } from "@/types";
+import { errorMessage } from "@/lib/error-message";
+import type { Player } from "@/types";
 
 export function usePlayerMutation() {
   const queryClient = useQueryClient();
@@ -13,7 +14,7 @@ export function usePlayerMutation() {
   const { currentTeam } = useTeam();
 
   const addPlayerMutation = useMutation({
-    mutationFn: (player: Omit<Player, "id" | "createdAt" | "updatedAt" | "stats" | "image">) => {
+    mutationFn: (player: Pick<Player, "name" | "imageUrl" | "isActive">) => {
       if (!currentTeam) {
         throw new Error("No team selected");
       }
@@ -27,18 +28,18 @@ export function usePlayerMutation() {
       });
     },
     onSuccess: (player) => {
-      queryClient.invalidateQueries({ queryKey: ["players"] });
+      void queryClient.invalidateQueries({ queryKey: ["players"] });
       toast({
         title: "Player added",
         description: "The player has been added successfully.",
       });
       router.push(`/players/${player.id}`);
     },
-    onError: (error: any) => {
+    onError: (error) => {
       console.error("Failed to add player:", error);
       toast({
         title: "Error",
-        description: error.message || "Failed to add the player. Please try again.",
+        description: errorMessage(error, "Failed to add the player. Please try again."),
         variant: "destructive",
       });
     },
@@ -61,9 +62,9 @@ export function usePlayerMutation() {
       return updatePlayer(id, modifiedUpdates);
     },
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["players"] });
+      void queryClient.invalidateQueries({ queryKey: ["players"] });
       if (variables?.id) {
-        queryClient.invalidateQueries({ queryKey: ["player", variables.id] });
+        void queryClient.invalidateQueries({ queryKey: ["player", variables.id] });
       }
       toast({
         title: "Player updated",
@@ -83,7 +84,7 @@ export function usePlayerMutation() {
   const deletePlayerMutation = useMutation({
     mutationFn: (id: string) => deletePlayer(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["players"] });
+      void queryClient.invalidateQueries({ queryKey: ["players"] });
       toast({
         title: "Player deleted",
         description: "The player has been deleted successfully.",

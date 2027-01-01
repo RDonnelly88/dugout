@@ -4,7 +4,7 @@ import { ELO, RECENT_MATCHES } from "./config";
 import { outcomeOf } from "./match-result";
 import { rollResults, type Result } from "./recent-results";
 
-interface RatingPoint {
+type RatingPoint = {
   matchId: string;
   date: string;
   /** Rating after this match. */
@@ -42,9 +42,9 @@ interface RatingPoint {
    * on the same night, and a debutant has none to fade.
    */
   gamesBefore: number;
-}
+};
 
-export interface PlayerRating {
+export type PlayerRating = {
   playerId: string;
   rating: number;
   /** Games played, ever. Below `ELO.settledAfter` the rating is still a rough guess. */
@@ -83,7 +83,7 @@ export interface PlayerRating {
    * through the weeks away, easing back towards the start as their games age.
    */
   absent: { date: string; rating: number }[];
-}
+};
 
 /**
  * How much a game counts towards a rating, by how many matches the squad has
@@ -128,11 +128,11 @@ const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.l
  * `ELO.k` times how far the result beat or fell short of what their side was
  * expected to take, from the ratings as they stood going in.
  */
-interface Contribution {
+type Contribution = {
   /** Which of the squad's matches it was, counting from their first. */
   night: number;
   delta: number;
-}
+};
 
 /**
  * A rating as it stands after `night`: the start, plus every game's
@@ -194,7 +194,7 @@ function replay(matches: Match[]): Map<string, PlayerRating> {
       (m) => outcomeOf(m) !== null && m.teamA.players.length > 0 && m.teamB.players.length > 0,
     )
     // Oldest first: each night is settled on what came before it.
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    .toSorted((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
   // Positions in debut order, so a player keeps one index throughout.
   const index = new Map<string, number>();
@@ -258,8 +258,9 @@ function replay(matches: Match[]): Map<string, PlayerRating> {
     // gives up K × 0.7.
     const delta = ELO.k * (actualA - expectedScore(ratingA, ratingB));
     for (const playerId of sideA) contributions[index.get(playerId)!].push({ night, delta });
-    for (const playerId of sideB)
+    for (const playerId of sideB) {
       contributions[index.get(playerId)!].push({ night, delta: -delta });
+    }
 
     // Where everybody stands after it: tonight's verdict at full weight, and
     // every older game a match further faded, played tonight or not.

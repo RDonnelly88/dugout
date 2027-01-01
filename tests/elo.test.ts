@@ -207,7 +207,7 @@ describe("gameWeight", () => {
 describe("old games fade", () => {
   /** A game against somebody new each time, so no opponent carries anything over. */
   const versus = (player: string, won: boolean, tag: string) =>
-    won ? match([player], [`${tag}`], 1, 0) : match([`${tag}`], [player], 1, 0);
+    won ? match([player], [tag], 1, 0) : match([tag], [player], 1, 0);
 
   /**
    * Four halvings on, a flying start counts a sixteenth of what it did: it

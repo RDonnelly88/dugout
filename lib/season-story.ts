@@ -2,7 +2,7 @@ import type { Match } from "@/types";
 
 import { outcomeOf, type Outcome } from "./match-result";
 
-export interface StoryNight {
+export type StoryNight = {
   matchId: string;
   date: string;
   /** What the night was, in the order it happened. One night can be several. */
@@ -12,7 +12,7 @@ export interface StoryNight {
   score?: [number, number];
   /** What was worth saying about the night; see `matchStory`. */
   story: string[];
-}
+};
 
 /**
  * The nights a season's story is told through, oldest first: how it opened,
@@ -39,7 +39,7 @@ export function seasonNights(
 ): StoryNight[] {
   const played = season
     .filter((m) => outcomeOf(m) !== null)
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    .toSorted((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   if (played.length === 0) return [];
 
   const picked = new Map<string, string[]>();

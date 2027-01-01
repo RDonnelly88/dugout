@@ -45,8 +45,8 @@ export default function DataExport() {
   const stamp = format(new Date(), "yyyy-MM-dd");
   const slug = (currentTeam?.name ?? "dugout")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+    .replaceAll(/[^a-z0-9]+/g, "-")
+    .replaceAll(/^-|-$/g, "");
 
   const exportPlayers = () => {
     const csv = toCsv(players, [

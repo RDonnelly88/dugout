@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { chemistryFor, pick } from "@/lib/chemistry";
-import { XW } from "@/lib/config";
-import { ledger, matchExpectations, type Night } from "@/lib/expected-wins";
+import { chemistryFor } from "@/lib/chemistry";
+import { matchExpectations } from "@/lib/expected-wins";
 import type { Match } from "@/types";
 
 let n = 0;
@@ -76,30 +75,5 @@ describe("chemistryFor", () => {
     expect(result.withPlayers.map((e) => e.playerId)).toEqual(["good", "bad"]);
     expect(find(result.withPlayers, "good").ledger.above).toBeGreaterThan(0);
     expect(find(result.withPlayers, "bad").ledger.above).toBeLessThan(0);
-  });
-});
-
-describe("pick", () => {
-  const night = (actual: number): Night => ({
-    matchId: `p${++n}`,
-    date: "2026-01-01",
-    result: actual === 1 ? "win" : "loss",
-    actual,
-    expected: 0.5,
-  });
-  const games = (count: number, actual: number) =>
-    Array.from({ length: count }, () => night(actual));
-  const entries = [
-    { playerId: "plenty", ledger: ledger(games(XW.minGames + 2, 1)) },
-    { playerId: "some", ledger: ledger(games(XW.minGames, 0)) },
-    { playerId: "barely", ledger: ledger(games(1, 1)) },
-  ];
-
-  it("drops anyone with too few games to say", () => {
-    expect(pick(entries).map((e) => e.playerId)).toEqual(["plenty", "some"]);
-  });
-
-  it("takes the other end of the same eligible list", () => {
-    expect(pick(entries, { worst: true }).map((e) => e.playerId)).toEqual(["some", "plenty"]);
   });
 });
