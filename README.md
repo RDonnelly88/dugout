@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="app/icon.svg" width="112" alt="The Dugout's icon: a turquoise dugout with a bench in it" />
+
 # The Dugout
 
 **A league table for your five-a-side.**
