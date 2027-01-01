@@ -354,21 +354,19 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return { error: "Only admins can invite members" };
       }
 
-      const { data: userData, error: userError } = await supabase
-        .from("profiles")
-        .select("id")
-        .eq("username", email);
+      const { data: targetUserId, error: userError } = await supabase.rpc("person_to_invite", {
+        team_uuid: teamId,
+        email,
+      });
 
       if (userError) {
         console.error("Error finding user by email:", userError);
         return { error: userError };
       }
 
-      if (!userData || userData.length === 0) {
+      if (!targetUserId) {
         return { error: "User not found with this email" };
       }
-
-      const targetUserId = userData[0].id;
 
       const { data: existingMember, error: memberCheckError } = await supabase
         .from("team_members")

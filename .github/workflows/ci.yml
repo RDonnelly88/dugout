@@ -79,6 +79,9 @@ jobs:
       - name: Seed it
         run: npm run seed:local
 
+      - name: Who can see and change what
+        run: npm run test:rls
+
       - name: Build
         run: npm run build
 
