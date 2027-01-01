@@ -408,20 +408,18 @@ export type Database = {
       }
       is_demo_team: { Args: { check_team_id: string }; Returns: boolean }
       is_team_admin: { Args: { team_uuid: string }; Returns: boolean }
-      is_team_admin_no_recursion: {
-        Args: { team_uuid: string; user_uuid: string }
-        Returns: boolean
-      }
       is_team_member: { Args: { team_uuid: string }; Returns: boolean }
-      is_team_member_no_recursion: {
-        Args: { team_uuid: string; user_uuid: string }
-        Returns: boolean
-      }
       join_team: { Args: { team_id_param: string }; Returns: Json }
       match_outcome: {
         Args: { outcome: string; team_a: Json; team_b: Json }
         Returns: string
       }
+      owns_team: { Args: { team_uuid: string }; Returns: boolean }
+      person_to_invite: {
+        Args: { email: string; team_uuid: string }
+        Returns: string
+      }
+      shares_a_team_with: { Args: { person: string }; Returns: boolean }
     }
     Enums: {
       team_role: "admin" | "viewer"

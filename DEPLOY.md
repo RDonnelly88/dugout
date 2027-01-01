@@ -128,8 +128,11 @@ supabase db push
 npm run types:db          # regenerate the generated types
 ```
 
-`db push` is blocked until the hosted project's migration history is reconciled
-with the repo — see the note in [SETUP.md](SETUP.md#migration-history).
+If `db push` says the hosted project's history doesn't match, see the note in
+[SETUP.md](SETUP.md#migration-history).
+
+After one that changes who can see or do something, `npm run test:rls` tries it
+all against the local database.
 
 A new table needs both a `GRANT` and an RLS policy. They are independent gates:
 a policy on its own grants nothing, and every query fails with `permission
