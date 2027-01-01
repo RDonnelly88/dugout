@@ -3,13 +3,13 @@
 **This project is deployed.** What follows is how to operate it, then how it was
 provisioned in case it ever needs recreating.
 
-|                      |                                                                      |
-| -------------------- | -------------------------------------------------------------------- |
-| **App**              | https://the-dugout-fives.vercel.app                                  |
-| **Repo**             | `RDonnelly88/dugout`                                                 |
-| **Vercel project**   | `dugout`, team _Ross' projects_, functions pinned to `lhr1`, Node 24 |
-| **Supabase project** | `5s Tracker`, ref `zeuepyucpafcjibsofec`, region `eu-west-2`         |
-| **Auth**             | password, email magic link, passkeys                                 |
+|                      |                                                              |
+| -------------------- | ------------------------------------------------------------ |
+| **App**              | https://the-dugout-fives.vercel.app                          |
+| **Repo**             | `RDonnelly88/dugout`                                         |
+| **Vercel project**   | `dugout`, team _Ross' projects_, functions pinned to `lhr1`  |
+| **Supabase project** | `5s Tracker`, ref `zeuepyucpafcjibsofec`, region `eu-west-2` |
+| **Auth**             | password, email magic link, passkeys                         |
 
 [Vercel dashboard](https://vercel.com/ross-projects-062c1bee/dugout) ·
 [Supabase dashboard](https://supabase.com/dashboard/project/zeuepyucpafcjibsofec)
@@ -62,19 +62,7 @@ against the real project rather than the placeholders in
 a secret would be redacted in the build log while still appearing in the
 bundle.
 
-### 3. Auth redirect URLs
-
-Supabase → Authentication → URL Configuration:
-
-| Field         | Value                                                                       |
-| ------------- | --------------------------------------------------------------------------- |
-| Site URL      | the production URL                                                          |
-| Redirect URLs | the production URL, plus `https://*-<your-team>.vercel.app/**` for previews |
-
-Without the wildcard, sign-in on a preview deployment bounces back to
-localhost.
-
-### 4. Authentication
+### 3. Authentication
 
 Supabase → Authentication → URL Configuration:
 
