@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { mover, tableCard } from "@/lib/table-card";
+
 import type { LeagueRow } from "@/lib/season-positions";
+import { mover, tableCard } from "@/lib/table-card";
 import type { Match } from "@/types";
 
 let counter = 0;
@@ -75,7 +76,12 @@ describe("tableCard", () => {
       played,
       nameOf,
       league: {
-        before: [row("ann", 3, 1, 1), row("cat", 3, 1, 1), row("bob", 0, 1, 0), row("dan", 0, 1, 0)],
+        before: [
+          row("ann", 3, 1, 1),
+          row("cat", 3, 1, 1),
+          row("bob", 0, 1, 0),
+          row("dan", 0, 1, 0),
+        ],
         after: [row("ann", 3, 2, 1), row("cat", 3, 1, 1), row("bob", 3, 2, 1), row("dan", 0, 1, 0)],
       },
       seasonName: "Autumn 2026",

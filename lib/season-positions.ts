@@ -1,6 +1,7 @@
+import type { Match } from "@/types";
+
 import { outcomeOf, resultFor } from "./match-result";
 import { calculatePlayerRanks, type Rankable } from "./ranking-utils";
-import type { Match } from "@/types";
 
 /**
  * Where everybody stood in a season's table after each of its matches.
@@ -81,18 +82,13 @@ export interface LeagueRow extends Rankable {
 
 /** The played matches, oldest first. */
 function inOrder(matches: Match[]): Match[] {
-  return (
-    matches
-      .filter((m) => outcomeOf(m) !== null)
-      // Stable on equal dates, so two games on one night keep the order they
-      // were entered in rather than shuffling between renders.
-      .map((m, i) => ({ m, i }))
-      .sort(
-        (a, b) =>
-          new Date(a.m.date).getTime() - new Date(b.m.date).getTime() || a.i - b.i
-      )
-      .map(({ m }) => m)
-  );
+  return matches
+    .filter((m) => outcomeOf(m) !== null)
+    // Stable on equal dates, so two games on one night keep the order they
+    // were entered in rather than shuffling between renders.
+    .map((m, i) => ({ m, i }))
+    .sort((a, b) => new Date(a.m.date).getTime() - new Date(b.m.date).getTime() || a.i - b.i)
+    .map(({ m }) => m);
 }
 
 /** Adds one match to the table. */
@@ -124,10 +120,7 @@ export function seasonTable(matches: Match[], values: PointValues): LeagueRow[] 
   return [...tally.values()];
 }
 
-export function seasonPositions(
-  matches: Match[],
-  values: PointValues
-): SeasonPositions {
+export function seasonPositions(matches: Match[], values: PointValues): SeasonPositions {
   const played = inOrder(matches);
   const tally = new Map<string, LeagueRow>();
   const positions = new Map<string, (number | null)[]>();

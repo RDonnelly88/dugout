@@ -1,8 +1,9 @@
 "use client";
 
 import { LogOut } from "lucide-react";
-import { useAuth } from "@/contexts/AuthContext";
+
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function SignOutButton() {
   const { signOut } = useAuth();

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+
 import { C, Moved, signed, swingTint, type ImageFont } from "./share-card-image";
 import type { TableCard, TableCardRow } from "./table-card";
 
@@ -37,10 +38,24 @@ function Table({
   rows: TableCardRow[];
   width: number;
 }) {
-  const label = { display: "flex", justifyContent: "flex-end", color: C.muted, fontSize: 16 } as const;
+  const label = {
+    display: "flex",
+    justifyContent: "flex-end",
+    color: C.muted,
+    fontSize: 16,
+  } as const;
   return (
     <div style={{ display: "flex", flexDirection: "column", width }}>
-      <div style={{ display: "flex", alignItems: "baseline", height: 34, fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "baseline",
+          height: 34,
+          fontSize: 20,
+          fontWeight: 700,
+          letterSpacing: 2,
+        }}
+      >
         <div
           style={{
             display: "flex",
@@ -89,7 +104,15 @@ function Table({
           >
             {row.name}
           </div>
-          <div style={{ display: "flex", justifyContent: "flex-end", width: 64, fontWeight: 700, color: C.text }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "flex-end",
+              width: 64,
+              fontWeight: 700,
+              color: C.text,
+            }}
+          >
             {row.figure}
           </div>
           <div
@@ -117,91 +140,121 @@ export function tableCardImage(card: TableCard, fonts: ImageFont[]): ImageRespon
   const height = PAD * 2 + H.header + H.title + H.movers(card.movers.length) + H.table(rows);
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
+        height: "100%",
+        padding: PAD,
+        background: C.bg,
+        backgroundImage: `radial-gradient(800px 420px at 50% 8%, ${C.surface} 0%, ${C.bg} 70%)`,
+        fontFamily: "Archivo",
+        color: C.text,
+      }}
+    >
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          width: "100%",
-          height: "100%",
-          padding: PAD,
-          background: C.bg,
-          backgroundImage: `radial-gradient(800px 420px at 50% 8%, ${C.surface} 0%, ${C.bg} 70%)`,
-          fontFamily: "Archivo",
-          color: C.text,
+          justifyContent: "space-between",
+          alignItems: "center",
+          height: H.header,
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: H.header }}>
-          <div style={{ display: "flex", color: C.muted, fontSize: 26 }}>
-            {card.date}
-            {card.location ? `  ·  ${card.location}` : ""}
-          </div>
-          <div style={{ display: "flex", fontSize: 24, fontWeight: 700, letterSpacing: 3, color: C.accent }}>
-            THE DUGOUT
-          </div>
+        <div style={{ display: "flex", color: C.muted, fontSize: 26 }}>
+          {card.date}
+          {card.location ? `  ·  ${card.location}` : ""}
         </div>
-
-        <div style={{ display: "flex", alignItems: "flex-end", height: 72, marginTop: 24, fontSize: 60, fontWeight: 700 }}>
-          Where everybody stands
-        </div>
-
-        {card.movers.length > 0 && (
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              marginTop: 28,
-              padding: "20px 28px",
-              borderRadius: 20,
-              background: C.surface,
-              border: `2px solid ${C.border}`,
-            }}
-          >
-            {card.movers.map((line, index) => (
-              <div
-                key={line}
-                style={{ display: "flex", alignItems: "center", height: 40, marginTop: index === 0 ? 0 : 6, fontSize: 28 }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    width: 10,
-                    height: 10,
-                    marginRight: 18,
-                    borderRadius: 5,
-                    background: C.accent,
-                    flexShrink: 0,
-                  }}
-                />
-                <div
-                  style={{
-                    display: "flex",
-                    flex: 1,
-                    minWidth: 0,
-                    overflow: "hidden",
-                    whiteSpace: "nowrap",
-                    textOverflow: "ellipsis",
-                  }}
-                >
-                  {line}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
         <div
           style={{
             display: "flex",
-            justifyContent: "space-between",
-            marginTop: 32,
+            fontSize: 24,
+            fontWeight: 700,
+            letterSpacing: 3,
+            color: C.accent,
           }}
         >
-          <Table title="Ratings" unit="rating" rows={card.ratings} width={width} />
-          {two && <Table title={card.league!.title} unit="pts" rows={card.league!.rows} width={width} />}
+          THE DUGOUT
         </div>
       </div>
-    ),
-    { width: WIDTH, height, fonts }
+
+      <div
+        style={{
+          display: "flex",
+          alignItems: "flex-end",
+          height: 72,
+          marginTop: 24,
+          fontSize: 60,
+          fontWeight: 700,
+        }}
+      >
+        Where everybody stands
+      </div>
+
+      {card.movers.length > 0 && (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            marginTop: 28,
+            padding: "20px 28px",
+            borderRadius: 20,
+            background: C.surface,
+            border: `2px solid ${C.border}`,
+          }}
+        >
+          {card.movers.map((line, index) => (
+            <div
+              key={line}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                height: 40,
+                marginTop: index === 0 ? 0 : 6,
+                fontSize: 28,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  width: 10,
+                  height: 10,
+                  marginRight: 18,
+                  borderRadius: 5,
+                  background: C.accent,
+                  flexShrink: 0,
+                }}
+              />
+              <div
+                style={{
+                  display: "flex",
+                  flex: 1,
+                  minWidth: 0,
+                  overflow: "hidden",
+                  whiteSpace: "nowrap",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {line}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          marginTop: 32,
+        }}
+      >
+        <Table title="Ratings" unit="rating" rows={card.ratings} width={width} />
+        {two && (
+          <Table title={card.league!.title} unit="pts" rows={card.league!.rows} width={width} />
+        )}
+      </div>
+    </div>,
+    { width: WIDTH, height, fonts },
   );
 }

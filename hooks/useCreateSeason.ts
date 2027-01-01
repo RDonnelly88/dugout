@@ -1,11 +1,9 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
-
-
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { addSeason } from "@/lib/db";
-import { useToast } from "@/hooks/use-toast";
 import { useTeam } from "@/contexts/TeamContext";
+import { useToast } from "@/hooks/use-toast";
+import { addSeason } from "@/lib/db";
 
 export const useCreateSeason = () => {
   const router = useRouter();
@@ -16,18 +14,17 @@ export const useCreateSeason = () => {
   const createSeasonMutation = useMutation({
     mutationFn: (seasonData: any) => addSeason(seasonData),
     onSuccess: (data) => {
-      
       // Force invalidate all team-specific queries to ensure data is refreshed
       if (currentTeam) {
-        queryClient.invalidateQueries({ queryKey: ['seasons'] });
-        queryClient.invalidateQueries({ queryKey: ['currentSeason'] });
+        queryClient.invalidateQueries({ queryKey: ["seasons"] });
+        queryClient.invalidateQueries({ queryKey: ["currentSeason"] });
       }
-      
+
       toast({
         title: "Season created",
-        description: "The season has been created successfully."
+        description: "The season has been created successfully.",
       });
-      
+
       // Navigate to the newly created season
       router.push(`/seasons/${data.id}`);
     },
@@ -36,9 +33,9 @@ export const useCreateSeason = () => {
       toast({
         title: "Error",
         description: "Failed to create the season. Please try again.",
-        variant: "destructive"
+        variant: "destructive",
       });
-    }
+    },
   });
 
   const handleSubmit = (values: any) => {
@@ -46,23 +43,22 @@ export const useCreateSeason = () => {
       toast({
         title: "No team selected",
         description: "You must select a team before creating a season.",
-        variant: "destructive"
+        variant: "destructive",
       });
       return;
     }
-    
-    
+
     createSeasonMutation.mutate({
       name: values.name,
       startDate: values.startDate.toISOString(),
       endDate: values.endDate ? values.endDate.toISOString() : null,
       isCurrent: values.isCurrent,
-      teamId: currentTeam.id
+      teamId: currentTeam.id,
     });
   };
 
   return {
     createSeasonMutation,
-    handleSubmit
+    handleSubmit,
   };
 };

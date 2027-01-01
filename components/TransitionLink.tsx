@@ -1,9 +1,9 @@
 "use client";
 
+import { useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
-import { useReducedMotion } from "motion/react";
 
 /**
  * A link that crosses the browser's view transition, where there is one.
@@ -77,9 +77,7 @@ export default function TransitionLink({
 
     event.preventDefault();
 
-    const avatar = shareAvatar
-      ? anchor.current?.querySelector<HTMLElement>("[data-avatar]")
-      : null;
+    const avatar = shareAvatar ? anchor.current?.querySelector<HTMLElement>("[data-avatar]") : null;
     if (avatar) avatar.style.viewTransitionName = AVATAR_TRANSITION;
 
     const transition = document.startViewTransition(
@@ -94,7 +92,7 @@ export default function TransitionLink({
           };
           setNavigating(true);
           startTransition(() => router.push(href));
-        })
+        }),
     );
 
     // Whether it played, was skipped or was interrupted, the name has to come

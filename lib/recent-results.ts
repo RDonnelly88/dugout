@@ -1,5 +1,6 @@
-import { RESULTS_SHOWN } from "./config";
 import type { Match, RecentResult } from "@/types";
+
+import { RESULTS_SHOWN } from "./config";
 import { outcomeOf, resultFor } from "./match-result";
 
 export type Result = "win" | "draw" | "loss";
@@ -24,7 +25,7 @@ export interface RecentResults {
 export const rollResults = (
   previous: ResultRun,
   result: RecentResult,
-  windowSize: number = RESULTS_SHOWN
+  windowSize: number = RESULTS_SHOWN,
 ): RecentResult[] => [result, ...previous].slice(0, windowSize);
 
 /**
@@ -48,7 +49,7 @@ export const rollResults = (
 export function recentResults(
   matches: Match[],
   windowSize: number = RESULTS_SHOWN,
-  within?: (match: Match) => boolean
+  within?: (match: Match) => boolean,
 ): Map<string, RecentResults> {
   const played = matches
     .filter((m) => outcomeOf(m) !== null)
@@ -73,10 +74,7 @@ export function recentResults(
   // played in any of it has no recent run to show, rather than a stale one
   // carried forward from March.
   const appeared = new Set(
-    (within ? scope : window).flatMap((match) => [
-      ...match.teamA.players,
-      ...match.teamB.players,
-    ])
+    (within ? scope : window).flatMap((match) => [...match.teamA.players, ...match.teamB.players]),
   );
 
   const byPlayer = new Map<string, RecentResults>();

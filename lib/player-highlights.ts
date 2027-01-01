@@ -1,9 +1,10 @@
+import type { Match } from "@/types";
+
 import { chemistryFor, type ChemistryEntry } from "./chemistry";
-import { enoughGames, pointsPerGame } from "./measure";
 import type { Ledger, Night } from "./expected-wins";
 import { outcomeOf, resultFor, sideOf } from "./match-result";
+import { enoughGames, pointsPerGame } from "./measure";
 import type { PointValues } from "./season-positions";
-import type { Match } from "@/types";
 
 /**
  * The parts of a player's story that hold for any stretch of games — a season
@@ -61,7 +62,7 @@ export function highlightsFor(
   stretch: Match[],
   odds: Map<string, number>,
   playerId: string,
-  values: PointValues | null
+  values: PointValues | null,
 ): Highlights | null {
   const theirs = stretch.filter((m) => outcomeOf(m) !== null && sideOf(m, playerId) !== null);
   if (theirs.length === 0) return null;
@@ -72,7 +73,10 @@ export function highlightsFor(
   // Only a win they were not favourites for is an upset.
   const upset = record.nights
     .filter((night) => night.result === "win" && night.expected < 0.5)
-    .reduce<Night | null>((best, night) => (!best || night.expected < best.expected ? night : best), null);
+    .reduce<Night | null>(
+      (best, night) => (!best || night.expected < best.expected ? night : best),
+      null,
+    );
 
   const together = new Map<string, { played: number; wins: number }>();
   for (const match of theirs) {

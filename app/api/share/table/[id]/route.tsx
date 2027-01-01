@@ -1,10 +1,10 @@
-import { supabaseServer } from "@/lib/supabase-server";
-import { mapSupabaseMatchToMatch } from "@/lib/supabase-utils";
-import { cardFonts } from "@/lib/share-card-image";
-import { tableCard } from "@/lib/table-card";
-import { tableCardImage } from "@/lib/table-card-image";
 import { nightContext } from "@/lib/match-story";
 import { pointValues } from "@/lib/season-positions";
+import { cardFonts } from "@/lib/share-card-image";
+import { supabaseServer } from "@/lib/supabase-server";
+import { mapSupabaseMatchToMatch } from "@/lib/supabase-utils";
+import { tableCard } from "@/lib/table-card";
+import { tableCardImage } from "@/lib/table-card-image";
 
 /**
  * The tables as they stood after a match, as a PNG for sending to the group.
@@ -17,10 +17,7 @@ import { pointValues } from "@/lib/season-positions";
 
 export const runtime = "nodejs";
 
-export async function GET(
-  _request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const supabase = await supabaseServer();
 
@@ -51,13 +48,19 @@ export async function GET(
   }));
   // Everything to the final whistle of this match and nothing later, so a
   // card for a night in March shows March's tables.
-  const night = nightContext(match, (history ?? []).map(mapSupabaseMatchToMatch), pointValues(view));
+  const night = nightContext(
+    match,
+    (history ?? []).map(mapSupabaseMatchToMatch),
+    pointValues(view),
+  );
 
   const card = tableCard({
     match,
     played: night.played,
     nameOf: (playerId) => names.get(playerId),
-    active: new Set((squad ?? []).filter((player) => player.is_active !== false).map((player) => player.id)),
+    active: new Set(
+      (squad ?? []).filter((player) => player.is_active !== false).map((player) => player.id),
+    ),
     league: night.table,
     seasonName: table?.[0]?.season_name ?? undefined,
   });

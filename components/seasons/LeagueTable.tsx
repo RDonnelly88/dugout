@@ -1,9 +1,9 @@
 "use client";
 
-import TransitionLink from "@/components/TransitionLink";
 import PlayerAvatar from "@/components/players/PlayerAvatar";
 import PlayerSeasonStars from "@/components/players/PlayerSeasonStars";
 import ResultStrip from "@/components/players/ResultStrip";
+import TransitionLink from "@/components/TransitionLink";
 import { useRecentResults } from "@/hooks/useRecentResults";
 import { MEDAL } from "@/lib/podium";
 import { calculatePlayerRanks, sortPlayersByRank } from "@/lib/ranking-utils";
@@ -42,28 +42,48 @@ export default function LeagueTable({
     return <p className="py-8 text-center text-sm text-muted-foreground">Nobody has played yet.</p>;
   }
 
-  const head = "px-1 pb-2 text-right text-[11px] font-semibold uppercase tracking-wide text-muted-foreground";
+  const head =
+    "px-1 pb-2 text-right text-[11px] font-semibold uppercase tracking-wide text-muted-foreground";
   return (
     <table className="w-full border-separate border-spacing-0 text-sm">
       <thead>
         <tr>
           <th className={cn(head, "w-7 text-left")}>#</th>
           <th className={cn(head, "text-left")}>Player</th>
-          <th className={cn(head, "w-7")} title="Played">P</th>
-          <th className={cn(head, "w-7")} title="Won">W</th>
-          <th className={cn(head, "w-7")} title="Drawn">D</th>
-          <th className={cn(head, "w-7")} title="Lost">L</th>
-          <th className={cn(head, "w-10 pr-0")} title="Points">Pts</th>
+          <th className={cn(head, "w-7")} title="Played">
+            P
+          </th>
+          <th className={cn(head, "w-7")} title="Won">
+            W
+          </th>
+          <th className={cn(head, "w-7")} title="Drawn">
+            D
+          </th>
+          <th className={cn(head, "w-7")} title="Lost">
+            L
+          </th>
+          <th className={cn(head, "w-10 pr-0")} title="Points">
+            Pts
+          </th>
         </tr>
       </thead>
       <tbody>
         {shown.map((row) => {
           const rank = ranks[row.playerId];
           const lit = row.playerId === highlight;
-          const cell = cn("border-t border-border px-1 py-2.5 text-right tabular", lit && "bg-accent/10");
+          const cell = cn(
+            "tabular border-t border-border px-1 py-2.5 text-right",
+            lit && "bg-accent/10",
+          );
           return (
             <tr key={row.playerId}>
-              <td className={cn(cell, "text-left font-semibold", rank <= 3 ? MEDAL[rank - 1].text : "text-muted-foreground")}>
+              <td
+                className={cn(
+                  cell,
+                  "text-left font-semibold",
+                  rank <= 3 ? MEDAL[rank - 1].text : "text-muted-foreground",
+                )}
+              >
                 {rank}
               </td>
               <td className={cn(cell, "text-left")}>
@@ -74,9 +94,14 @@ export default function LeagueTable({
                 >
                   {/* A face where there is room for one; on a phone the name
                       needs the width more. */}
-                  <PlayerAvatar name={row.playerName} image={row.playerImage} size="xs" className="hidden sm:inline-flex" />
+                  <PlayerAvatar
+                    name={row.playerName}
+                    image={row.playerImage}
+                    size="xs"
+                    className="hidden sm:inline-flex"
+                  />
                   <span className="min-w-0">
-                    <span className="flex flex-wrap items-center gap-x-1.5 font-medium leading-tight">
+                    <span className="flex flex-wrap items-center gap-x-1.5 leading-tight font-medium">
                       {row.playerName}
                       <PlayerSeasonStars playerId={row.playerId} size="sm" />
                     </span>

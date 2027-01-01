@@ -1,10 +1,8 @@
 "use client";
 
 import { Users, UserCheck } from "lucide-react";
-import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@/components/ui/segmented-control";
+
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control";
 import type { Player } from "@/types";
 
 export type ActiveScope = "active" | "all";
@@ -19,7 +17,7 @@ export const isActivePlayer = (player: Pick<Player, "isActive">): boolean =>
 
 export const scopeTo = <T extends Pick<Player, "isActive">>(
   players: T[],
-  scope: ActiveScope
+  scope: ActiveScope,
 ): T[] => (scope === "active" ? players.filter(isActivePlayer) : players);
 
 const OPTIONS: { value: ActiveScope; label: string; Icon: typeof Users }[] = [

@@ -1,29 +1,21 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getPlayers } from "@/lib/db";
+import { useMemo, useState } from "react";
+
+import PageHeader from "@/components/PageHeader";
+import ActiveFilter, { isActivePlayer, type ActiveScope } from "@/components/players/ActiveFilter";
+import ChartPlayerPicker, { MAX_LINES } from "@/components/ratings/ChartPlayerPicker";
+import RatingHistoryChart from "@/components/ratings/RatingHistoryChart";
+import RatingLeaderboard from "@/components/ratings/RatingLeaderboard";
+import RatingsGuide from "@/components/ratings/RatingsGuide";
+import StatsNav from "@/components/StatsNav";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import BeatingTheOdds from "@/components/xw/BeatingTheOdds";
 import { useTeam } from "@/contexts/TeamContext";
 import { usePlayerRatings } from "@/hooks/usePlayerRatings";
-import RatingLeaderboard from "@/components/ratings/RatingLeaderboard";
-import RatingHistoryChart from "@/components/ratings/RatingHistoryChart";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { ELO } from "@/lib/config";
-import ActiveFilter, {
-  isActivePlayer,
-  type ActiveScope,
-} from "@/components/players/ActiveFilter";
-import PageHeader from "@/components/PageHeader";
-import StatsNav from "@/components/StatsNav";
-import RatingsGuide from "@/components/ratings/RatingsGuide";
-import ChartPlayerPicker, { MAX_LINES } from "@/components/ratings/ChartPlayerPicker";
-import BeatingTheOdds from "@/components/xw/BeatingTheOdds";
+import { getPlayers } from "@/lib/db";
 
 export default function RatingsPage() {
   const { currentTeam } = useTeam();
@@ -48,12 +40,12 @@ export default function RatingsPage() {
             const player = byId.get(rating.playerId);
             return player ? isActivePlayer(player) : true;
           }),
-    [ranked, scope, byId]
+    [ranked, scope, byId],
   );
 
   const squad = useMemo(
     () => players.filter((p) => scope === "all" || isActivePlayer(p)),
-    [players, scope]
+    [players, scope],
   );
 
   // The top of the table is a reasonable opening guess and rarely the
@@ -62,8 +54,7 @@ export default function RatingsPage() {
   // an empty list picked before there was anybody to pick.
   const [chartedIds, setChartedIds] = useState<string[] | null>(null);
   const charted = useMemo(() => {
-    const ids =
-      chartedIds ?? shown.slice(0, MAX_LINES).map((rating) => rating.playerId);
+    const ids = chartedIds ?? shown.slice(0, MAX_LINES).map((rating) => rating.playerId);
     return ids.flatMap((playerId) => {
       const player = byId.get(playerId);
       const rating = all.find((entry) => entry.playerId === playerId);
@@ -81,10 +72,9 @@ export default function RatingsPage() {
         actions={<RatingsGuide players={players} />}
         subtitle={
           <>
-            Who the results say is strongest right now. Every game is settled
-            on the night and fades as the squad plays on, halving every{" "}
-            {ELO.halfLife} matches, so the latest count most. Everybody starts
-            on {ELO.start}.
+            Who the results say is strongest right now. Every game is settled on the night and fades
+            as the squad plays on, halving every {ELO.halfLife} matches, so the latest count most.
+            Everybody starts on {ELO.start}.
           </>
         }
       />

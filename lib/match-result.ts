@@ -35,10 +35,7 @@ export function sideOf(match: Match, playerId: string): "a" | "b" | null {
 }
 
 /** How the match went for one player, or null if they were not in it. */
-export function resultFor(
-  match: Match,
-  playerId: string
-): "win" | "draw" | "loss" | null {
+export function resultFor(match: Match, playerId: string): "win" | "draw" | "loss" | null {
   const outcome = outcomeOf(match);
   const side = sideOf(match, playerId);
   if (!outcome || !side) return null;
@@ -60,7 +57,7 @@ export function resultFor(
 export function resolveOutcome(
   scoreA: number | undefined,
   scoreB: number | undefined,
-  said: Outcome | null
+  said: Outcome | null,
 ): Outcome | null {
   if (typeof scoreA !== "number" || typeof scoreB !== "number") return said;
   return scoreA > scoreB ? "a" : scoreA < scoreB ? "b" : "draw";

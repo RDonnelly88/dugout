@@ -1,14 +1,16 @@
-import React, { useMemo, useState } from "react";
 import { format, parseISO } from "date-fns";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import React, { useMemo, useState } from "react";
+
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useSeasonPositions } from "@/hooks/useSeasonPositions";
 import { useChartTheme } from "@/lib/useChartTheme";
-import ChartLoadingState from "./ChartLoadingState";
+
 import ChartEmptyState from "./ChartEmptyState";
-import PositionLineChart, { type ChartLine } from "./PositionLineChart";
+import ChartLoadingState from "./ChartLoadingState";
 import PlayerLegend from "./PlayerLegend";
+import PositionLineChart, { type ChartLine } from "./PositionLineChart";
 
 /** How many lines to draw before asking: more than this is a tangle. */
 const SHOWN = 5;
@@ -43,7 +45,7 @@ const SeasonPositionChart: React.FC<SeasonPositionChartProps> = ({ seasonId, sea
         colour: theme.series[i % theme.series.length],
         dashed: i >= theme.series.length,
       })),
-    [lines, theme]
+    [lines, theme],
   );
   const shown = showAll ? all : all.slice(0, SHOWN);
 
@@ -54,7 +56,7 @@ const SeasonPositionChart: React.FC<SeasonPositionChartProps> = ({ seasonId, sea
         date: format(day(match.date), "d MMM"),
         ...Object.fromEntries(lines.map((line) => [line.playerId, line.positions[i]])),
       })),
-    [matches, lines]
+    [matches, lines],
   );
 
   if (isLoading) return <ChartLoadingState seasonName={seasonName} />;

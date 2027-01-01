@@ -1,17 +1,11 @@
-
-import { 
-  getSeasons, 
-  getSeason, 
-  getCurrentSeason, 
-  getSeasonPlayerStats, 
-  getSeasonChampions
-} from "./season/season-retrieval";
-
+import { addSeason, updateSeason, deleteSeason } from "./season/season-management";
 import {
-  addSeason,
-  updateSeason,
-  deleteSeason
-} from "./season/season-management";
+  getSeasons,
+  getSeason,
+  getCurrentSeason,
+  getSeasonPlayerStats,
+  getSeasonChampions,
+} from "./season/season-retrieval";
 
 export {
   getSeasons,
@@ -21,5 +15,5 @@ export {
   getSeasonChampions,
   addSeason,
   updateSeason,
-  deleteSeason
+  deleteSeason,
 };

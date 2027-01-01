@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import {
   assign,
   dragged,
@@ -30,13 +31,7 @@ describe("emptyBoard", () => {
   it("starts with everybody waiting and nobody placed", () => {
     const board = emptyBoard(squad);
 
-    expect(names(occupants(board, "bench", squad))).toEqual([
-      "a",
-      "b",
-      "c",
-      "d",
-      "e",
-    ]);
+    expect(names(occupants(board, "bench", squad))).toEqual(["a", "b", "c", "d", "e"]);
     expect(occupants(board, "A", squad)).toEqual([]);
     expect(occupants(board, "B", squad)).toEqual([]);
   });
@@ -51,11 +46,7 @@ describe("emptyBoard", () => {
 });
 
 describe("assign", () => {
-  const board = assign(
-    assign(emptyBoard(squad), ["a", "b"], "A"),
-    ["c", "d"],
-    "B"
-  );
+  const board = assign(assign(emptyBoard(squad), ["a", "b"], "A"), ["c", "d"], "B");
 
   it("moves a whole group in one go", () => {
     const moved = assign(board, ["a", "b"], "B");
@@ -91,11 +82,7 @@ describe("swapSides", () => {
   it("leaves the bench alone", () => {
     const board = assign(assign(emptyBoard(squad), ["a"], "A"), ["b"], "B");
 
-    expect(names(occupants(swapSides(board), "bench", squad))).toEqual([
-      "c",
-      "d",
-      "e",
-    ]);
+    expect(names(occupants(swapSides(board), "bench", squad))).toEqual(["c", "d", "e"]);
   });
 });
 

@@ -1,13 +1,14 @@
 "use client";
 
-import TransitionLink from "@/components/TransitionLink";
-import { motion, useReducedMotion } from "motion/react";
 import { ChevronDown, ChevronUp, Hourglass, Minus } from "lucide-react";
-import PlayerAvatar from "@/components/players/PlayerAvatar";
+import { motion, useReducedMotion } from "motion/react";
+
 import Counter from "@/components/Counter";
-import { displayRating, type PlayerRating } from "@/lib/elo";
-import { ELO, RECENT_MATCHES } from "@/lib/config";
+import PlayerAvatar from "@/components/players/PlayerAvatar";
 import { awayExplanation } from "@/components/ratings/away";
+import TransitionLink from "@/components/TransitionLink";
+import { ELO, RECENT_MATCHES } from "@/lib/config";
+import { displayRating, type PlayerRating } from "@/lib/elo";
 import type { Player } from "@/types";
 
 function Delta({ change }: { change: number }) {
@@ -21,9 +22,7 @@ function Delta({ change }: { change: number }) {
   }
   const up = rounded > 0;
   return (
-    <span
-      className={`inline-flex items-center gap-0.5 tabular ${up ? "text-win" : "text-loss"}`}
-    >
+    <span className={`tabular inline-flex items-center gap-0.5 ${up ? "text-win" : "text-loss"}`}>
       {up ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
       {Math.abs(rounded)}
     </span>
@@ -78,7 +77,7 @@ export default function RatingLeaderboard({
           <li key={rating.playerId}>
             <TransitionLink
               href={`/players/${rating.playerId}`}
-              className={`focus-ring relative flex items-center gap-2 overflow-hidden rounded-lg border bg-surface px-2.5 py-2.5 transition-colors sm:gap-3 sm:px-3 hover:border-border-strong ${
+              className={`focus-ring relative flex items-center gap-2 overflow-hidden rounded-lg border bg-surface px-2.5 py-2.5 transition-colors hover:border-border-strong sm:gap-3 sm:px-3 ${
                 // The top of the ladder lit like a leader's board.
                 index === 0 ? "border-accent/50 glow-accent" : "border-border"
               }`}
@@ -99,13 +98,18 @@ export default function RatingLeaderboard({
                 }
               />
 
-              <span className="relative w-6 shrink-0 text-center text-sm font-semibold tabular text-muted-foreground">
+              <span className="tabular relative w-6 shrink-0 text-center text-sm font-semibold text-muted-foreground">
                 {index + 1}
               </span>
-              <PlayerAvatar name={player.name} image={player.image} size="sm" className="relative" />
+              <PlayerAvatar
+                name={player.name}
+                image={player.image}
+                size="sm"
+                className="relative"
+              />
               {/* Wrapping rather than cut short: a surname is what tells
                   the two Davies apart. */}
-              <span className="relative min-w-0 flex-1 font-medium leading-tight">
+              <span className="relative min-w-0 flex-1 leading-tight font-medium">
                 {player.name}
               </span>
               <span className="relative hidden text-xs text-muted-foreground sm:block">
@@ -127,7 +131,7 @@ export default function RatingLeaderboard({
               {/* Said in words, not just an icon and a number. */}
               {rating.missed >= ELO.awayAfter && (
                 <span
-                  className="relative hidden items-center gap-1 whitespace-nowrap text-xs text-muted-foreground sm:inline-flex"
+                  className="relative hidden items-center gap-1 text-xs whitespace-nowrap text-muted-foreground sm:inline-flex"
                   title={
                     rating.counted === 0
                       ? `None of their games are in the squad's last ${RECENT_MATCHES} matches, so what is left of them is small and the rating says little about them now.`
@@ -142,15 +146,11 @@ export default function RatingLeaderboard({
                 // Wide enough for an arrow and two digits. At w-12 a swing of
                 // twelve points rendered as "1".
                 className="relative w-11 shrink-0 text-right text-xs sm:w-14"
-                title={
-                  played
-                    ? "Change from the last match"
-                    : awayExplanation(rating.missed)
-                }
+                title={played ? "Change from the last match" : awayExplanation(rating.missed)}
               >
                 <Delta change={rating.lastChange} />
               </span>
-              <span className="relative w-12 shrink-0 text-right text-base font-bold tabular sm:w-14">
+              <span className="tabular relative w-12 shrink-0 text-right text-base font-bold sm:w-14">
                 {/* Counted from the mark everybody starts on, so the number
                     travels the distance this player has actually covered
                     rather than up from nought. */}

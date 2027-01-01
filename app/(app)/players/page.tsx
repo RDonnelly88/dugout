@@ -1,23 +1,24 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Check, Plus, Search, Settings2 } from "lucide-react";
-import { getPlayers, deletePlayer, getCurrentSeason, getSeasonPlayerStats } from "@/lib/db";
-import { Player } from "@/types";
-import { useToast } from "@/hooks/use-toast";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import DeletePlayerDialog from "@/components/players/DeletePlayerDialog";
-import SquadList from "@/components/players/SquadList";
-import ActiveFilter, { isActivePlayer, type ActiveScope } from "@/components/players/ActiveFilter";
-import PlayerSort from "@/components/players/PlayerSort";
-import { useTeam } from "@/contexts/TeamContext";
-import { usePermission } from "@/lib/permission-utils";
+import Link from "next/link";
+import { useState } from "react";
+
 import PageHeader from "@/components/PageHeader";
 import PageLoading from "@/components/PageLoading";
+import ActiveFilter, { isActivePlayer, type ActiveScope } from "@/components/players/ActiveFilter";
+import DeletePlayerDialog from "@/components/players/DeletePlayerDialog";
+import PlayerSort from "@/components/players/PlayerSort";
+import SquadList from "@/components/players/SquadList";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useTeam } from "@/contexts/TeamContext";
+import { useToast } from "@/hooks/use-toast";
+import { getPlayers, deletePlayer, getCurrentSeason, getSeasonPlayerStats } from "@/lib/db";
+import { usePermission } from "@/lib/permission-utils";
 import type { PlayerSort as PlayerSortValue } from "@/lib/player-order";
+import { Player } from "@/types";
 
 const Players = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -92,7 +93,11 @@ const Players = () => {
                 }}
                 aria-pressed={managing}
               >
-                {managing ? <Check className="mr-1.5 h-4 w-4" /> : <Settings2 className="mr-1.5 h-4 w-4" />}
+                {managing ? (
+                  <Check className="mr-1.5 h-4 w-4" />
+                ) : (
+                  <Settings2 className="mr-1.5 h-4 w-4" />
+                )}
                 {managing ? "Done" : "Manage"}
               </Button>
               <Button size="sm" asChild>
@@ -108,7 +113,7 @@ const Players = () => {
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <div className="relative min-w-0 flex-1 basis-full sm:basis-60">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Find a player"
             value={searchTerm}
@@ -117,18 +122,14 @@ const Players = () => {
             aria-label="Find a player"
           />
         </div>
-        <ActiveFilter
-          value={scope}
-          onChange={setScope}
-          counts={{ active, all: players.length }}
-        />
+        <ActiveFilter value={scope} onChange={setScope} counts={{ active, all: players.length }} />
         <PlayerSort value={sort} onChange={setSort} />
       </div>
 
       {managing && (
         <p className="mb-3 rounded-lg bg-accent/10 px-3 py-2 text-sm text-muted-foreground">
-          Switch somebody off when they stop turning up: they leave the team
-          picker and the table&apos;s active view, and keep every result.
+          Switch somebody off when they stop turning up: they leave the team picker and the
+          table&apos;s active view, and keep every result.
         </p>
       )}
 

@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { format, parseISO } from "date-fns";
 import { ArrowRight, Shuffle, Trophy } from "lucide-react";
+import Link from "next/link";
+
 import { Button } from "@/components/ui/button";
 import { useSideNames } from "@/hooks/useSideNames";
 import { outcomeOf } from "@/lib/match-result";
@@ -10,7 +11,8 @@ import { cn } from "@/lib/utils";
 import type { Match } from "@/types";
 
 /** Dates arrive as either a plain day or a full timestamp. */
-const day = (value: string) => (value.includes("T") ? parseISO(value) : new Date(`${value}T12:00:00`));
+const day = (value: string) =>
+  value.includes("T") ? parseISO(value) : new Date(`${value}T12:00:00`);
 
 /** A side's names, first names only, in the order they were picked. */
 function Names({ ids, name }: { ids: string[]; name: (id: string) => string }) {
@@ -42,8 +44,11 @@ export function NextUp({
   if (!fixture) {
     if (!canManage) return null;
     return (
-      <section className="grain relative overflow-hidden rounded-2xl border border-accent/40 bg-surface p-5 sm:p-6">
-        <div aria-hidden className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-accent/20 blur-3xl" />
+      <section className="relative overflow-hidden rounded-2xl border border-accent/40 bg-surface grain p-5 sm:p-6">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-accent/20 blur-3xl"
+        />
         <p className="page-kicker">Next up</p>
         <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Playing tonight?</h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -61,8 +66,11 @@ export function NextUp({
 
   const picked = fixture.teamA.players.length + fixture.teamB.players.length > 0;
   return (
-    <section className="grain relative overflow-hidden rounded-2xl border border-accent/40 bg-surface p-5 sm:p-6">
-      <div aria-hidden className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-accent/20 blur-3xl" />
+    <section className="relative overflow-hidden rounded-2xl border border-accent/40 bg-surface grain p-5 sm:p-6">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-accent/20 blur-3xl"
+      />
       <p className="page-kicker">Next up</p>
       <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
         {format(day(fixture.date), "EEEE d MMMM")}
@@ -74,7 +82,7 @@ export function NextUp({
               <p className="flex items-baseline justify-between gap-2 font-semibold">
                 {key === "teamA" ? sides.A : sides.B}
                 {chanceA !== undefined && (
-                  <span className="text-sm font-normal text-muted-foreground tabular">
+                  <span className="tabular text-sm font-normal text-muted-foreground">
                     {Math.round((key === "teamA" ? chanceA : 1 - chanceA) * 100)}%
                   </span>
                 )}
@@ -102,7 +110,13 @@ export function NextUp({
  * The last result, as big as a scoreboard at the ground: both sides, the
  * score when somebody wrote it down, and who was in each.
  */
-export function LastResult({ match, name }: { match: Match | undefined; name: (id: string) => string }) {
+export function LastResult({
+  match,
+  name,
+}: {
+  match: Match | undefined;
+  name: (id: string) => string;
+}) {
   const sides = useSideNames();
   if (!match) return null;
   const outcome = outcomeOf(match);
@@ -115,7 +129,12 @@ export function LastResult({ match, name }: { match: Match | undefined; name: (i
     const team = key === "a" ? match.teamA : match.teamB;
     return (
       <div className={cn("min-w-0", key === "b" && "text-right")}>
-        <p className={cn("text-sm font-semibold", won ? "text-win" : outcome === "draw" ? "text-draw" : "text-muted-foreground")}>
+        <p
+          className={cn(
+            "text-sm font-semibold",
+            won ? "text-win" : outcome === "draw" ? "text-draw" : "text-muted-foreground",
+          )}
+        >
           {key === "a" ? sides.A : sides.B}
           {won && <Trophy className="ml-1 inline h-3.5 w-3.5 align-[-2px]" />}
         </p>
@@ -127,7 +146,7 @@ export function LastResult({ match, name }: { match: Match | undefined; name: (i
   return (
     <Link
       href={`/matches/${match.id}`}
-      className="focus-ring grain block rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-border-strong sm:p-6"
+      className="focus-ring block rounded-2xl border border-border bg-surface grain p-5 transition-colors hover:border-border-strong sm:p-6"
     >
       <p className="eyebrow flex justify-between">
         <span>Last time out</span>
@@ -136,7 +155,7 @@ export function LastResult({ match, name }: { match: Match | undefined; name: (i
       <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-start gap-3">
         {side("a")}
         {scored ? (
-          <p className="scoreboard whitespace-nowrap pt-1 text-4xl leading-none sm:text-5xl">
+          <p className="pt-1 scoreboard text-4xl leading-none whitespace-nowrap sm:text-5xl">
             <span className={outcome === "b" ? "text-muted-foreground" : undefined}>{a}</span>
             <span className="mx-1.5 text-muted-foreground">–</span>
             <span className={outcome === "a" ? "text-muted-foreground" : undefined}>{b}</span>
@@ -145,7 +164,7 @@ export function LastResult({ match, name }: { match: Match | undefined; name: (i
           // Most nights go down without a score. The result is then said
           // the way the results list says it, left side first, rather than
           // a bare "FT" that tells you nothing about who won.
-          <p className="whitespace-nowrap pt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="pt-1 text-xs font-semibold tracking-wider whitespace-nowrap text-muted-foreground uppercase">
             {outcome === "a" ? "beat" : outcome === "b" ? "lost to" : "drew with"}
           </p>
         )}

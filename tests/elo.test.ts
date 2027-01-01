@@ -1,16 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { computeRatings, expectedScore, gameWeight } from "@/lib/elo";
+
 import { ELO } from "@/lib/config";
+import { computeRatings, expectedScore, gameWeight } from "@/lib/elo";
 import type { Match } from "@/types";
 
 let counter = 0;
-function match(
-  a: string[],
-  b: string[],
-  scoreA: number,
-  scoreB: number,
-  date?: string
-): Match {
+function match(a: string[], b: string[], scoreA: number, scoreB: number, date?: string): Match {
   // The number is taken here rather than in the default date, so a caller
   // passing a date of their own still gets an id of their own. Sharing one
   // made four matches indistinguishable to anything that looks a result up
@@ -96,38 +91,27 @@ describe("computeRatings", () => {
 
   it("rewards beating a stronger side more than beating a weaker one", () => {
     // Give `strong` a head start, then have each of two equals beat them.
-    const setup = [
-      match(["strong"], ["filler1"], 9, 0),
-      match(["strong"], ["filler2"], 9, 0),
-    ];
+    const setup = [match(["strong"], ["filler1"], 9, 0), match(["strong"], ["filler2"], 9, 0)];
 
     const upset = computeRatings([...setup, match(["challenger"], ["strong"], 1, 0)]);
     const routine = computeRatings([...setup, match(["challenger"], ["filler3"], 1, 0)]);
 
-    expect(upset.get("challenger")!.rating).toBeGreaterThan(
-      routine.get("challenger")!.rating
-    );
+    expect(upset.get("challenger")!.rating).toBeGreaterThan(routine.get("challenger")!.rating);
   });
 
   it("pays less for a win the more of them you have already had", () => {
     // Eleven straight wins: the last is worth less than the first, because
     // each one raises the rating the next is expected from. Nothing about the
     // player is treated differently — the curve does all of it.
-    const fixtures = Array.from({ length: 11 }, (_, i) =>
-      match(["a"], [`opp${i}`], 1, 0)
-    );
+    const fixtures = Array.from({ length: 11 }, (_, i) => match(["a"], [`opp${i}`], 1, 0));
     const { history } = computeRatings(fixtures).get("a")!;
 
     expect(history).toHaveLength(11);
-    expect(Math.abs(history[10].change)).toBeLessThan(
-      Math.abs(history[0].change)
-    );
+    expect(Math.abs(history[10].change)).toBeLessThan(Math.abs(history[0].change));
   });
 
   it("shares a team result across everyone who played", () => {
-    const ratings = computeRatings([
-      match(["a", "b", "c"], ["x", "y", "z"], 4, 2),
-    ]);
+    const ratings = computeRatings([match(["a", "b", "c"], ["x", "y", "z"], 4, 2)]);
 
     for (const id of ["a", "b", "c"]) {
       expect(ratings.get(id)!.rating).toBeGreaterThan(ELO.start);
@@ -145,10 +129,7 @@ describe("computeRatings", () => {
     const backwards = computeRatings([second, first]).get("a")!;
 
     expect(forwards.rating).toBeCloseTo(backwards.rating, 6);
-    expect(backwards.history.map((h) => h.date)).toEqual([
-      "2026-01-01",
-      "2026-02-01",
-    ]);
+    expect(backwards.history.map((h) => h.date)).toEqual(["2026-01-01", "2026-02-01"]);
   });
 
   it("rates both sides from what they carried into the match", () => {
@@ -160,10 +141,7 @@ describe("computeRatings", () => {
       match(["a"], ["b"], 0, 1, "2026-03-01"),
     ]);
 
-    expect(ratings.get("a")!.rating + ratings.get("b")!.rating).toBeCloseTo(
-      ELO.start * 2,
-      6
-    );
+    expect(ratings.get("a")!.rating + ratings.get("b")!.rating).toBeCloseTo(ELO.start * 2, 6);
   });
 
   it("ignores anything that is not a played result", () => {
@@ -204,8 +182,8 @@ const withoutThem = (count: number, month = 2) =>
       [`y${i}`],
       1,
       0,
-      `2026-${String(month).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`
-    )
+      `2026-${String(month).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`,
+    ),
   );
 
 describe("gameWeight", () => {
@@ -237,11 +215,9 @@ describe("old games fade", () => {
    */
   it("leaves only a sliver of a result four half-lives old", () => {
     const recent = Array.from({ length: ELO.halfLife * 4 }, (_, i) =>
-      versus("a", i % 2 === 0, `recent${i}`)
+      versus("a", i % 2 === 0, `recent${i}`),
     );
-    const flyingStart = Array.from({ length: 12 }, (_, i) =>
-      versus("a", true, `early${i}`)
-    );
+    const flyingStart = Array.from({ length: 12 }, (_, i) => versus("a", true, `early${i}`));
 
     const withThem = computeRatings([...flyingStart, ...recent]).get("a")!;
     const without = computeRatings(recent).get("a")!;
@@ -274,9 +250,7 @@ describe("old games fade", () => {
       ...Array.from({ length: ELO.halfLife * 2 }, (_, i) => versus("a", true, `g${i}`)),
     ];
 
-    expect(computeRatings(poorThenGood).get("a")!.rating).toBeGreaterThan(
-      ELO.start + 100
-    );
+    expect(computeRatings(poorThenGood).get("a")!.rating).toBeGreaterThan(ELO.start + 100);
   });
 });
 
@@ -304,7 +278,7 @@ describe("computeRatings and matches missed", () => {
 
   it("eases an absent player back towards the start as their games age", () => {
     const strong = Array.from({ length: 8 }, (_, i) =>
-      match(["a"], [`opp${i}`], 1, 0, `2026-01-${String(i + 1).padStart(2, "0")}`)
+      match(["a"], [`opp${i}`], 1, 0, `2026-01-${String(i + 1).padStart(2, "0")}`),
     );
 
     const before = computeRatings(strong).get("a")!.rating;
@@ -326,8 +300,8 @@ describe("computeRatings and matches missed", () => {
         [`y${i}`],
         1,
         0,
-        new Date(Date.UTC(2026, 1, 1 + i)).toISOString().slice(0, 10)
-      )
+        new Date(Date.UTC(2026, 1, 1 + i)).toISOString().slice(0, 10),
+      ),
     );
     const a = computeRatings([opener, ...away]).get("a")!;
     const first = computeRatings([opener]).get("a")!.rating;
@@ -362,8 +336,12 @@ describe("computeRatings and matches missed", () => {
    */
   it("moves somebody away by the fade alone, whatever their team-mates do next", () => {
     const together = match(["a", "mate"], ["x", "y"], 1, 0, "2026-01-01");
-    const mateWins = computeRatings([together, match(["mate"], ["z"], 1, 0, "2026-01-02")]).get("a")!;
-    const mateLoses = computeRatings([together, match(["z"], ["mate"], 1, 0, "2026-01-02")]).get("a")!;
+    const mateWins = computeRatings([together, match(["mate"], ["z"], 1, 0, "2026-01-02")]).get(
+      "a",
+    )!;
+    const mateLoses = computeRatings([together, match(["z"], ["mate"], 1, 0, "2026-01-02")]).get(
+      "a",
+    )!;
     const first = mateWins.history[0].change;
 
     expect(mateWins.rating).toBe(mateLoses.rating);
@@ -389,10 +367,7 @@ describe("computeRatings and matches missed", () => {
   });
 
   it("notes every match missed, with where the rating stood", () => {
-    const ratings = computeRatings([
-      match(["a"], ["b"], 5, 0, "2026-01-01"),
-      ...withoutThem(5),
-    ]);
+    const ratings = computeRatings([match(["a"], ["b"], 5, 0, "2026-01-01"), ...withoutThem(5)]);
     const a = ratings.get("a")!;
 
     expect(a.absent).toHaveLength(5);
@@ -406,13 +381,10 @@ describe("computeRatings and matches missed", () => {
   });
 
   it("gives the same answer whenever it is asked", () => {
-    const fixtures = [
-      match(["a"], ["b"], 5, 0, "2026-01-01"),
-      ...withoutThem(9),
-    ];
+    const fixtures = [match(["a"], ["b"], 5, 0, "2026-01-01"), ...withoutThem(9)];
 
     expect(computeRatings(fixtures).get("a")!.rating).toBe(
-      computeRatings(fixtures).get("a")!.rating
+      computeRatings(fixtures).get("a")!.rating,
     );
   });
 });
@@ -465,9 +437,7 @@ describe("a result across a side", () => {
       match(["withWeak", "weak"], ["r", "t"], 1, 0),
     ]);
 
-    expect(ratings.get("withWeak")!.rating).toBeGreaterThan(
-      ratings.get("withStar")!.rating
-    );
+    expect(ratings.get("withWeak")!.rating).toBeGreaterThan(ratings.get("withStar")!.rating);
   });
 
   it("keeps a level match level: a draw between equals moves nobody", () => {
@@ -500,20 +470,13 @@ describe("a result across a side", () => {
     ]);
 
     // Newest first: the two they missed sit between their two wins.
-    expect(ratings.get("away")!.history.at(-1)!.resultsBefore).toEqual([
-      "dnp",
-      "dnp",
-      "win",
-    ]);
+    expect(ratings.get("away")!.history.at(-1)!.resultsBefore).toEqual(["dnp", "dnp", "win"]);
   });
 
   /** You cannot miss a match played before you had ever turned up. */
   it("charges a debutant nothing for the weeks before their first game", () => {
     const before = Array.from({ length: 4 }, () => match(["a"], ["b"], 1, 0));
-    const ratings = computeRatings([
-      ...before,
-      match(["new", "alsoNew"], ["a", "b"], 1, 0),
-    ]);
+    const ratings = computeRatings([...before, match(["new", "alsoNew"], ["a", "b"], 1, 0)]);
 
     expect(ratings.get("new")!.history.at(-1)!.resultsBefore).toEqual([]);
   });

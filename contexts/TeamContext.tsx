@@ -1,11 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
-import { supabase } from "@/lib/supabase-browser";
-import { useAuth } from "./AuthContext";
-import { useToast } from "@/hooks/use-toast";
 import { useQueryClient } from "@tanstack/react-query";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+
+import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/lib/supabase-browser";
 import { Team, TeamRole } from "@/types/team";
+
+import { useAuth } from "./AuthContext";
 
 /** The fields a team's admins can change. */
 type TeamUpdate = Partial<Pick<Team, "name" | "side_a_name" | "side_b_name">>;
@@ -18,7 +20,7 @@ type TeamContextType = {
   createTeam: (name: string) => Promise<{ error: any | null }>;
   switchTeam: (teamId: string) => void;
   inviteToTeam: (teamId: string, email: string, role: TeamRole) => Promise<{ error: any | null }>;
-  joinTeamById: (teamId: string) => Promise<{ error: any | null, success: boolean }>;
+  joinTeamById: (teamId: string) => Promise<{ error: any | null; success: boolean }>;
   leaveTeam: (teamId: string) => Promise<{ error: any | null }>;
   updateTeam: (teamId: string, updates: TeamUpdate) => Promise<{ error: any | null }>;
   deleteTeam: (teamId: string) => Promise<{ error: any | null }>;
@@ -83,9 +85,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
           .eq("is_demo", true)
           .maybeSingle();
 
-        const all = demo && !teams.some((t) => t.id === demo.id)
-          ? [...teams, demo as Team]
-          : teams;
+        const all = demo && !teams.some((t) => t.id === demo.id) ? [...teams, demo as Team] : teams;
 
         setUserTeams(all);
 
@@ -154,25 +154,21 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const ensureProfileExists = async () => {
     if (!user) return { error: "Not authenticated" };
-    
+
     try {
-      const { error } = await supabase
-        .from("profiles")
-        .select("id")
-        .eq("id", user.id)
-        .single();
-      
+      const { error } = await supabase.from("profiles").select("id").eq("id", user.id).single();
+
       if (error && error.code === "PGRST116") {
         console.log("Creating new profile for user", user.id);
-        const { error: createError } = await supabase
-          .from("profiles")
-          .insert([{ 
+        const { error: createError } = await supabase.from("profiles").insert([
+          {
             id: user.id,
             username: user.email,
             created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString()
-          }]);
-          
+            updated_at: new Date().toISOString(),
+          },
+        ]);
+
         if (createError) {
           console.error("Error creating profile:", createError);
           return { error: createError };
@@ -181,7 +177,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
         console.error("Error checking profile:", error);
         return { error };
       }
-      
+
       return { error: null };
     } catch (error) {
       console.error("Exception in ensureProfileExists:", error);
@@ -209,11 +205,11 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
         });
         return { error: profileError };
       }
-      
+
       // No owner argument: the function reads auth.uid() itself, so a caller
       // cannot create a team belonging to somebody else.
-      const { data, error } = await supabase.rpc('create_team_with_admin', {
-        team_name: name
+      const { data, error } = await supabase.rpc("create_team_with_admin", {
+        team_name: name,
       });
 
       if (error) {
@@ -239,10 +235,11 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       console.log("Team created successfully:", data);
 
-      const teamId = typeof data === 'object' && data !== null && 'team_id' in data 
-        ? (data as { team_id: string }).team_id 
-        : null;
-        
+      const teamId =
+        typeof data === "object" && data !== null && "team_id" in data
+          ? (data as { team_id: string }).team_id
+          : null;
+
       if (!teamId) {
         const noTeamIdError = new Error("No team_id in response data");
         console.error("Team creation error:", noTeamIdError);
@@ -259,7 +256,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
         .select("*")
         .eq("id", teamId)
         .single();
-        
+
       if (teamFetchError) {
         console.error("Failed to fetch new team details:", teamFetchError);
         toast({
@@ -272,10 +269,10 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const newTeam: Team = {
         id: teamData.id,
         name: teamData.name,
-        created_at: teamData.created_at
+        created_at: teamData.created_at,
       };
 
-      setUserTeams(prevTeams => [...prevTeams, newTeam]);
+      setUserTeams((prevTeams) => [...prevTeams, newTeam]);
       setCurrentTeam(newTeam);
       setUserRole("admin");
       localStorage.setItem("currentTeamId", newTeam.id);
@@ -298,7 +295,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const switchTeam = (teamId: string) => {
-    const team = userTeams.find(t => t.id === teamId);
+    const team = userTeams.find((t) => t.id === teamId);
     if (team) {
       setCurrentTeam(team);
       localStorage.setItem("currentTeamId", team.id);
@@ -308,10 +305,10 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // Anything already fetched is the previous team's, and a query whose key
       // does not carry the team id would otherwise never be asked again.
       queryClient.clear();
-      
+
       const findRole = async () => {
         if (!user) return;
-        
+
         try {
           const { data, error } = await supabase
             .from("team_members")
@@ -326,9 +323,9 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
           console.error("Error fetching user role:", error);
         }
       };
-      
+
       findRole();
-      
+
       toast({
         title: "Team switched",
         description: `You are now working in "${team.name}".`,
@@ -351,7 +348,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
         console.error("Error checking user role:", roleError);
         return { error: roleError };
       }
-      
+
       if (roleCheck.role !== "admin") {
         return { error: "Only admins can invite members" };
       }
@@ -382,18 +379,18 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
         console.error("Error checking existing membership:", memberCheckError);
         return { error: memberCheckError };
       }
-      
+
       if (existingMember && existingMember.length > 0) {
         return { error: "User is already a team member" };
       }
 
-      const { error: inviteError } = await supabase
-        .from("team_members")
-        .insert([{
+      const { error: inviteError } = await supabase.from("team_members").insert([
+        {
           team_id: teamId,
           user_id: targetUserId,
-          role
-        }]);
+          role,
+        },
+      ]);
 
       if (inviteError) {
         console.error("Error adding team member:", inviteError);
@@ -424,11 +421,11 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (error) throw error;
 
-      setUserTeams(userTeams.filter(t => t.id !== teamId));
+      setUserTeams(userTeams.filter((t) => t.id !== teamId));
 
       if (currentTeam && currentTeam.id === teamId) {
         if (userTeams.length > 1) {
-          const nextTeam = userTeams.find(t => t.id !== teamId);
+          const nextTeam = userTeams.find((t) => t.id !== teamId);
           if (nextTeam) {
             setCurrentTeam(nextTeam);
             localStorage.setItem("currentTeamId", nextTeam.id);
@@ -459,15 +456,12 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const updateTeam = async (teamId: string, updates: TeamUpdate) => {
     try {
-      const { error } = await supabase
-        .from("teams")
-        .update(updates)
-        .eq("id", teamId);
+      const { error } = await supabase.from("teams").update(updates).eq("id", teamId);
 
       if (error) throw error;
 
-      const updatedTeams = userTeams.map(team =>
-        team.id === teamId ? { ...team, ...updates } : team
+      const updatedTeams = userTeams.map((team) =>
+        team.id === teamId ? { ...team, ...updates } : team,
       );
       setUserTeams(updatedTeams);
 
@@ -494,14 +488,11 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const deleteTeam = async (teamId: string) => {
     try {
-      const { error } = await supabase
-        .from("teams")
-        .delete()
-        .eq("id", teamId);
+      const { error } = await supabase.from("teams").delete().eq("id", teamId);
 
       if (error) throw error;
 
-      const updatedTeams = userTeams.filter(team => team.id !== teamId);
+      const updatedTeams = userTeams.filter((team) => team.id !== teamId);
       setUserTeams(updatedTeams);
 
       if (currentTeam && currentTeam.id === teamId) {
@@ -585,7 +576,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
         created_at: result.team.created_at,
       };
 
-      setUserTeams(prevTeams => [...prevTeams, newTeam]);
+      setUserTeams((prevTeams) => [...prevTeams, newTeam]);
       setCurrentTeam(newTeam);
       setUserRole("viewer");
       localStorage.setItem("currentTeamId", newTeam.id);

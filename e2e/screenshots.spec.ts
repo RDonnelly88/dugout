@@ -1,5 +1,6 @@
-import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
+
+import { test, expect, type Page } from "@playwright/test";
 
 /**
  * The visual record. Not assertions — a folder of screenshots to look at.
@@ -110,10 +111,7 @@ test.describe("screenshots", () => {
       await settled(page);
       // Not the "Create Season" action in the nav, which is also a /seasons/
       // link and is hidden inside the drawer on a phone.
-      await page
-        .locator('a[href^="/seasons/"]:not([href$="/create"])')
-        .first()
-        .click();
+      await page.locator('a[href^="/seasons/"]:not([href$="/create"])').first().click();
       await page.waitForURL(/\/seasons\/[0-9a-f-]{36}/);
       await settled(page);
       await shot(page, info.project.name, `10-season-detail-${theme}`);

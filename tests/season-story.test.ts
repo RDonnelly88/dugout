@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { seasonNights } from "@/lib/season-story";
 import type { Match } from "@/types";
 
@@ -43,10 +44,9 @@ describe("seasonNights", () => {
   });
 
   it("calls the end of a running season the latest night, not the final one", () => {
-    const nights = seasonNights(
-      [match("2026-01-01", 1, 0), match("2026-01-08", 0, 1)],
-      { finished: false }
-    );
+    const nights = seasonNights([match("2026-01-01", 1, 0), match("2026-01-08", 0, 1)], {
+      finished: false,
+    });
     expect(nights.at(-1)!.labels).toEqual(["Latest night"]);
   });
 
@@ -55,11 +55,7 @@ describe("seasonNights", () => {
     const nights = seasonNights([only], { upsetMatchId: only.id, finished: true });
 
     expect(nights).toHaveLength(1);
-    expect(nights[0].labels).toEqual([
-      "Opening night",
-      "Result of the season",
-      "Final night",
-    ]);
+    expect(nights[0].labels).toEqual(["Opening night", "Result of the season", "Final night"]);
   });
 
   it("carries the score only when both sides have one", () => {

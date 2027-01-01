@@ -33,12 +33,8 @@ test("the teams dealt are the teams kept", async ({ page }) => {
 
   // The name only. Reading the whole row picks up the avatar's initial, which
   // is a single letter and matches almost anything.
-  const dealtBibs = await namesIn(
-    dialog.locator("ul").first().getByTestId("dealt-name")
-  );
-  const dealtSkins = await namesIn(
-    dialog.locator("ul").nth(1).getByTestId("dealt-name")
-  );
+  const dealtBibs = await namesIn(dialog.locator("ul").first().getByTestId("dealt-name"));
+  const dealtSkins = await namesIn(dialog.locator("ul").nth(1).getByTestId("dealt-name"));
 
   expect(dealtBibs.length).toBeGreaterThan(0);
   expect(dealtSkins.length).toBeGreaterThan(0);

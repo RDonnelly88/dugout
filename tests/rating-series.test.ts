@@ -1,17 +1,12 @@
 import { describe, expect, it } from "vitest";
+
+import { ELO } from "@/lib/config";
 import { computeRatings } from "@/lib/elo";
 import { ratingSeries } from "@/lib/rating-series";
-import { ELO } from "@/lib/config";
 import type { Match } from "@/types";
 
 let counter = 0;
-function match(
-  a: string[],
-  b: string[],
-  scoreA: number,
-  scoreB: number,
-  date?: string
-): Match {
+function match(a: string[], b: string[], scoreA: number, scoreB: number, date?: string): Match {
   // The number is taken here rather than in the default date, so a caller
   // passing a date of their own still gets an id of their own. Sharing one
   // made four matches indistinguishable to anything that looks a result up
@@ -32,7 +27,13 @@ function match(
 /** Matches the squad played without them, between people they never met. */
 const withoutThem = (count: number, from = 2) =>
   Array.from({ length: count }, (_, i) =>
-    match([`x${from}${i}`], [`y${from}${i}`], 1, 0, `2026-0${from}-${String(i + 1).padStart(2, "0")}`)
+    match(
+      [`x${from}${i}`],
+      [`y${from}${i}`],
+      1,
+      0,
+      `2026-0${from}-${String(i + 1).padStart(2, "0")}`,
+    ),
   );
 
 describe("ratingSeries", () => {
@@ -55,10 +56,7 @@ describe("ratingSeries", () => {
   });
 
   it("puts the weeks they missed on the same line as the ones they played", () => {
-    const ratings = computeRatings([
-      match(["a"], ["b"], 5, 0, "2026-01-01"),
-      ...withoutThem(6),
-    ]);
+    const ratings = computeRatings([match(["a"], ["b"], 5, 0, "2026-01-01"), ...withoutThem(6)]);
     const series = ratingSeries(ratings.get("a")!);
 
     expect(series[0].played).toBe(true);
@@ -67,10 +65,7 @@ describe("ratingSeries", () => {
   });
 
   it("eases down through weeks away as their games age", () => {
-    const ratings = computeRatings([
-      match(["a"], ["b"], 5, 0, "2026-01-01"),
-      ...withoutThem(8),
-    ]);
+    const ratings = computeRatings([match(["a"], ["b"], 5, 0, "2026-01-01"), ...withoutThem(8)]);
     const series = ratingSeries(ratings.get("a")!);
 
     for (const away of series.slice(1)) {
@@ -97,10 +92,7 @@ describe("ratingSeries", () => {
   });
 
   it("reads in date order whichever half a point came from", () => {
-    const ratings = computeRatings([
-      match(["a"], ["b"], 5, 0, "2026-01-01"),
-      ...withoutThem(3),
-    ]);
+    const ratings = computeRatings([match(["a"], ["b"], 5, 0, "2026-01-01"), ...withoutThem(3)]);
     const dates = ratingSeries(ratings.get("a")!).map((p) => p.date);
 
     expect([...dates].sort((x, y) => x.localeCompare(y))).toEqual(dates);

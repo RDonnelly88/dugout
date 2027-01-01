@@ -1,10 +1,10 @@
-
 import React from "react";
 
 import { Card } from "@/components/ui/card";
-import { Match } from "@/types";
-import MatchListItem from "./MatchListItem";
 import type { SideSwing } from "@/lib/match-impact";
+import { Match } from "@/types";
+
+import MatchListItem from "./MatchListItem";
 
 interface MatchListProps {
   matches: Match[];
@@ -30,8 +30,8 @@ const MatchList = ({ matches, isLoading, searchTerm, swings }: MatchListProps) =
 
   if (matches.length === 0) {
     return (
-      <div className="text-center py-12 bg-muted/30 rounded-lg border border-accent/10">
-        <p className="text-muted-foreground mb-4">
+      <div className="rounded-lg border border-accent/10 bg-muted/30 py-12 text-center">
+        <p className="mb-4 text-muted-foreground">
           {searchTerm ? "No matches match your search" : "Nothing played yet"}
         </p>
       </div>
@@ -41,11 +41,7 @@ const MatchList = ({ matches, isLoading, searchTerm, swings }: MatchListProps) =
   return (
     <ul className="space-y-2">
       {matches.map((match) => (
-        <MatchListItem
-          key={match.id}
-          match={match}
-          swing={swings?.get(match.id)}
-        />
+        <MatchListItem key={match.id} match={match} swing={swings?.get(match.id)} />
       ))}
     </ul>
   );

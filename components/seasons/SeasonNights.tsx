@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef } from "react";
-import Link from "next/link";
 import { format, parseISO } from "date-fns";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import Link from "next/link";
+import { useRef } from "react";
+
 import { useSideNames } from "@/hooks/useSideNames";
 import type { StoryNight } from "@/lib/season-story";
 import { cn } from "@/lib/utils";
@@ -36,10 +37,13 @@ export default function SeasonNights({ nights }: { nights: StoryNight[] }) {
 
   return (
     <ol ref={ref} className="relative space-y-6 pl-11">
-      <span aria-hidden className="absolute bottom-3 left-[15px] top-3 w-0.5 rounded-full bg-border" />
+      <span
+        aria-hidden
+        className="absolute top-3 bottom-3 left-[15px] w-0.5 rounded-full bg-border"
+      />
       <motion.span
         aria-hidden
-        className="absolute bottom-3 left-[15px] top-3 w-0.5 origin-top rounded-full bg-accent"
+        className="absolute top-3 bottom-3 left-[15px] w-0.5 origin-top rounded-full bg-accent"
         style={{ scaleY: reduced ? 1 : fill }}
       />
 
@@ -53,8 +57,8 @@ export default function SeasonNights({ nights }: { nights: StoryNight[] }) {
             <span
               aria-hidden
               className={cn(
-                "absolute -left-11 top-0.5 flex h-8 w-8 items-center justify-center rounded-full border-2 bg-surface",
-                drawn ? "border-draw" : "border-win"
+                "absolute top-0.5 -left-11 flex h-8 w-8 items-center justify-center rounded-full border-2 bg-surface",
+                drawn ? "border-draw" : "border-win",
               )}
             >
               <span className={cn("h-2.5 w-2.5 rounded-full", drawn ? "bg-draw" : "bg-win")} />
@@ -63,7 +67,9 @@ export default function SeasonNights({ nights }: { nights: StoryNight[] }) {
             <p className="eyebrow">
               <time dateTime={night.date}>{format(day(night.date), "d MMMM yyyy")}</time>
             </p>
-            {night.labels.length > 0 && <h4 className="mt-0.5 font-semibold">{night.labels.join(" · ")}</h4>}
+            {night.labels.length > 0 && (
+              <h4 className="mt-0.5 font-semibold">{night.labels.join(" · ")}</h4>
+            )}
 
             <Link
               href={`/matches/${night.matchId}`}
@@ -95,7 +101,10 @@ export default function SeasonNights({ nights }: { nights: StoryNight[] }) {
               <ul className="mt-2 space-y-1">
                 {night.story.map((line) => (
                   <li key={line} className="flex items-baseline gap-2 text-sm">
-                    <span className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-accent" aria-hidden />
+                    <span
+                      className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-accent"
+                      aria-hidden
+                    />
                     {line}
                   </li>
                 ))}

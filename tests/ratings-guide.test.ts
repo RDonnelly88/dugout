@@ -1,17 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { FADE_DRAWN, workedExample, fadeCurve, fadingSummary, ratingBreakdown, threeWays } from "@/lib/ratings-guide";
-import { computeRatings, gameWeight } from "@/lib/elo";
+
 import { ELO } from "@/lib/config";
+import { computeRatings, gameWeight } from "@/lib/elo";
+import {
+  FADE_DRAWN,
+  workedExample,
+  fadeCurve,
+  fadingSummary,
+  ratingBreakdown,
+  threeWays,
+} from "@/lib/ratings-guide";
 import type { Match } from "@/types";
 
 let counter = 0;
-function match(
-  a: string[],
-  b: string[],
-  scoreA: number,
-  scoreB: number,
-  date?: string
-): Match {
+function match(a: string[], b: string[], scoreA: number, scoreB: number, date?: string): Match {
   // Numbered here rather than in the default date, so two matches given dates
   // of their own still get ids of their own.
   const n = ++counter;
@@ -57,9 +59,7 @@ describe("workedExample", () => {
     const fixture = match(["a", "b"], ["x", "y"], 2, 1, "2026-04-03");
     const example = workedExample([earlier, fixture], sides)!;
 
-    const counted = new Map(
-      example.winner.players.map((p) => [p.playerId, p.gamesBefore])
-    );
+    const counted = new Map(example.winner.players.map((p) => [p.playerId, p.gamesBefore]));
     expect(counted.get("a")).toBe(1);
     expect(counted.get("b")).toBe(0);
   });
@@ -159,7 +159,10 @@ describe("ratingBreakdown", () => {
 
   it("adds up to the rating", () => {
     for (const rating of computeRatings(fixtures).values()) {
-      const total = ratingBreakdown(rating).reduce<number>((sum, piece) => sum + piece.now, ELO.start);
+      const total = ratingBreakdown(rating).reduce<number>(
+        (sum, piece) => sum + piece.now,
+        ELO.start,
+      );
       expect(total).toBeCloseTo(rating.rating, 9);
     }
   });
@@ -176,7 +179,7 @@ describe("ratingBreakdown", () => {
   it("keeps every game, however old", () => {
     const opener = match(["a"], ["b"], 1, 0, "2025-01-01");
     const later = Array.from({ length: 60 }, (_, i) =>
-      match(["a"], [`o${i}`], 1, 0, new Date(Date.UTC(2025, 1, 1 + i)).toISOString().slice(0, 10))
+      match(["a"], [`o${i}`], 1, 0, new Date(Date.UTC(2025, 1, 1 + i)).toISOString().slice(0, 10)),
     );
     const pieces = ratingBreakdown(computeRatings([opener, ...later]).get("a")!);
 
@@ -210,7 +213,10 @@ describe("fadingSummary", () => {
     const before = computeRatings(fixtures).get("a")!;
     const after = computeRatings([...fixtures, match(["x"], ["y"], 1, 0, "2026-11-05")]).get("a")!;
 
-    expect(after.rating - before.rating).toBeCloseTo(fadingSummary(ratingBreakdown(before)).all.next, 9);
+    expect(after.rating - before.rating).toBeCloseTo(
+      fadingSummary(ratingBreakdown(before)).all.next,
+      9,
+    );
   });
 
   /** The grid the guide draws: every row adds up across, every column down. */
@@ -245,7 +251,13 @@ describe("fadingSummary", () => {
     const since = [
       match(["a"], ["c"], 1, 0, "2025-06-02"),
       ...Array.from({ length: 60 }, (_, i) =>
-        match([`p${i}`], [`q${i}`], 1, 0, new Date(Date.UTC(2025, 6, 1 + i)).toISOString().slice(0, 10))
+        match(
+          [`p${i}`],
+          [`q${i}`],
+          1,
+          0,
+          new Date(Date.UTC(2025, 6, 1 + i)).toISOString().slice(0, 10),
+        ),
       ),
     ];
     let previous = computeRatings([opener, ...since.slice(0, 1)]).get("a")!.rating;

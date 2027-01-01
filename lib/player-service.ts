@@ -1,7 +1,8 @@
-import { Player } from "@/types";
-import { supabase } from "@/lib/supabase-browser";
-import { mapSupabasePlayerToPlayer, mapPlayerToSupabase } from "./supabase-utils";
 import type { Database } from "@/lib/database.types";
+import { supabase } from "@/lib/supabase-browser";
+import { Player } from "@/types";
+
+import { mapSupabasePlayerToPlayer, mapPlayerToSupabase } from "./supabase-utils";
 
 /** Typed against the schema, so a column renamed in a migration fails here. */
 type PlayerUpdate = Database["public"]["Tables"]["players"]["Update"];
@@ -46,11 +47,7 @@ export const getPlayers = async (): Promise<Player[]> => {
 };
 
 export const getPlayer = async (id: string): Promise<Player | undefined> => {
-  const { data, error } = await supabase
-    .from("players")
-    .select("*")
-    .eq("id", id)
-    .maybeSingle();
+  const { data, error } = await supabase.from("players").select("*").eq("id", id).maybeSingle();
 
   if (error) {
     console.error("Error fetching player:", error);
@@ -61,7 +58,7 @@ export const getPlayer = async (id: string): Promise<Player | undefined> => {
 };
 
 export const addPlayer = async (
-  player: Omit<Player, "id" | "createdAt" | "updatedAt">
+  player: Omit<Player, "id" | "createdAt" | "updatedAt">,
 ): Promise<Player> => {
   const { data, error } = await supabase
     .from("players")
@@ -78,7 +75,7 @@ export const addPlayer = async (
 
 export const updatePlayer = async (
   id: string,
-  updates: Partial<Omit<Player, "id" | "createdAt" | "updatedAt">>
+  updates: Partial<Omit<Player, "id" | "createdAt" | "updatedAt">>,
 ): Promise<Player | undefined> => {
   const formatted: PlayerUpdate = {
     updated_at: new Date().toISOString(),

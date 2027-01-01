@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { milestones } from "@/lib/milestones";
 
 const none = new Set<string>();
@@ -36,7 +37,7 @@ describe("milestones", () => {
         { playerId: "big", played: 99, wins: 30 },
         { playerId: "small", played: 9, wins: 3 },
       ],
-      none
+      none,
     );
     expect(found.map((m) => m.playerId)).toEqual(["big", "small", "far"]);
   });

@@ -1,20 +1,20 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 
-import { useTeam } from "@/contexts/TeamContext";
-import CreateFirstTeam from "@/components/team/CreateFirstTeam";
-import SelectTeam from "@/components/team/SelectTeam";
 import Dashboard from "@/components/dashboard/Dashboard";
 import PageLoading from "@/components/PageLoading";
-import { useEffect } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import CreateFirstTeam from "@/components/team/CreateFirstTeam";
+import SelectTeam from "@/components/team/SelectTeam";
+import { useTeam } from "@/contexts/TeamContext";
 
 // Main home component
 const Home = () => {
   const { userTeams, currentTeam, loading } = useTeam();
   const queryClient = useQueryClient();
   const teamId = currentTeam?.id;
-  
+
   // Force refresh data when team changes
   useEffect(() => {
     if (teamId) {
@@ -25,7 +25,7 @@ const Home = () => {
       queryClient.invalidateQueries({ queryKey: ["seasons"] });
     }
   }, [teamId, queryClient]);
-  
+
   // Nobody has no teams until the teams have been looked for. Deciding on an
   // empty list while the request is still out told every returning member on
   // every sign-in to create their first team, for as long as the fetch took.
@@ -42,7 +42,7 @@ const Home = () => {
   if (!currentTeam) {
     return <SelectTeam />;
   }
-  
+
   return <Dashboard />;
 };
 

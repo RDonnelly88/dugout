@@ -16,8 +16,7 @@ export const usePermission = () => {
     /** False until the team has loaded. Guard redirects on this. */
     ready: !loading,
     canManage: () => userRole === "admin" && !!currentTeam,
-    canView: () =>
-      (userRole === "admin" || userRole === "viewer") && !!currentTeam,
+    canView: () => (userRole === "admin" || userRole === "viewer") && !!currentTeam,
     hasTeam: () => !!currentTeam,
     isAdmin: isTeamAdmin(),
   };

@@ -1,10 +1,11 @@
+import type { Match } from "@/types";
+
 import { ELO } from "./config";
 import { computeRatings } from "./elo";
 import { ordinal } from "./podium";
 import { calculatePlayerRanks, sortPlayersByRank } from "./ranking-utils";
-import { spokenDate, tableTitle } from "./share-card";
 import type { LeagueRow } from "./season-positions";
-import type { Match } from "@/types";
+import { spokenDate, tableTitle } from "./share-card";
 
 /**
  * The tables after a night, as a picture worth sending to the group: the
@@ -57,14 +58,13 @@ interface Ranked {
 export function mover<T extends Ranked & { change?: number }>(
   rows: T[],
   direction: 1 | -1,
-  played: (playerId: string) => boolean
+  played: (playerId: string) => boolean,
 ): T | undefined {
   const moved = rows
     .filter((row) => (row.moved ?? 0) * direction > 0)
     .sort(
       (a, b) =>
-        (b.moved! - a.moved!) * direction ||
-        Math.abs(b.change ?? 0) - Math.abs(a.change ?? 0)
+        (b.moved! - a.moved!) * direction || Math.abs(b.change ?? 0) - Math.abs(a.change ?? 0),
     );
   return moved.find((row) => played(row.playerId)) ?? moved[0];
 }
@@ -112,7 +112,7 @@ export function tableCard({
     [...beforeRatings.values()]
       .filter((r) => listed(r.playerId))
       .sort((a, b) => b.rating - a.rating)
-      .map((r, i) => [r.playerId, i + 1])
+      .map((r, i) => [r.playerId, i + 1]),
   );
 
   const ladder = after.map((r, i) => {
@@ -140,7 +140,9 @@ export function tableCard({
   }
   const down = mover(ladder, -1, (id) => inMatch.has(id));
   if (down) {
-    climbs.push(`${name(down.playerId)} drops ${-down.moved!} to ${ordinal(down.place)} in the ratings`);
+    climbs.push(
+      `${name(down.playerId)} drops ${-down.moved!} to ${ordinal(down.place)} in the ratings`,
+    );
   }
 
   let leagueCard: TableCard["league"];
@@ -153,7 +155,10 @@ export function tableCard({
     const rows = sortPlayersByRank(rowsAfter).map((r) => ({
       playerId: r.playerId,
       place: rank[r.playerId],
-      moved: rankBefore[r.playerId] === undefined ? undefined : rankBefore[r.playerId] - rank[r.playerId],
+      moved:
+        rankBefore[r.playerId] === undefined
+          ? undefined
+          : rankBefore[r.playerId] - rank[r.playerId],
       points: r.points,
       change: inMatch.has(r.playerId) ? r.points - (pointsBefore.get(r.playerId) ?? 0) : undefined,
     }));
@@ -162,11 +167,15 @@ export function tableCard({
     const leader = rows[0];
     // Only a leader on their own: two level at the top have not gone top.
     if (leader && rows[1]?.place !== 1 && rankBefore[leader.playerId] !== 1) {
-      tops.unshift(`${name(leader.playerId)} goes top of the ${title === "League table" ? "league" : title}`);
+      tops.unshift(
+        `${name(leader.playerId)} goes top of the ${title === "League table" ? "league" : title}`,
+      );
     }
     const climber = mover(rows, 1, (id) => inMatch.has(id));
     if (climber && climber !== leader) {
-      climbs.unshift(`${name(climber.playerId)} climbs ${climber.moved} to ${ordinal(climber.place)} in the league`);
+      climbs.unshift(
+        `${name(climber.playerId)} climbs ${climber.moved} to ${ordinal(climber.place)} in the league`,
+      );
     }
 
     leagueCard = {

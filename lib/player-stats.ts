@@ -43,7 +43,7 @@ export const getPlayerRecords = async (): Promise<PlayerRecord[]> => {
             points: row.points ?? 0,
           },
         ]
-      : []
+      : [],
   );
 };
 

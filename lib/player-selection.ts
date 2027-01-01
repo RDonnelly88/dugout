@@ -34,7 +34,7 @@ export function selectionOrder(
     activeOnly,
     search = "",
     playedOf,
-  }: { activeOnly: boolean; search?: string; playedOf: (player: Player) => number }
+  }: { activeOnly: boolean; search?: string; playedOf: (player: Player) => number },
 ): Player[] {
   const term = search.trim().toLowerCase();
   return players

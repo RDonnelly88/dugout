@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+
 import { cn } from "@/lib/utils";
 
 /**
@@ -30,7 +31,7 @@ export default function SectionHeading({
     <div className={cn("mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2", className)}>
       <div className="min-w-0">
         {(kicker || number !== undefined) && (
-          <p className="page-kicker mb-2 flex items-center gap-3">
+          <p className="mb-2 flex items-center gap-3 page-kicker">
             {number !== undefined && (
               <span className="scoreboard text-base tracking-normal">
                 {String(number).padStart(2, "0")}

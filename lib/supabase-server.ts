@@ -1,7 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { env } from "./env";
+
 import type { Database } from "./database.types";
+import { env } from "./env";
 
 /**
  * Request-scoped Supabase client for Server Components, Server Actions and
@@ -23,15 +24,13 @@ export async function supabaseServer() {
         getAll: () => cookieStore.getAll(),
         setAll: (all) => {
           try {
-            all.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
+            all.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
           } catch {
             // Server Components can't set cookies. Safe to swallow: the
             // middleware refreshes the session on every request instead.
           }
         },
       },
-    }
+    },
   );
 }

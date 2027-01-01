@@ -1,26 +1,21 @@
 "use client";
 
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Download } from "lucide-react";
 import { format } from "date-fns";
-import { getMatches, getPlayers } from "@/lib/db";
-import { useTeam } from "@/contexts/TeamContext";
-import { usePlayerRecords } from "@/hooks/usePlayerRecords";
-import { usePlayerRatings } from "@/hooks/usePlayerRatings";
-import { useSideNames } from "@/hooks/useSideNames";
-import { outcomeOf } from "@/lib/match-result";
-import { displayRating } from "@/lib/elo";
-import { winRate } from "@/lib/player-stats";
-import { downloadCsv, toCsv } from "@/lib/csv";
+import { Download } from "lucide-react";
+import { useState } from "react";
+
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useTeam } from "@/contexts/TeamContext";
+import { usePlayerRatings } from "@/hooks/usePlayerRatings";
+import { usePlayerRecords } from "@/hooks/usePlayerRecords";
+import { useSideNames } from "@/hooks/useSideNames";
+import { downloadCsv, toCsv } from "@/lib/csv";
+import { getMatches, getPlayers } from "@/lib/db";
+import { displayRating } from "@/lib/elo";
+import { outcomeOf } from "@/lib/match-result";
+import { winRate } from "@/lib/player-stats";
 
 /**
  * Take the data out.
@@ -80,8 +75,7 @@ export default function DataExport() {
 
   const exportMatches = () => {
     const byId = new Map(players.map((p) => [p.id, p.name]));
-    const names = (ids: string[]) =>
-      ids.map((id) => byId.get(id) ?? id).join(" · ");
+    const names = (ids: string[]) => ids.map((id) => byId.get(id) ?? id).join(" · ");
 
     // The team's current names for its sides, not the one stored on the match
     // — everything played before the names were configurable carries "Team A",
@@ -107,9 +101,7 @@ export default function DataExport() {
           <Download className="h-5 w-5 text-accent" />
           Export
         </CardTitle>
-        <CardDescription>
-          Take your results with you. Opens in any spreadsheet.
-        </CardDescription>
+        <CardDescription>Take your results with you. Opens in any spreadsheet.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-wrap items-center gap-3">
         <Button variant="outline" onClick={exportPlayers} disabled={!players.length}>

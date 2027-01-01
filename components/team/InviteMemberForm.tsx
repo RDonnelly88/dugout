@@ -1,14 +1,24 @@
-
 import { useState } from "react";
-import { useToast } from "@/hooks/use-toast";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
 import { Team } from "@/types/team";
 
 interface InviteMemberFormProps {
   currentTeam: Team;
-  inviteToTeam: (teamId: string, email: string, role: "admin" | "viewer") => Promise<{ error: any | null }>;
+  inviteToTeam: (
+    teamId: string,
+    email: string,
+    role: "admin" | "viewer",
+  ) => Promise<{ error: any | null }>;
   refetch: () => void;
 }
 
@@ -20,12 +30,12 @@ const InviteMemberForm = ({ currentTeam, inviteToTeam, refetch }: InviteMemberFo
 
   const handleInvite = async () => {
     if (!currentTeam || !inviteEmail.trim()) return;
-    
+
     setIsInviting(true);
-    
+
     try {
       const { error } = await inviteToTeam(currentTeam.id, inviteEmail, inviteRole);
-      
+
       if (error) {
         toast({
           title: "Invitation failed",
@@ -72,7 +82,7 @@ const InviteMemberForm = ({ currentTeam, inviteToTeam, refetch }: InviteMemberFo
           required
         />
       </div>
-      
+
       <div className="space-y-2">
         <label htmlFor="role" className="block text-sm font-medium">
           Role
@@ -90,7 +100,7 @@ const InviteMemberForm = ({ currentTeam, inviteToTeam, refetch }: InviteMemberFo
           </SelectContent>
         </Select>
       </div>
-      
+
       <Button type="submit" className="w-full" disabled={isInviting}>
         {isInviting ? "Inviting..." : "Invite Member"}
       </Button>

@@ -1,12 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { z } from "zod";
 import { Fingerprint, Loader2, Mail } from "lucide-react";
-import { useAuth } from "@/contexts/AuthContext";
-import { supabase } from "@/lib/supabase-browser";
-import { passkeyErrorMessage, supportsWebAuthn } from "@/lib/passkeys";
+import { useRouter, useSearchParams } from "next/navigation";
+import React, { useEffect, useState } from "react";
+import { z } from "zod";
+
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -19,6 +17,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAuth } from "@/contexts/AuthContext";
+import { passkeyErrorMessage, supportsWebAuthn } from "@/lib/passkeys";
+import { supabase } from "@/lib/supabase-browser";
 
 const emailSchema = z.email("Enter a valid email address");
 
@@ -156,24 +157,21 @@ const LoginForm = () => {
             <Card>
               <CardHeader>
                 <CardTitle>Login</CardTitle>
-                <CardDescription>
-                  Sign in to your account to continue
-                </CardDescription>
+                <CardDescription>Sign in to your account to continue</CardDescription>
               </CardHeader>
               <form onSubmit={handleLogin}>
                 <CardContent className="space-y-4">
                   {error && (
                     <p
                       role="alert"
-                      className="p-3 bg-loss/10 border border-loss/20 rounded-md text-loss text-sm"
+                      className="rounded-md border border-loss/20 bg-loss/10 p-3 text-sm text-loss"
                     >
                       {error}
                     </p>
                   )}
                   {linkSentTo && (
-                    <output className="block p-3 bg-accent/10 border border-accent/20 rounded-md text-accent text-sm">
-                      Link sent to {linkSentTo}. It works once and expires
-                      shortly.
+                    <output className="block rounded-md border border-accent/20 bg-accent/10 p-3 text-sm text-accent">
+                      Link sent to {linkSentTo}. It works once and expires shortly.
                     </output>
                   )}
                   <div className="space-y-2">
@@ -205,7 +203,7 @@ const LoginForm = () => {
                     {loading ? "Signing in..." : "Sign In"}
                   </Button>
 
-                  <div className="flex items-center gap-3 w-full text-xs text-muted-foreground">
+                  <div className="flex w-full items-center gap-3 text-xs text-muted-foreground">
                     <span className="h-px flex-1 bg-border" />
                     or
                     <span className="h-px flex-1 bg-border" />
@@ -222,12 +220,12 @@ const LoginForm = () => {
                   >
                     {linkPending ? (
                       <>
-                        <Loader2 className="h-4 w-4 mr-2 animate-spin" aria-hidden />
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />
                         Sending…
                       </>
                     ) : (
                       <>
-                        <Mail className="h-4 w-4 mr-2" aria-hidden />
+                        <Mail className="mr-2 h-4 w-4" aria-hidden />
                         Email me a sign-in link
                       </>
                     )}
@@ -246,12 +244,12 @@ const LoginForm = () => {
                     >
                       {passkeyPending ? (
                         <>
-                          <Loader2 className="h-4 w-4 mr-2 animate-spin" aria-hidden />
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />
                           Waiting for your device…
                         </>
                       ) : (
                         <>
-                          <Fingerprint className="h-4 w-4 mr-2" aria-hidden />
+                          <Fingerprint className="mr-2 h-4 w-4" aria-hidden />
                           Use a passkey
                         </>
                       )}
@@ -266,16 +264,14 @@ const LoginForm = () => {
             <Card>
               <CardHeader>
                 <CardTitle>Sign Up</CardTitle>
-                <CardDescription>
-                  Create an account to get started
-                </CardDescription>
+                <CardDescription>Create an account to get started</CardDescription>
               </CardHeader>
               <form onSubmit={handleSignup}>
                 <CardContent className="space-y-4">
                   {error && (
                     <p
                       role="alert"
-                      className="p-3 bg-loss/10 border border-loss/20 rounded-md text-loss text-sm"
+                      className="rounded-md border border-loss/20 bg-loss/10 p-3 text-sm text-loss"
                     >
                       {error}
                     </p>

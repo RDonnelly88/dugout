@@ -1,9 +1,9 @@
-import { supabaseServer } from "@/lib/supabase-server";
-import { mapSupabaseMatchToMatch } from "@/lib/supabase-utils";
-import { cardFonts } from "@/lib/share-card-image";
-import { wrappedImage } from "@/lib/wrapped-image";
 import { pointValues } from "@/lib/season-positions";
 import { seasonWrapped } from "@/lib/season-wrapped";
+import { cardFonts } from "@/lib/share-card-image";
+import { supabaseServer } from "@/lib/supabase-server";
+import { mapSupabaseMatchToMatch } from "@/lib/supabase-utils";
+import { wrappedImage } from "@/lib/wrapped-image";
 
 /**
  * A player's season wrapped, as a PNG for sending to the group.
@@ -18,7 +18,7 @@ export const runtime = "nodejs";
 
 export async function GET(
   _request: Request,
-  { params }: { params: Promise<{ seasonId: string; playerId: string }> }
+  { params }: { params: Promise<{ seasonId: string; playerId: string }> },
 ) {
   const { seasonId, playerId } = await params;
   const supabase = await supabaseServer();
@@ -35,10 +35,7 @@ export async function GET(
   const [{ data: squad }, { data: history }, { data: table }] = await Promise.all([
     supabase.from("players").select("id, name").eq("team_id", season.team_id),
     supabase.from("matches").select("*").eq("team_id", season.team_id),
-    supabase
-      .from("season_player_stats")
-      .select("wins, draws, points")
-      .eq("season_id", seasonId),
+    supabase.from("season_player_stats").select("wins, draws, points").eq("season_id", seasonId),
   ]);
 
   const names = new Map((squad ?? []).map((p) => [p.id, p.name]));
@@ -47,13 +44,13 @@ export async function GET(
       wins: row.wins ?? 0,
       draws: row.draws ?? 0,
       points: row.points ?? 0,
-    }))
+    })),
   );
   const story = seasonWrapped(
     (history ?? []).map(mapSupabaseMatchToMatch),
     seasonId,
     playerId,
-    values
+    values,
   );
   if (!story) return new Response("They did not play in this season", { status: 404 });
 
@@ -67,6 +64,6 @@ export async function GET(
       nemesisName: story.nemesis ? names.get(story.nemesis.playerId) : undefined,
       values,
     },
-    await cardFonts()
+    await cardFonts(),
   );
 }

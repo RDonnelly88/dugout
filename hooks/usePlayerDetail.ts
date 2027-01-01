@@ -1,10 +1,11 @@
+import { useQuery } from "@tanstack/react-query";
 import { useRouter, useParams } from "next/navigation";
 import { useCallback } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { getPlayer, getMatches, getSeasons } from "@/lib/db";
-import { Match } from "@/types";
+
 import { useTeam } from "@/contexts/TeamContext";
+import { getPlayer, getMatches, getSeasons } from "@/lib/db";
 import { resultFor, sideOf } from "@/lib/match-result";
+import { Match } from "@/types";
 
 /**
  * What a player's page reads: the player, and the squad's matches and seasons
@@ -44,7 +45,7 @@ export const usePlayerDetail = () => {
       const side = id ? sideOf(match, id) : null;
       return side ? { side, result: resultFor(match, id!) } : undefined;
     },
-    [id]
+    [id],
   );
 
   return {

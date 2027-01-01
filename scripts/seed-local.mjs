@@ -26,7 +26,7 @@ try {
     execSync("supabase status -o json", {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
-    })
+    }),
   );
   ({ API_URL: API, SERVICE_ROLE_KEY: SERVICE } = status);
 } catch {
@@ -79,9 +79,7 @@ async function rest(path, init) {
 // Reuse the account if it survived a previous run and reset its password,
 // rather than deleting and recreating it. A delete that soft-deletes leaves
 // the address registered, and the next create then fails with email_exists.
-const listed = await (
-  await fetch(`${API}/auth/v1/admin/users`, { headers: admin })
-).json();
+const listed = await (await fetch(`${API}/auth/v1/admin/users`, { headers: admin })).json();
 
 let user = (listed.users ?? []).find((u) => u.email === EMAIL);
 
@@ -132,8 +130,18 @@ await rest("team_members", {
 });
 
 const NAMES = [
-  "Baz", "Deano", "Keeper", "Macca", "Nobby", "Ollie",
-  "Pikey", "Ritchie", "Scouse", "Tosh", "Vinny", "Woody",
+  "Baz",
+  "Deano",
+  "Keeper",
+  "Macca",
+  "Nobby",
+  "Ollie",
+  "Pikey",
+  "Ritchie",
+  "Scouse",
+  "Tosh",
+  "Vinny",
+  "Woody",
 ];
 
 const players = await rest("players", {
@@ -146,7 +154,7 @@ const players = await rest("players", {
       is_active: i < NAMES.length - 2,
       // Spread across the scale so "even by skill" has work to do.
       skill_level: 1 + (i % 5),
-    }))
+    })),
   ),
 });
 
@@ -185,7 +193,7 @@ const seasons = await rest("seasons", {
       end_date: to === null ? null : new Date(anchor - to * DAY).toISOString(),
       is_current: to === null,
       is_finished: to !== null,
-    }))
+    })),
   ),
 });
 
@@ -209,17 +217,13 @@ const RETIRED_AFTER = 0.66;
 const retired = new Set(players.slice(-2).map((p) => p.id));
 
 function fixture(seasonId, date, progress) {
-  const available =
-    progress > RETIRED_AFTER
-      ? players.filter((p) => !retired.has(p.id))
-      : players;
+  const available = progress > RETIRED_AFTER ? players.filter((p) => !retired.has(p.id)) : players;
 
   const playing = shuffled(available).slice(0, 10);
   const a = playing.slice(0, 5);
   const b = playing.slice(5);
 
-  const rate = (side) =>
-    side.reduce((sum, p) => sum + strength.get(p.id), 0) / side.length;
+  const rate = (side) => side.reduce((sum, p) => sum + strength.get(p.id), 0) / side.length;
   const edge = rate(a) - rate(b);
 
   // A five-a-side ends somewhere in the low single figures; the edge nudges
@@ -242,12 +246,15 @@ function fixture(seasonId, date, progress) {
     status: "completed",
     season_id: seasonId,
     team_id: team.id,
-    notes: rand() < 0.15 ? pick([
-      "Pitch flooded, played through it.",
-      "Nobby went in goal after ten minutes.",
-      "Two nil down at half time.",
-      "Last-minute winner.",
-    ]) : null,
+    notes:
+      rand() < 0.15
+        ? pick([
+            "Pitch flooded, played through it.",
+            "Nobby went in goal after ten minutes.",
+            "Two nil down at half time.",
+            "Last-minute winner.",
+          ])
+        : null,
   };
 }
 
@@ -268,5 +275,5 @@ await rest("matches", { method: "POST", body: JSON.stringify(fixtures) });
 
 console.log(
   `Seeded ${players.length} players, ${seasons.length} seasons and ${fixtures.length} matches.\n` +
-    `Sign in at http://localhost:3000/login as ${EMAIL} / ${PASSWORD}`
+    `Sign in at http://localhost:3000/login as ${EMAIL} / ${PASSWORD}`,
 );

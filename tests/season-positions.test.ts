@@ -1,15 +1,11 @@
 import { describe, expect, it } from "vitest";
+
 import { pointValues, seasonPositions, seasonTable } from "@/lib/season-positions";
 import type { Match } from "@/types";
 
 let n = 0;
 /** A result with no score, which is how most are recorded. */
-function night(
-  a: string[],
-  b: string[],
-  outcome: "a" | "b" | "draw",
-  date: string
-): Match {
+function night(a: string[], b: string[], outcome: "a" | "b" | "draw", date: string): Match {
   n++;
   return {
     id: `m${n}`,
@@ -62,10 +58,7 @@ describe("pointValues", () => {
 
 describe("seasonPositions", () => {
   it("counts a result nobody wrote the score down for", () => {
-    const { matches, lines } = seasonPositions(
-      [night(["x"], ["y"], "a", "2026-01-06")],
-      VALUES
-    );
+    const { matches, lines } = seasonPositions([night(["x"], ["y"], "a", "2026-01-06")], VALUES);
 
     expect(matches).toHaveLength(1);
     expect(lines.find((l) => l.playerId === "x")!.positions).toEqual([1]);
@@ -74,11 +67,8 @@ describe("seasonPositions", () => {
 
   it("ranks by the league's rules, so level points go to more games played", () => {
     const { lines } = seasonPositions(
-      [
-        night(["x", "z"], ["y"], "draw", "2026-01-06"),
-        night(["x"], ["w"], "draw", "2026-01-13"),
-      ],
-      VALUES
+      [night(["x", "z"], ["y"], "draw", "2026-01-06"), night(["x"], ["w"], "draw", "2026-01-13")],
+      VALUES,
     );
 
     // After night two x has 2 points from 2, z and y 1 point from 1, w 1 from 1.
@@ -91,11 +81,8 @@ describe("seasonPositions", () => {
 
   it("leaves a player off the chart until their first game", () => {
     const { lines } = seasonPositions(
-      [
-        night(["x"], ["y"], "a", "2026-01-06"),
-        night(["late"], ["y"], "a", "2026-01-13"),
-      ],
-      VALUES
+      [night(["x"], ["y"], "a", "2026-01-06"), night(["late"], ["y"], "a", "2026-01-13")],
+      VALUES,
     );
 
     expect(lines.find((l) => l.playerId === "late")!.positions).toEqual([null, 1]);
@@ -122,7 +109,7 @@ describe("seasonPositions", () => {
         night(["c"], ["b"], "a", "2026-01-13"),
         night(["c"], ["a"], "a", "2026-01-20"),
       ],
-      VALUES
+      VALUES,
     );
 
     expect(lines.map((l) => l.playerId)).toEqual(["c", "a", "b"]);
@@ -132,18 +119,15 @@ describe("seasonPositions", () => {
 describe("seasonTable", () => {
   it("counts each player's line of the table from the matches", () => {
     const rows = seasonTable(
-      [
-        night(["ally"], ["sam"], "a", "2026-01-01"),
-        night(["ally"], ["sam"], "draw", "2026-01-08"),
-      ],
-      VALUES
+      [night(["ally"], ["sam"], "a", "2026-01-01"), night(["ally"], ["sam"], "draw", "2026-01-08")],
+      VALUES,
     );
 
     expect(rows).toEqual(
       expect.arrayContaining([
         { playerId: "ally", points: 4, played: 2, wins: 1, draws: 1 },
         { playerId: "sam", points: 1, played: 2, wins: 0, draws: 1 },
-      ])
+      ]),
     );
   });
 
@@ -155,14 +139,19 @@ describe("seasonTable", () => {
       night(["ally", "dan"], ["sam", "chris"], "draw", "2026-01-15"),
     ];
     const { lines } = seasonPositions(matches, VALUES);
-    const order = [...seasonTable(matches, VALUES)].sort((x, y) => y.points - x.points || y.played - x.played || y.wins - x.wins);
+    const order = [...seasonTable(matches, VALUES)].sort(
+      (x, y) => y.points - x.points || y.played - x.played || y.wins - x.wins,
+    );
 
     expect(lines.map((line) => line.playerId)).toEqual(order.map((row) => row.playerId));
   });
 
   it("leaves out a fixture nobody has played", () => {
-    const fixture = { ...night(["ally"], ["sam"], "a", "2026-02-01"), status: "scheduled" as const, outcome: undefined };
+    const fixture = {
+      ...night(["ally"], ["sam"], "a", "2026-02-01"),
+      status: "scheduled" as const,
+      outcome: undefined,
+    };
     expect(seasonTable([fixture], VALUES)).toEqual([]);
   });
 });
-

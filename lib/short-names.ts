@@ -16,6 +16,6 @@ export function shortNames(players: { id: string; name: string }[]): Map<string,
     players.map(({ id, name }) => [
       id,
       count.get(first(name).toLowerCase())! > 1 ? name.trim() : first(name),
-    ])
+    ]),
   );
 }

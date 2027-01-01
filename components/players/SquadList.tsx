@@ -1,30 +1,32 @@
 "use client";
 
-import Link from "next/link";
-import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Edit, Plus, Trash2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import React from "react";
+
+import ActiveSwitch from "@/components/players/ActiveSwitch";
 import PlayerAvatar from "@/components/players/PlayerAvatar";
 import PlayerSeasonStars from "@/components/players/PlayerSeasonStars";
 import ResultStrip from "@/components/players/ResultStrip";
-import ActiveSwitch from "@/components/players/ActiveSwitch";
 import TransitionLink from "@/components/TransitionLink";
-import { usePlayerRecords } from "@/hooks/usePlayerRecords";
-import { usePlayerRatings } from "@/hooks/usePlayerRatings";
-import { useRecentResults } from "@/hooks/useRecentResults";
+import { Button } from "@/components/ui/button";
 import { useTeam } from "@/contexts/TeamContext";
-import { usePermission } from "@/lib/permission-utils";
-import { getMatches } from "@/lib/db";
+import { usePlayerRatings } from "@/hooks/usePlayerRatings";
+import { usePlayerRecords } from "@/hooks/usePlayerRecords";
+import { useRecentResults } from "@/hooks/useRecentResults";
 import { RECENT_MATCHES } from "@/lib/config";
+import { getMatches } from "@/lib/db";
 import { displayRating } from "@/lib/elo";
 import { matchExpectations, playerLedgers, signedWins } from "@/lib/expected-wins";
+import { usePermission } from "@/lib/permission-utils";
 import { orderPlayers, type PlayerSort } from "@/lib/player-order";
 import { winRate } from "@/lib/player-stats";
 import { withinTimeline } from "@/lib/timeline";
 import { cn } from "@/lib/utils";
-import { isActivePlayer, scopeTo, type ActiveScope } from "./ActiveFilter";
 import type { Player, SeasonPlayerStats } from "@/types";
+
+import { isActivePlayer, scopeTo, type ActiveScope } from "./ActiveFilter";
 
 /**
  * The squad as a list a thumb can run down: a face, a full name, the last
@@ -71,14 +73,14 @@ export default function SquadList({
     () =>
       playerLedgers(
         withinTimeline(matches, { kind: "recent", matches: RECENT_MATCHES }),
-        matchExpectations(matches)
+        matchExpectations(matches),
       ),
-    [matches]
+    [matches],
   );
 
   const rows = React.useMemo(() => {
     const matching = scopeTo(players, scope).filter((player) =>
-      player.name.toLowerCase().includes(searchTerm.toLowerCase())
+      player.name.toLowerCase().includes(searchTerm.toLowerCase()),
     );
     return orderPlayers(
       matching.map((player) => {
@@ -92,7 +94,7 @@ export default function SquadList({
           wins: record.wins,
         };
       }),
-      sort
+      sort,
     );
   }, [players, scope, searchTerm, sort, recentOdds, recordFor, ratingFor]);
 
@@ -134,14 +136,24 @@ export default function SquadList({
             case "odds":
               return player.aboveXw === undefined
                 ? { value: "—", label: "vs xW" }
-                : { value: signedWins(player.aboveXw), label: "vs xW", tone: player.aboveXw > 0 ? "text-win" : player.aboveXw < 0 ? "text-loss" : "" };
+                : {
+                    value: signedWins(player.aboveXw),
+                    label: "vs xW",
+                    tone: player.aboveXw > 0 ? "text-win" : player.aboveXw < 0 ? "text-loss" : "",
+                  };
             case "played":
               return { value: String(record.played), label: "games" };
             case "winRate":
-              return { value: record.played ? `${Math.round(winRate(record) * 100)}%` : "—", label: "won" };
+              return {
+                value: record.played ? `${Math.round(winRate(record) * 100)}%` : "—",
+                label: "won",
+              };
             default:
               return player.rating
-                ? { value: String(displayRating(player.rating.rating)), label: player.rating.unsettled ? "rough" : "rating" }
+                ? {
+                    value: String(displayRating(player.rating.rating)),
+                    label: player.rating.unsettled ? "rough" : "rating",
+                  }
                 : { value: "—", label: "rating" };
           }
         })();
@@ -149,24 +161,31 @@ export default function SquadList({
         const body = (
           <>
             {sort !== "name" && !managing && (
-              <span className="w-5 shrink-0 text-center text-sm font-semibold tabular text-muted-foreground">
+              <span className="tabular w-5 shrink-0 text-center text-sm font-semibold text-muted-foreground">
                 {index + 1}
               </span>
             )}
-            <PlayerAvatar name={player.name} image={player.image} size="md" className={cn(inactive && "opacity-60")} />
+            <PlayerAvatar
+              name={player.name}
+              image={player.image}
+              size="md"
+              className={cn(inactive && "opacity-60")}
+            />
             <span className="min-w-0 flex-1">
               <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                <span className={cn("font-semibold leading-tight", inactive && "text-muted-foreground")}>
+                <span
+                  className={cn("leading-tight font-semibold", inactive && "text-muted-foreground")}
+                >
                   {player.name}
                 </span>
                 <PlayerSeasonStars playerId={player.id} size="sm" />
                 {inactive && (
-                  <span className="rounded-full bg-surface-2 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                  <span className="rounded-full bg-surface-2 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
                     Not playing
                   </span>
                 )}
               </span>
-              <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground tabular">
+              <span className="tabular mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                 {run.length > 0 && <ResultStrip results={run} size="xs" />}
                 <span>
                   {season && season.played > 0
@@ -210,12 +229,17 @@ export default function SquadList({
                 shareAvatar
                 className={cn(
                   "focus-ring flex items-center gap-3 rounded-xl border bg-surface p-3 transition-colors hover:border-border-strong",
-                  index === 0 && sort === "rank" ? "border-accent/50" : "border-border"
+                  index === 0 && sort === "rank" ? "border-accent/50" : "border-border",
                 )}
               >
                 {body}
                 <span className="shrink-0 text-right">
-                  <span className={cn("block text-lg font-bold leading-none tabular", "tone" in figure && figure.tone)}>
+                  <span
+                    className={cn(
+                      "tabular block text-lg leading-none font-bold",
+                      "tone" in figure && figure.tone,
+                    )}
+                  >
                     {figure.value}
                   </span>
                   <span className="eyebrow mt-1 block">{figure.label}</span>

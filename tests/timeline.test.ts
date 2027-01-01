@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { withinTimeline } from "@/lib/timeline";
 import type { Match } from "@/types";
 
@@ -36,10 +37,7 @@ describe("withinTimeline", () => {
   });
 
   it("takes one season", () => {
-    expect(ids(withinTimeline(history, { kind: "season", seasonId: "s1" }))).toEqual([
-      "m1",
-      "m2",
-    ]);
+    expect(ids(withinTimeline(history, { kind: "season", seasonId: "s1" }))).toEqual(["m1", "m2"]);
   });
 
   it("takes the squad's last few results, not counting a fixture", () => {
@@ -48,16 +46,12 @@ describe("withinTimeline", () => {
 
   /** Counted back from the latest result, so a break does not empty it. */
   it("counts months back from the latest result rather than today", () => {
-    expect(ids(withinTimeline(history, { kind: "months", months: 6 }))).toEqual([
-      "m3",
-      "m4",
-      "m5",
-    ]);
+    expect(ids(withinTimeline(history, { kind: "months", months: 6 }))).toEqual(["m3", "m4", "m5"]);
   });
 
   it("takes a date range including both ends", () => {
     expect(
-      ids(withinTimeline(history, { kind: "range", from: "2025-06-03", to: "2026-02-03" }))
+      ids(withinTimeline(history, { kind: "range", from: "2025-06-03", to: "2026-02-03" })),
     ).toEqual(["m2", "m3", "m4"]);
   });
 

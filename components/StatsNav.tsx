@@ -1,7 +1,8 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { ArrowLeftRight, FlaskConical, Network, TrendingUp } from "lucide-react";
+import { usePathname } from "next/navigation";
+
 import PageTabs, { type PageTab } from "@/components/PageTabs";
 
 const PAGES: PageTab[] = [

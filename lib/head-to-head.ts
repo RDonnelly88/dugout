@@ -1,4 +1,5 @@
 import type { Match } from "@/types";
+
 import { outcomeOf } from "./match-result";
 
 export interface Tally {
@@ -36,11 +37,7 @@ const add = (tally: Tally, result: "win" | "draw" | "loss") => {
  *
  * A match where neither played, or only one did, counts towards neither tally.
  */
-export function headToHead(
-  matches: Match[],
-  playerA: string,
-  playerB: string
-): HeadToHead {
+export function headToHead(matches: Match[], playerA: string, playerB: string): HeadToHead {
   const together = empty();
   const against = empty();
 
@@ -74,5 +71,4 @@ export function headToHead(
 }
 
 /** Wins as a share of games played; nought games is nought, not a divide by zero. */
-export const rate = (tally: Tally): number =>
-  tally.played > 0 ? tally.wins / tally.played : 0;
+export const rate = (tally: Tally): number => (tally.played > 0 ? tally.wins / tally.played : 0);

@@ -1,13 +1,12 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-
 import { useEffect, useState } from "react";
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { addMatch } from "@/lib/db";
-import { useToast } from "@/hooks/use-toast";
-import { Match, Player } from "@/types";
 import { useTeam } from "@/contexts/TeamContext";
+import { useToast } from "@/hooks/use-toast";
 import { useSideNames } from "@/hooks/useSideNames";
+import { addMatch } from "@/lib/db";
+import { Match, Player } from "@/types";
 
 /**
  * What a fixture is before anybody has played it: two sides and a date.
@@ -34,21 +33,21 @@ export const useCreateMatch = () => {
   const { currentTeam } = useTeam();
   const sides = useSideNames();
 
-  const togglePlayer = (team: 'A' | 'B', playerId: string) => {
-    if (team === 'A') {
+  const togglePlayer = (team: "A" | "B", playerId: string) => {
+    if (team === "A") {
       if (teamA.includes(playerId)) {
-        setTeamA(teamA.filter(id => id !== playerId));
+        setTeamA(teamA.filter((id) => id !== playerId));
       } else {
         setTeamA([...teamA, playerId]);
       }
-      setTeamB(teamB.filter(id => id !== playerId));
+      setTeamB(teamB.filter((id) => id !== playerId));
     } else {
       if (teamB.includes(playerId)) {
-        setTeamB(teamB.filter(id => id !== playerId));
+        setTeamB(teamB.filter((id) => id !== playerId));
       } else {
         setTeamB([...teamB, playerId]);
       }
-      setTeamA(teamA.filter(id => id !== playerId));
+      setTeamA(teamA.filter((id) => id !== playerId));
     }
   };
 
@@ -64,7 +63,7 @@ export const useCreateMatch = () => {
       toast({
         title: "Not enough players",
         description: "You need at least 2 players to create teams.",
-        variant: "destructive"
+        variant: "destructive",
       });
       return;
     }
@@ -74,7 +73,7 @@ export const useCreateMatch = () => {
 
     toast({
       title: "Teams picked",
-      description: `${nextTeamA.length} against ${nextTeamB.length}.`
+      description: `${nextTeamA.length} against ${nextTeamB.length}.`,
     });
   };
 
@@ -83,14 +82,14 @@ export const useCreateMatch = () => {
     onSuccess: (data) => {
       // Invalidate all team-specific queries to ensure data is refreshed
       if (currentTeam) {
-        queryClient.invalidateQueries({ queryKey: ['matches', currentTeam.id] });
+        queryClient.invalidateQueries({ queryKey: ["matches", currentTeam.id] });
       }
-      
+
       const typedData = data as any;
       router.push(`/matches/${typedData.id}`);
       toast({
         title: "Match created",
-        description: "The match has been created successfully."
+        description: "The match has been created successfully.",
       });
     },
     onError: () => {
@@ -99,7 +98,7 @@ export const useCreateMatch = () => {
         description: "Failed to create the match. Please try again.",
         variant: "destructive",
       });
-    }
+    },
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -132,24 +131,23 @@ export const useCreateMatch = () => {
       return;
     }
 
-    
     // No score. Nobody has played, and nought is a scoreline: a fixture
     // created nil-nil arrives at the recording screen with a complete score
     // already on it, and a complete score overrules the result being clicked.
     const matchData: NewMatch = {
       teamA: {
         name: sides.A,
-        players: teamA
+        players: teamA,
       },
       teamB: {
         name: sides.B,
-        players: teamB
+        players: teamB,
       },
       date: date.toISOString(),
       status: "scheduled",
       outcome: null,
       seasonId: seasonId === "none" ? undefined : seasonId,
-      teamId: currentTeam.id
+      teamId: currentTeam.id,
     };
 
     createMatchMutation.mutate(matchData);
@@ -165,6 +163,6 @@ export const useCreateMatch = () => {
     togglePlayer,
     randomizeTeams,
     createMatchMutation,
-    handleSubmit
+    handleSubmit,
   };
 };

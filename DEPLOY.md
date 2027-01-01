@@ -3,13 +3,13 @@
 **This project is deployed.** What follows is how to operate it, then how it was
 provisioned in case it ever needs recreating.
 
-| | |
-|---|---|
-| **App** | https://the-dugout-fives.vercel.app |
-| **Repo** | `RDonnelly88/dugout` |
-| **Vercel project** | `dugout`, team *Ross' projects*, functions pinned to `lhr1`, Node 24 |
-| **Supabase project** | `5s Tracker`, ref `zeuepyucpafcjibsofec`, region `eu-west-2` |
-| **Auth** | password, email magic link, passkeys |
+|                      |                                                                      |
+| -------------------- | -------------------------------------------------------------------- |
+| **App**              | https://the-dugout-fives.vercel.app                                  |
+| **Repo**             | `RDonnelly88/dugout`                                                 |
+| **Vercel project**   | `dugout`, team _Ross' projects_, functions pinned to `lhr1`, Node 24 |
+| **Supabase project** | `5s Tracker`, ref `zeuepyucpafcjibsofec`, region `eu-west-2`         |
+| **Auth**             | password, email magic link, passkeys                                 |
 
 [Vercel dashboard](https://vercel.com/ross-projects-062c1bee/dugout) ·
 [Supabase dashboard](https://supabase.com/dashboard/project/zeuepyucpafcjibsofec)
@@ -45,10 +45,10 @@ every query.
 
 Two, both needed in all three environments:
 
-| Name | Value |
-|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | `https://zeuepyucpafcjibsofec.supabase.co` |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | from Project Settings → API Keys |
+| Name                            | Value                                      |
+| ------------------------------- | ------------------------------------------ |
+| `NEXT_PUBLIC_SUPABASE_URL`      | `https://zeuepyucpafcjibsofec.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | from Project Settings → API Keys           |
 
 ```bash
 npx vercel env add NEXT_PUBLIC_SUPABASE_URL production
@@ -66,9 +66,9 @@ bundle.
 
 Supabase → Authentication → URL Configuration:
 
-| Field | Value |
-|---|---|
-| Site URL | the production URL |
+| Field         | Value                                                                       |
+| ------------- | --------------------------------------------------------------------------- |
+| Site URL      | the production URL                                                          |
 | Redirect URLs | the production URL, plus `https://*-<your-team>.vercel.app/**` for previews |
 
 Without the wildcard, sign-in on a preview deployment bounces back to
@@ -78,9 +78,9 @@ localhost.
 
 Supabase → Authentication → URL Configuration:
 
-| Field | Value |
-|---|---|
-| Site URL | `https://the-dugout-fives.vercel.app` |
+| Field         | Value                                                                                                      |
+| ------------- | ---------------------------------------------------------------------------------------------------------- |
+| Site URL      | `https://the-dugout-fives.vercel.app`                                                                      |
 | Redirect URLs | the same, plus `/auth/callback`, plus `https://dugout-*-ross-projects-062c1bee.vercel.app/**` for previews |
 
 Without the wildcard, sign-in on a preview deployment bounces back to

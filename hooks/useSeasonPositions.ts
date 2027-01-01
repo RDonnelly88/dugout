@@ -1,8 +1,9 @@
-import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
+
+import { useTeam } from "@/contexts/TeamContext";
 import { getMatches, getPlayers, getSeasonPlayerStats } from "@/lib/db";
 import { pointValues, seasonPositions } from "@/lib/season-positions";
-import { useTeam } from "@/contexts/TeamContext";
 import type { Player } from "@/types";
 
 export interface PositionLine {
@@ -43,7 +44,7 @@ export function useSeasonPositions(seasonId: string) {
     const byId = new Map(players.map((p) => [p.id, p]));
     const { matches: steps, lines } = seasonPositions(
       matches.filter((m) => m.seasonId === seasonId),
-      values
+      values,
     );
     return {
       matches: steps,

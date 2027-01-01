@@ -1,7 +1,8 @@
-import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getPlayers } from "@/lib/db";
+import { useMemo } from "react";
+
 import { useTeam } from "@/contexts/TeamContext";
+import { getPlayers } from "@/lib/db";
 import { shortNames } from "@/lib/short-names";
 
 /**

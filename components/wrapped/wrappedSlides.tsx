@@ -1,21 +1,23 @@
+import { format, parseISO } from "date-fns";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { format, parseISO } from "date-fns";
+
 import PlayerAvatar from "@/components/players/PlayerAvatar";
 import RollingNumber from "@/components/RollingNumber";
+import ShareImageButton from "@/components/ShareImageButton";
 import Stamp from "@/components/ui/stamp";
 import LuckBar from "@/components/xw/LuckBar";
 import Verdict from "@/components/xw/Verdict";
-import ShareImageButton from "@/components/ShareImageButton";
 import { displayRating } from "@/lib/elo";
 import { signedWins } from "@/lib/expected-wins";
 import { pointsPerGame, ppg } from "@/lib/measure";
+import type { PointValues } from "@/lib/season-positions";
 import type { Wrapped } from "@/lib/season-wrapped";
 import { cn } from "@/lib/utils";
 import type { Player, Season, SeasonPlayerStats } from "@/types";
-import type { Slide } from "./WrappedStory";
+
 import PlayerWeb from "./PlayerWeb";
-import type { PointValues } from "@/lib/season-positions";
+import type { Slide } from "./WrappedStory";
 
 /**
  * The small tracked-out label at the top of a card. Not `.eyebrow`, which is
@@ -68,8 +70,22 @@ function Journey({ positions, of }: { positions: (number | null)[]; of: number }
       className="w-full overflow-visible"
       aria-hidden
     >
-      <line x1={0} x2={width} y1={0} y2={0} className="stroke-border-strong" strokeDasharray="4 4" />
-      <line x1={0} x2={width} y1={height} y2={height} className="stroke-border-strong" strokeDasharray="4 4" />
+      <line
+        x1={0}
+        x2={width}
+        y1={0}
+        y2={0}
+        className="stroke-border-strong"
+        strokeDasharray="4 4"
+      />
+      <line
+        x1={0}
+        x2={width}
+        y1={height}
+        y2={height}
+        className="stroke-border-strong"
+        strokeDasharray="4 4"
+      />
       {/* Top and bottom of the table, so the line has a scale to read. */}
       <text x={0} y={-16} className="fill-muted-foreground font-mono text-[11px]">
         1st
@@ -94,7 +110,7 @@ function Tile({ label, value, tone }: { label: string; value: ReactNode; tone?: 
   return (
     <div className="rounded-xl border border-border bg-background/85 p-3">
       <div className={cn("scoreboard text-3xl", tone)}>{value}</div>
-      <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+      <div className="mt-1 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
         {label}
       </div>
     </div>
@@ -154,14 +170,14 @@ export function wrappedSlides({
     tone: "sheet",
     content: (
       <Card label="The record">
-        <div className="scoreboard flex items-baseline gap-3 text-7xl">
+        <div className="flex items-baseline gap-3 scoreboard text-7xl">
           <span className="text-win">{record.wins}</span>
           <span className="text-4xl text-muted-foreground">–</span>
           <span className="text-draw">{record.draws}</span>
           <span className="text-4xl text-muted-foreground">–</span>
           <span className="text-loss">{record.losses}</span>
         </div>
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+        <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
           Won · drawn · lost
         </p>
         {story.place && (
@@ -196,9 +212,7 @@ export function wrappedSlides({
       tone: "plain",
       content: (
         <Card label="Up and down the table">
-          <h2 className={HEADLINE}>
-            As high as {ordinal(best.position)}
-          </h2>
+          <h2 className={HEADLINE}>As high as {ordinal(best.position)}</h2>
           <p className={BODY}>
             {best.night === 1
               ? "Straight from the first night."
@@ -231,7 +245,7 @@ export function wrappedSlides({
             <span
               className={cn(
                 "scoreboard text-3xl",
-                change > 0 ? "text-win" : change < 0 ? "text-loss" : "text-muted-foreground"
+                change > 0 ? "text-win" : change < 0 ? "text-loss" : "text-muted-foreground",
               )}
             >
               {change > 0 ? "+" : change < 0 ? "−" : "±"}
@@ -260,16 +274,30 @@ export function wrappedSlides({
           {mate && story.partner && (
             <div className="flex flex-col gap-3">
               <div className="flex -space-x-3">
-                <PlayerAvatar name={name} image={player.image} size="lg" className="ring-4 ring-surface" />
-                <PlayerAvatar name={mate.name} image={mate.image} size="lg" className="ring-4 ring-surface" />
+                <PlayerAvatar
+                  name={name}
+                  image={player.image}
+                  size="lg"
+                  className="ring-4 ring-surface"
+                />
+                <PlayerAvatar
+                  name={mate.name}
+                  image={mate.image}
+                  size="lg"
+                  className="ring-4 ring-surface"
+                />
               </div>
-              <h2 className={HEADLINE}>{first} &amp; {mate.name.split(/\s+/)[0]}</h2>
+              <h2 className={HEADLINE}>
+                {first} &amp; {mate.name.split(/\s+/)[0]}
+              </h2>
               <p className={BODY}>
-                {story.partner.ledger.wins}W {story.partner.ledger.draws}D {story.partner.ledger.losses}L in{" "}
-                {plural(story.partner.ledger.played, "game")} together
+                {story.partner.ledger.wins}W {story.partner.ledger.draws}D{" "}
+                {story.partner.ledger.losses}L in {plural(story.partner.ledger.played, "game")}{" "}
+                together
                 {values && (
                   <>
-                    {" "}— {ppg(pointsPerGame(story.partner.ledger, values))} points a game, against{" "}
+                    {" "}
+                    — {ppg(pointsPerGame(story.partner.ledger, values))} points a game, against{" "}
                     {ppg(ownPpg)} across the season
                   </>
                 )}
@@ -330,8 +358,9 @@ export function wrappedSlides({
           <PlayerAvatar name={nemesis.name} image={nemesis.image} size="xl" />
           <h2 className={HEADLINE}>{nemesis.name}</h2>
           <p className={BODY}>
-            {plural(story.nemesis.ledger.played, "game")} on the other side: {story.nemesis.ledger.wins}W{" "}
-            {story.nemesis.ledger.draws}D {story.nemesis.ledger.losses}L
+            {plural(story.nemesis.ledger.played, "game")} on the other side:{" "}
+            {story.nemesis.ledger.wins}W {story.nemesis.ledger.draws}D {story.nemesis.ledger.losses}
+            L
             {values && (
               <>
                 , {ppg(pointsPerGame(story.nemesis.ledger, values))} points a game against{" "}
@@ -373,9 +402,9 @@ export function wrappedSlides({
           {signedWins(record.above)} <span className="text-2xl font-bold">wins</span>
         </h2>
         <p className={BODY}>
-          Before every kick-off the ratings gave {first}&apos;s side a chance. Added up, they expected{" "}
-          {record.expected.toFixed(1)} wins; {first} came away with {record.actual.toFixed(1)}, a draw
-          counting half.
+          Before every kick-off the ratings gave {first}&apos;s side a chance. Added up, they
+          expected {record.expected.toFixed(1)} wins; {first} came away with{" "}
+          {record.actual.toFixed(1)}, a draw counting half.
         </p>
         <LuckBar ledger={record} />
         <Verdict verdict={record.verdict} />

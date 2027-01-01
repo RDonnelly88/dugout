@@ -40,7 +40,7 @@ export function Var({ children }: { children: ReactNode }) {
  */
 export function Sup({ children }: { children: ReactNode }) {
   return (
-    <span className="relative -top-[0.75em] ml-0.5 inline-block whitespace-nowrap text-[0.72em] leading-none">
+    <span className="relative -top-[0.75em] ml-0.5 inline-block text-[0.72em] leading-none whitespace-nowrap">
       {children}
     </span>
   );
@@ -65,7 +65,7 @@ export function Line({
 }) {
   return (
     <>
-      <dt className="self-center justify-self-end whitespace-nowrap text-right text-muted-foreground">
+      <dt className="self-center justify-self-end text-right whitespace-nowrap text-muted-foreground">
         <Var>{name}</Var>
       </dt>
       <dd className="flex min-w-0 flex-wrap items-center whitespace-nowrap">

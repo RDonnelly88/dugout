@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
+
 import { chemistryFor, pick } from "@/lib/chemistry";
-import { ledger, matchExpectations, type Night } from "@/lib/expected-wins";
 import { XW } from "@/lib/config";
+import { ledger, matchExpectations, type Night } from "@/lib/expected-wins";
 import type { Match } from "@/types";
 
 let n = 0;
@@ -69,7 +70,7 @@ describe("chemistryFor", () => {
         match(["a", "bad"], ["x"], 0, 3),
         match(["a", "bad"], ["x"], 0, 3),
       ],
-      "a"
+      "a",
     );
 
     expect(result.withPlayers.map((e) => e.playerId)).toEqual(["good", "bad"]);
@@ -86,7 +87,8 @@ describe("pick", () => {
     actual,
     expected: 0.5,
   });
-  const games = (count: number, actual: number) => Array.from({ length: count }, () => night(actual));
+  const games = (count: number, actual: number) =>
+    Array.from({ length: count }, () => night(actual));
   const entries = [
     { playerId: "plenty", ledger: ledger(games(XW.minGames + 2, 1)) },
     { playerId: "some", ledger: ledger(games(XW.minGames, 0)) },

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { escapeCell, toCsv } from "@/lib/csv";
 
 describe("escapeCell", () => {
@@ -53,7 +54,7 @@ describe("toCsv", () => {
         { name: "Baz", points: 19 },
         { name: "Deano", points: 39 },
       ],
-      columns
+      columns,
     );
 
     expect(csv).toBe("Name,Points\r\nBaz,19\r\nDeano,39\r\n");

@@ -1,7 +1,8 @@
-import Link from "next/link";
 import { Sparkles } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
+
 import PlayerAvatar from "@/components/players/PlayerAvatar";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { sortPlayersByRank } from "@/lib/ranking-utils";
 import type { Player, SeasonPlayerStats } from "@/types";
 
@@ -25,7 +26,7 @@ export default function WrappedPicker({
   if (rows.length === 0) return null;
 
   return (
-    <Card id="wrapped" className="grain scroll-mt-24">
+    <Card id="wrapped" className="scroll-mt-24 grain">
       <CardHeader className="pb-3 sm:pb-3">
         <CardTitle className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-accent" />
@@ -36,7 +37,7 @@ export default function WrappedPicker({
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ul className="rail-track -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1">
+        <ul className="-mx-1 rail-track flex snap-x gap-2 overflow-x-auto px-1 pb-1">
           {rows.map((row) => {
             const player = byId.get(row.playerId);
             const name = player?.name ?? row.playerName;
@@ -52,7 +53,9 @@ export default function WrappedPicker({
                     size="md"
                     className="ring-2 ring-accent/40"
                   />
-                  <span className="w-full truncate text-xs font-medium">{name.split(/\s+/)[0]}</span>
+                  <span className="w-full truncate text-xs font-medium">
+                    {name.split(/\s+/)[0]}
+                  </span>
                 </Link>
               </li>
             );

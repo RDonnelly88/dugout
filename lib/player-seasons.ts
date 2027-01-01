@@ -1,6 +1,7 @@
+import type { Match, Season } from "@/types";
+
 import { outcomeOf, resultFor } from "./match-result";
 import { seasonPositions, type PointValues } from "./season-positions";
-import type { Match, Season } from "@/types";
 
 /** One season of a player's, as a line on their page. */
 export interface PlayerSeason {
@@ -25,7 +26,7 @@ export function playerSeasons(
   matches: Match[],
   seasons: Season[],
   playerId: string,
-  values: PointValues | null
+  values: PointValues | null,
 ): PlayerSeason[] {
   const rows: PlayerSeason[] = [];
   for (const season of seasons) {
@@ -52,6 +53,6 @@ export function playerSeasons(
     });
   }
   return rows.sort(
-    (a, b) => new Date(b.season.startDate).getTime() - new Date(a.season.startDate).getTime()
+    (a, b) => new Date(b.season.startDate).getTime() - new Date(a.season.startDate).getTime(),
   );
 }

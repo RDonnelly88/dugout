@@ -1,20 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Shirt } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { useEffect, useState } from "react";
+
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useTeam } from "@/contexts/TeamContext";
-import { usePermission } from "@/lib/permission-utils";
 import { SIDE_NAMES } from "@/lib/config";
+import { usePermission } from "@/lib/permission-utils";
 
 const MAX = 30;
 
@@ -112,9 +107,7 @@ export default function SideNamesCard() {
             {saving ? "Saving…" : "Save names"}
           </Button>
         ) : (
-          <p className="text-sm text-muted-foreground">
-            Only an admin can change these.
-          </p>
+          <p className="text-sm text-muted-foreground">Only an admin can change these.</p>
         )}
       </CardContent>
     </Card>

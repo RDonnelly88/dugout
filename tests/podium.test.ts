@@ -1,12 +1,9 @@
 import { describe, expect, it } from "vitest";
+
 import { ordinal, podium, winners } from "@/lib/podium";
 import type { SeasonChampion } from "@/types";
 
-const champion = (
-  playerName: string,
-  rank: number,
-  points: number
-): SeasonChampion =>
+const champion = (playerName: string, rank: number, points: number): SeasonChampion =>
   ({
     seasonId: "s1",
     seasonName: "Autumn",
@@ -68,8 +65,9 @@ describe("podium", () => {
 
   it("names every winner", () => {
     expect(
-      winners([champion("Alan", 1, 28), champion("Big Dave", 1, 28), champion("Boyd", 3, 19)])
-        .map((p) => p.playerName)
+      winners([champion("Alan", 1, 28), champion("Big Dave", 1, 28), champion("Boyd", 3, 19)]).map(
+        (p) => p.playerName,
+      ),
     ).toEqual(["Alan", "Big Dave"]);
   });
 });
@@ -77,7 +75,15 @@ describe("podium", () => {
 describe("ordinal", () => {
   it("suffixes the usual way", () => {
     expect([1, 2, 3, 4, 11, 12, 13, 21, 22].map(ordinal)).toEqual([
-      "1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd",
+      "1st",
+      "2nd",
+      "3rd",
+      "4th",
+      "11th",
+      "12th",
+      "13th",
+      "21st",
+      "22nd",
     ]);
   });
 });

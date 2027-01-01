@@ -24,6 +24,6 @@ export async function saveThemePreference(choice: ThemeChoice) {
     .from("user_settings")
     .upsert(
       { user_id: user.id, theme: choice, updated_at: new Date().toISOString() },
-      { onConflict: "user_id" }
+      { onConflict: "user_id" },
     );
 }

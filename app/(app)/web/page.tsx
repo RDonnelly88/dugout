@@ -1,20 +1,21 @@
 "use client";
 
-import { Suspense, useMemo } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { getMatches, getPlayers, getSeasons } from "@/lib/db";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useMemo } from "react";
+
+import SquadWeb from "@/components/lineups/SquadWeb";
+import PageHeader from "@/components/PageHeader";
+import ActiveFilter, { isActivePlayer, type ActiveScope } from "@/components/players/ActiveFilter";
+import StatsNav from "@/components/StatsNav";
+import { Card, CardContent } from "@/components/ui/card";
 import { useTeam } from "@/contexts/TeamContext";
+import { usePointValues } from "@/hooks/usePointValues";
 import { RECENT_MATCHES } from "@/lib/config";
+import { getMatches, getPlayers, getSeasons } from "@/lib/db";
 import { matchExpectations } from "@/lib/expected-wins";
 import { ringOrder, squadWeb } from "@/lib/squad-web";
 import { readTimeline, withinTimeline } from "@/lib/timeline";
-import { usePointValues } from "@/hooks/usePointValues";
-import SquadWeb from "@/components/lineups/SquadWeb";
-import PageHeader from "@/components/PageHeader";
-import StatsNav from "@/components/StatsNav";
-import ActiveFilter, { isActivePlayer, type ActiveScope } from "@/components/players/ActiveFilter";
-import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 /**
@@ -68,9 +69,12 @@ function SquadWebPage() {
   const scoped = useMemo(() => withinTimeline(matches, timeline), [matches, timeline]);
   const candidates = useMemo(
     () => players.filter((p) => scope === "all" || isActivePlayer(p)).map((p) => p.id),
-    [players, scope]
+    [players, scope],
   );
-  const web = useMemo(() => squadWeb(scoped, odds, new Set(candidates)), [scoped, odds, candidates]);
+  const web = useMemo(
+    () => squadWeb(scoped, odds, new Set(candidates)),
+    [scoped, odds, candidates],
+  );
   const seating = useMemo(() => ringOrder(web), [web]);
 
   /** Into the lab with the same stretch, on whoever was tapped. */
@@ -109,10 +113,10 @@ function SquadWebPage() {
                   aria-pressed={on}
                   onClick={() => update({ t: s.token })}
                   className={cn(
-                    "focus-ring whitespace-nowrap rounded-full border px-3 py-1 text-sm transition-colors",
+                    "focus-ring rounded-full border px-3 py-1 text-sm whitespace-nowrap transition-colors",
                     on
                       ? "border-accent bg-accent/15 text-foreground"
-                      : "border-border text-muted-foreground hover:text-foreground"
+                      : "border-border text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {s.name}
@@ -122,10 +126,13 @@ function SquadWebPage() {
           </fieldset>
         </div>
         <div className="flex items-center justify-between gap-3">
-          <span className="text-sm text-muted-foreground tabular">
+          <span className="tabular text-sm text-muted-foreground">
             {scoped.length} {scoped.length === 1 ? "match" : "matches"}
           </span>
-          <ActiveFilter value={scope} onChange={(next) => update({ a: next === "all" ? "all" : null })} />
+          <ActiveFilter
+            value={scope}
+            onChange={(next) => update({ a: next === "all" ? "all" : null })}
+          />
         </div>
       </div>
 

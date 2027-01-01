@@ -16,12 +16,10 @@ export interface Rankable {
  * @param players Array of anything carrying a placing’s four numbers
  * @returns Object mapping player IDs to their ranks
  */
-export const calculatePlayerRanks = <T extends Rankable>(
-  players: T[]
-): Record<string, number> => {
+export const calculatePlayerRanks = <T extends Rankable>(players: T[]): Record<string, number> => {
   // Filter out players with zero matches played
-  const activePlayers = players.filter(player => player.played > 0);
-  
+  const activePlayers = players.filter((player) => player.played > 0);
+
   // Sort by points (descending), then games played (descending if points are equal), then wins
   const sortedPlayers = [...activePlayers].sort((a, b) => {
     if (b.points !== a.points) {
@@ -33,24 +31,24 @@ export const calculatePlayerRanks = <T extends Rankable>(
     }
     return b.wins - a.wins;
   });
-  
+
   const playerRanks: Record<string, number> = {};
   let currentRank = 1;
-  
+
   // First player always gets rank 1
   if (sortedPlayers.length > 0) {
     playerRanks[sortedPlayers[0].playerId] = currentRank;
   }
-  
+
   // Calculate ranks for the rest of the players
   for (let i = 1; i < sortedPlayers.length; i++) {
     const prevPlayer = sortedPlayers[i - 1];
     const currentPlayer = sortedPlayers[i];
-    
+
     // If current player has same stats as previous, they get the same rank
     if (
-      prevPlayer.points === currentPlayer.points && 
-      prevPlayer.played === currentPlayer.played && 
+      prevPlayer.points === currentPlayer.points &&
+      prevPlayer.played === currentPlayer.played &&
       prevPlayer.wins === currentPlayer.wins
     ) {
       playerRanks[currentPlayer.playerId] = playerRanks[prevPlayer.playerId];
@@ -60,7 +58,7 @@ export const calculatePlayerRanks = <T extends Rankable>(
       playerRanks[currentPlayer.playerId] = currentRank;
     }
   }
-  
+
   return playerRanks;
 };
 
@@ -69,12 +67,10 @@ export const calculatePlayerRanks = <T extends Rankable>(
  * @param players Array of player stats
  * @returns Sorted array of players
  */
-export const sortPlayersByRank = <T extends Rankable>(
-  players: T[]
-): T[] => {
+export const sortPlayersByRank = <T extends Rankable>(players: T[]): T[] => {
   // Filter out players with zero matches played
-  const activePlayers = players.filter(player => player.played > 0);
-  
+  const activePlayers = players.filter((player) => player.played > 0);
+
   // Sort by points, then games played, then wins
   return [...activePlayers].sort((a, b) => {
     if (b.points !== a.points) {

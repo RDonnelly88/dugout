@@ -1,18 +1,18 @@
 "use client";
 
+import { ArrowLeft } from "lucide-react";
 import React from "react";
 
-import { ArrowLeft } from "lucide-react";
+import Confetti from "@/components/Confetti";
+import MatchHeader from "@/components/matches/MatchHeader";
+import MatchImpact from "@/components/matches/MatchImpact";
+import MatchNotFound from "@/components/matches/MatchNotFound";
+import MatchScore from "@/components/matches/MatchScore";
+import MatchStakes from "@/components/matches/MatchStakes";
+import TeamsList from "@/components/matches/TeamsList";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useMatchDetail } from "@/hooks/useMatchDetail";
-import MatchHeader from "@/components/matches/MatchHeader";
-import MatchScore from "@/components/matches/MatchScore";
-import TeamsList from "@/components/matches/TeamsList";
-import MatchStakes from "@/components/matches/MatchStakes";
-import MatchImpact from "@/components/matches/MatchImpact";
-import MatchNotFound from "@/components/matches/MatchNotFound";
-import Confetti from "@/components/Confetti";
 
 const MatchDetail = () => {
   const {
@@ -31,20 +31,20 @@ const MatchDetail = () => {
     updateMatchMutation,
     handleSaveResult,
     getPlayerName,
-    router
+    router,
   } = useMatchDetail();
 
   if (isLoadingMatch) {
     return (
       <div className="page-container">
-        <div className="flex items-center gap-2 mb-6">
+        <div className="mb-6 flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => router.back()}>
-            <ArrowLeft className="h-4 w-4 mr-1" />
+            <ArrowLeft className="mr-1 h-4 w-4" />
             Back
           </Button>
         </div>
-        <div className="sheen rounded-xl h-[300px] mb-8"></div>
-        <div className="sheen rounded-xl h-[400px]"></div>
+        <div className="sheen mb-8 h-[300px] rounded-xl"></div>
+        <div className="sheen h-[400px] rounded-xl"></div>
       </div>
     );
   }
@@ -57,15 +57,15 @@ const MatchDetail = () => {
   if (!match.teamA || !match.teamB) {
     return (
       <div className="page-container">
-        <div className="flex items-center gap-2 mb-6">
+        <div className="mb-6 flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => router.back()}>
-            <ArrowLeft className="h-4 w-4 mr-1" />
+            <ArrowLeft className="mr-1 h-4 w-4" />
             Back
           </Button>
         </div>
         <div className="p-6 text-center">
           <h2 className="text-xl font-medium">Invalid match data</h2>
-          <p className="text-muted-foreground mt-2">This match has incomplete team information.</p>
+          <p className="mt-2 text-muted-foreground">This match has incomplete team information.</p>
           <Button className="mt-4" onClick={() => router.back()}>
             Go Back
           </Button>
@@ -77,21 +77,17 @@ const MatchDetail = () => {
   const isCompleted = match.status === "completed";
 
   return (
-    <div className="page-container max-w-4xl mx-auto animate-slide-up">
+    <div className="page-container mx-auto max-w-4xl animate-slide-up">
       {showConfetti && <Confetti />}
-      
-      <div className="flex items-center gap-2 mb-6">
+
+      <div className="mb-6 flex items-center gap-2">
         <Button variant="ghost" size="sm" onClick={() => router.back()}>
-          <ArrowLeft className="h-4 w-4 mr-1" />
+          <ArrowLeft className="mr-1 h-4 w-4" />
           Back
         </Button>
       </div>
 
-      <MatchHeader
-        match={match}
-        isCompleted={isCompleted}
-        onEditClick={() => setIsEditing(true)}
-      />
+      <MatchHeader match={match} isCompleted={isCompleted} onEditClick={() => setIsEditing(true)} />
 
       <Card className="overflow-hidden">
         <CardContent className="p-0 sm:p-0">
@@ -105,7 +101,7 @@ const MatchDetail = () => {
             teamBScore={teamBScore}
             onScoreChange={{
               teamA: setTeamAScore,
-              teamB: setTeamBScore
+              teamB: setTeamBScore,
             }}
             onCancel={() => {
               setIsEditing(false);
@@ -125,16 +121,21 @@ const MatchDetail = () => {
       ) : (
         <>
           <TeamsList match={match} players={players} getPlayerName={getPlayerName} />
-          <MatchStakes teamA={match.teamA.players} teamB={match.teamB.players} players={players} className="mt-6" />
+          <MatchStakes
+            teamA={match.teamA.players}
+            teamB={match.teamB.players}
+            players={players}
+            className="mt-6"
+          />
         </>
       )}
 
       {/* Match Notes */}
       {match.notes && (
-        <Card className="shadow-lg mt-8">
+        <Card className="mt-8 shadow-lg">
           <CardContent>
-            <h3 className="text-lg font-semibold mb-3">Match Notes</h3>
-            <p className="text-muted-foreground whitespace-pre-wrap">{match.notes}</p>
+            <h3 className="mb-3 text-lg font-semibold">Match Notes</h3>
+            <p className="whitespace-pre-wrap text-muted-foreground">{match.notes}</p>
           </CardContent>
         </Card>
       )}

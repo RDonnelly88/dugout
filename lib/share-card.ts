@@ -1,7 +1,8 @@
+import type { Match, RecentResult } from "@/types";
+
 import { outcomeOf } from "./match-result";
 import { matchStory } from "./match-story";
 import { calculatePlayerRanks, sortPlayersByRank } from "./ranking-utils";
-import type { Match, RecentResult } from "@/types";
 
 /**
  * What a match looks like as a picture worth sending to the group.
@@ -189,7 +190,7 @@ export function shareCard(
   sideNames: { A: string; B: string },
   /** Undefined for a player deleted since, who is drawn as "Unknown". */
   nameOf: (playerId: string) => string | undefined,
-  tables: ShareTables = {}
+  tables: ShareTables = {},
 ): ShareCard | null {
   const outcome = outcomeOf(match);
   if (!outcome) return null;
@@ -231,7 +232,9 @@ export function shareCard(
   const rankOf = calculatePlayerRanks(tables.standings ?? []);
   const rankBefore = calculatePlayerRanks(tables.previous ?? []);
   const moved = (id: string) =>
-    rankOf[id] !== undefined && rankBefore[id] !== undefined ? rankBefore[id] - rankOf[id] : undefined;
+    rankOf[id] !== undefined && rankBefore[id] !== undefined
+      ? rankBefore[id] - rankOf[id]
+      : undefined;
   const names = (ids: string[]): SharePlayer[] =>
     ids.map((id) => ({
       // Deleted since, but they still had a shirt on the night, so they keep
@@ -247,7 +250,7 @@ export function shareCard(
     rows: T[] | undefined,
     figure: (row: T) => number,
     place: (row: T, index: number) => number,
-    shift?: (row: T) => number | undefined
+    shift?: (row: T) => number | undefined,
   ): ShareRow[] =>
     (rows ?? []).slice(0, TOP).map((row, index) => ({
       name: row.name,
@@ -265,7 +268,8 @@ export function shareCard(
       played: tables.played ?? [],
       season: tables.season,
       chanceA: tables.chanceA,
-      league: tables.previous && tables.standings ? { before: rankBefore, after: rankOf } : undefined,
+      league:
+        tables.previous && tables.standings ? { before: rankBefore, after: rankOf } : undefined,
       among: tables.active ? (id) => tables.active!.has(id) : undefined,
       nameOf,
     }),
@@ -276,16 +280,16 @@ export function shareCard(
     // the placing. A league is a count, and ties are its normal weather.
     ladder: top(
       tables.ladder?.filter(
-        (row) => !tables.active || tables.active.has(row.playerId) || inMatch.has(row.playerId)
+        (row) => !tables.active || tables.active.has(row.playerId) || inMatch.has(row.playerId),
       ),
       (row) => row.rating,
-      (_row, index) => index + 1
+      (_row, index) => index + 1,
     ),
     standings: top(
       league,
       (row) => row.points,
       (row) => rankOf[row.playerId],
-      tables.previous ? (row) => moved(row.playerId) : undefined
+      tables.previous ? (row) => moved(row.playerId) : undefined,
     ),
     standingsTitle: tableTitle(tables.seasonName),
     a: {

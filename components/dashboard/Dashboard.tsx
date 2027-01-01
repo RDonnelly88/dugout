@@ -1,25 +1,43 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
+import {
+  CalendarPlus,
+  ChevronRight,
+  Flag,
+  Flame,
+  PartyPopper,
+  Sparkles,
+  TrendingUp,
+  Trophy,
+  UserPlus,
+} from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { CalendarPlus, ChevronRight, Flag, Flame, PartyPopper, Sparkles, TrendingUp, Trophy, UserPlus } from "lucide-react";
+
+import PageHeader from "@/components/PageHeader";
+import { isActivePlayer } from "@/components/players/ActiveFilter";
+import PlayerAvatar from "@/components/players/PlayerAvatar";
+import RatingLeaderboard from "@/components/ratings/RatingLeaderboard";
+import LeagueTable from "@/components/seasons/LeagueTable";
 import { useTeam } from "@/contexts/TeamContext";
-import { getCurrentSeason, getMatches, getPlayers, getSeasonPlayerStats, getSeasons } from "@/lib/db";
 import { usePlayerRatings } from "@/hooks/usePlayerRatings";
 import { usePlayerRecords } from "@/hooks/usePlayerRecords";
 import { usePointValues } from "@/hooks/usePointValues";
-import { usePermission } from "@/lib/permission-utils";
-import { isActivePlayer } from "@/components/players/ActiveFilter";
+import {
+  getCurrentSeason,
+  getMatches,
+  getPlayers,
+  getSeasonPlayerStats,
+  getSeasons,
+} from "@/lib/db";
 import { outcomeOf } from "@/lib/match-result";
 import { currentRuns, matchStory, nightContext } from "@/lib/match-story";
 import { milestones } from "@/lib/milestones";
-import { matchStakes } from "@/lib/stakes";
+import { usePermission } from "@/lib/permission-utils";
 import { shortNames } from "@/lib/short-names";
-import PageHeader from "@/components/PageHeader";
-import PlayerAvatar from "@/components/players/PlayerAvatar";
-import LeagueTable from "@/components/seasons/LeagueTable";
-import RatingLeaderboard from "@/components/ratings/RatingLeaderboard";
+import { matchStakes } from "@/lib/stakes";
+
 import { NextUp, LastResult } from "./Matchday";
 
 const time = (date: string) => new Date(date).getTime();
@@ -33,7 +51,10 @@ function Lines({ lines }: { lines: string[] }) {
     <ul className="space-y-2">
       {lines.map((line) => (
         <li key={line} className="flex items-baseline gap-3 text-sm">
-          <span className="h-2 w-2 shrink-0 translate-y-[-1px] rounded-full bg-accent" aria-hidden />
+          <span
+            className="h-2 w-2 shrink-0 translate-y-[-1px] rounded-full bg-accent"
+            aria-hidden
+          />
           {line}
         </li>
       ))}
@@ -125,7 +146,7 @@ const Dashboard = () => {
 
   const played = useMemo(
     () => matches.filter((m) => outcomeOf(m) !== null).sort((a, b) => time(b.date) - time(a.date)),
-    [matches]
+    [matches],
   );
   const last = played[0];
   // The soonest fixture not yet played, from the last result on: an old one
@@ -135,7 +156,7 @@ const Dashboard = () => {
       matches
         .filter((m) => outcomeOf(m) === null && (!last || time(m.date) >= time(last.date)))
         .sort((a, b) => time(a.date) - time(b.date))[0],
-    [matches, last]
+    [matches, last],
   );
 
   const active = useMemo(() => new Set(players.filter(isActivePlayer).map((p) => p.id)), [players]);
@@ -172,14 +193,18 @@ const Dashboard = () => {
         // The front page has room for everybody.
         shown: Infinity,
       }),
-    [played, active, byId]
+    [played, active, byId],
   );
 
   // Round numbers still to come. One brought up last time out is in the
   // story above, told only if it was really brought up then.
   const coming = useMemo(
-    () => milestones(records.filter((r) => active.has(r.playerId)), new Set()).slice(0, 4),
-    [records, active]
+    () =>
+      milestones(
+        records.filter((r) => active.has(r.playerId)),
+        new Set(),
+      ).slice(0, 4),
+    [records, active],
   );
 
   // A season that finished lately has a wrapped worth opening. Measured from
@@ -188,11 +213,15 @@ const Dashboard = () => {
   const wrapped = useMemo(() => {
     if (!last) return undefined;
     return seasons
-      .filter((s) => s.isFinished && s.endDate && time(last.date) - time(s.endDate) < 60 * 86_400_000)
+      .filter(
+        (s) => s.isFinished && s.endDate && time(last.date) - time(s.endDate) < 60 * 86_400_000,
+      )
       .sort((a, b) => time(b.endDate!) - time(a.endDate!))[0];
   }, [seasons, last]);
 
-  const nightsThisSeason = currentSeason ? played.filter((m) => m.seasonId === currentSeason.id).length : 0;
+  const nightsThisSeason = currentSeason
+    ? played.filter((m) => m.seasonId === currentSeason.id).length
+    : 0;
 
   return (
     <div className="page-container animate-slide-up">
@@ -211,12 +240,21 @@ const Dashboard = () => {
           fixture={fixture}
           canManage={admin}
           name={name}
-          chanceA={fixture ? matchStakes(ratings, fixture.teamA.players, fixture.teamB.players)?.chanceA : undefined}
+          chanceA={
+            fixture
+              ? matchStakes(ratings, fixture.teamA.players, fixture.teamB.players)?.chanceA
+              : undefined
+          }
         />
         <LastResult match={last} name={name} />
 
         {last && story.length > 0 && (
-          <Panel title="Last time out" icon={PartyPopper} href={`/matches/${last.id}`} more="The match">
+          <Panel
+            title="Last time out"
+            icon={PartyPopper}
+            href={`/matches/${last.id}`}
+            more="The match"
+          >
             <Lines lines={story} />
           </Panel>
         )}
@@ -235,7 +273,9 @@ const Dashboard = () => {
             <Sparkles className="h-6 w-6 shrink-0 text-accent" />
             <span className="min-w-0 flex-1">
               <span className="block font-semibold">{wrapped.name}, wrapped</span>
-              <span className="block text-sm text-muted-foreground">Everybody&apos;s season as a story to tap through.</span>
+              <span className="block text-sm text-muted-foreground">
+                Everybody&apos;s season as a story to tap through.
+              </span>
             </span>
             <ChevronRight className="h-5 w-5 text-muted-foreground" />
           </Link>
@@ -243,7 +283,12 @@ const Dashboard = () => {
 
         <div className="grid gap-4 lg:grid-cols-2">
           {currentSeason && seasonPlayerStats.some((s) => s.played > 0) && (
-            <Panel title="The table" icon={Trophy} href={`/seasons/${currentSeason.id}`} more="In full">
+            <Panel
+              title="The table"
+              icon={Trophy}
+              href={`/seasons/${currentSeason.id}`}
+              more="In full"
+            >
               <LeagueTable stats={seasonPlayerStats} seasonId={currentSeason.id} limit={5} />
             </Panel>
           )}
@@ -251,7 +296,10 @@ const Dashboard = () => {
             <Panel title="Top rated" icon={TrendingUp} href="/ratings" more="All ratings">
               {/* The squad as it is: somebody who has stopped coming keeps a
                   rating, but not a place in the top five. */}
-              <RatingLeaderboard ratings={ranked.filter((r) => active.has(r.playerId)).slice(0, 5)} players={players} />
+              <RatingLeaderboard
+                ratings={ranked.filter((r) => active.has(r.playerId)).slice(0, 5)}
+                players={players}
+              />
             </Panel>
           )}
         </div>
@@ -266,7 +314,10 @@ const Dashboard = () => {
                   <li key={`${m.playerId}-${m.kind}`} className="flex items-center gap-3">
                     <PlayerAvatar name={player?.name ?? "?"} image={player?.image} size="sm" />
                     <span className="min-w-0 flex-1 text-sm">
-                      <Link href={`/players/${m.playerId}`} className="font-semibold hover:underline">
+                      <Link
+                        href={`/players/${m.playerId}`}
+                        className="font-semibold hover:underline"
+                      >
                         {player?.name ?? "Unknown"}
                       </Link>{" "}
                       is {m.toGo} {m.toGo === 1 ? what : `${what}s`} from {m.mark}.

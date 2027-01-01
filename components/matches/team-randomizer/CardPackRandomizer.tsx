@@ -1,14 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, PackageOpen, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useMemo, useState } from "react";
+
+import PlayerAvatar from "@/components/players/PlayerAvatar";
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import PlayerAvatar from "@/components/players/PlayerAvatar";
+import { useSideNames } from "@/hooks/useSideNames";
 import type { Split } from "@/lib/team-balance";
 import type { Player } from "@/types";
-import { useSideNames } from "@/hooks/useSideNames";
 
 /**
  * Dealing the sides out, one card at a time.
@@ -47,7 +48,10 @@ export default function CardPackRandomizer({
   const current = order[revealed - 1];
 
   const shown = (side: "A" | "B") =>
-    order.slice(0, revealed).filter((c) => c.side === side).map((c) => c.player);
+    order
+      .slice(0, revealed)
+      .filter((c) => c.side === side)
+      .map((c) => c.player);
 
   return (
     <div>
@@ -55,9 +59,7 @@ export default function CardPackRandomizer({
         {done ? "Teams are set" : "Deal the teams"}
       </DialogTitle>
       <DialogDescription className="mt-1 text-center text-sm text-muted-foreground">
-        {done
-          ? "Happy with that?"
-          : `${order.length - revealed} still to come`}
+        {done ? "Happy with that?" : `${order.length - revealed} still to come`}
       </DialogDescription>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -65,9 +67,7 @@ export default function CardPackRandomizer({
           <div key={side} className="rounded-xl border border-border bg-surface-2/50">
             <div
               className={`rounded-t-xl px-4 py-2 text-center text-sm font-semibold ${
-                side === "A"
-                  ? "bg-info/15 text-info"
-                  : "bg-accent/15 text-accent"
+                side === "A" ? "bg-info/15 text-info" : "bg-accent/15 text-accent"
               }`}
             >
               {sides[side]}
@@ -91,9 +91,7 @@ export default function CardPackRandomizer({
                 ))}
               </AnimatePresence>
               {shown(side).length === 0 && (
-                <li className="py-10 text-center text-sm text-muted-foreground">
-                  Nobody yet
-                </li>
+                <li className="py-10 text-center text-sm text-muted-foreground">Nobody yet</li>
               )}
             </ul>
           </div>
@@ -113,16 +111,10 @@ export default function CardPackRandomizer({
                 }
                 className="flex items-center gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3"
               >
-                <PlayerAvatar
-                  name={current.player.name}
-                  image={current.player.image}
-                  size="md"
-                />
+                <PlayerAvatar name={current.player.name} image={current.player.image} size="md" />
                 <div>
                   <p className="font-semibold">{current.player.name}</p>
-                  <p className="text-xs text-muted-foreground">
-                    to {sides[current.side]}
-                  </p>
+                  <p className="text-xs text-muted-foreground">to {sides[current.side]}</p>
                 </div>
               </motion.div>
             )}
@@ -136,10 +128,7 @@ export default function CardPackRandomizer({
           </>
         ) : (
           <>
-            <Button
-              onClick={() => onComplete(split.teamA, split.teamB)}
-              className="gap-2"
-            >
+            <Button onClick={() => onComplete(split.teamA, split.teamB)} className="gap-2">
               <Check className="h-4 w-4" />
               Use these teams
             </Button>

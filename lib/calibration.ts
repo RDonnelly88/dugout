@@ -1,7 +1,8 @@
+import type { Match } from "@/types";
+
 import { XW } from "./config";
 import { ledger, type Ledger, type Night } from "./expected-wins";
 import { outcomeOf } from "./match-result";
-import type { Match } from "@/types";
 
 export interface CalibrationBand {
   /** The favourite's chance in the band's closest game and its clearest, nought to one. */
@@ -39,7 +40,7 @@ const BANDS = 3;
  */
 export function calibration(
   matches: Match[],
-  odds: Map<string, number>
+  odds: Map<string, number>,
 ): { all: Ledger; bands: CalibrationBand[] } {
   const nights: Night[] = [];
   for (const match of matches) {
@@ -65,7 +66,7 @@ export function calibration(
   const bands = Array.from({ length: count }, (_, i) => {
     const slice = ranked.slice(
       Math.round((i * ranked.length) / count),
-      Math.round(((i + 1) * ranked.length) / count)
+      Math.round(((i + 1) * ranked.length) / count),
     );
     return {
       from: slice[0]?.expected ?? 0.5,

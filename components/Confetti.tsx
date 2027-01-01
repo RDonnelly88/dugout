@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
 
 interface ConfettiPiece {
   id: number;
@@ -18,7 +18,7 @@ interface ConfettiPiece {
  * it falls in front of. Results first: it is a result being celebrated.
  */
 const COLOURS = ["--win", "--accent", "--draw", "--info", "--loss"].map(
-  (token) => `hsl(var(${token}))`
+  (token) => `hsl(var(${token}))`,
 );
 
 /**
@@ -45,7 +45,7 @@ const Confetti = () => {
         colour: COLOURS[Math.floor(Math.random() * COLOURS.length)],
         animationDuration: 1 + Math.random() * 3,
         animationDelay: Math.random() * 0.5,
-      }))
+      })),
     );
     return () => setPieces([]);
   }, []);

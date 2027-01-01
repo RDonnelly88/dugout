@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+
 import { cn } from "@/lib/utils";
 
 export interface Slide {
@@ -51,7 +52,7 @@ export default function WrappedStory({
       setDirection(next >= index ? 1 : -1);
       setIndex(next);
     },
-    [index, slides.length]
+    [index, slides.length],
   );
 
   useEffect(() => {
@@ -89,7 +90,7 @@ export default function WrappedStory({
               <span
                 className={cn(
                   "block h-1 rounded-full transition-colors",
-                  i <= index ? "bg-accent" : "bg-border-strong/60 group-hover:bg-border-strong"
+                  i <= index ? "bg-accent" : "bg-border-strong/60 group-hover:bg-border-strong",
                 )}
               />
             </button>
@@ -132,8 +133,8 @@ export default function WrappedStory({
               exit={{ opacity: 0, x: -28 * direction }}
               transition={reduced ? { duration: 0 } : { duration: 0.22, ease: "easeOut" }}
               className={cn(
-                "pointer-events-none absolute inset-0 z-[1] flex flex-col justify-center px-7 pb-20 pt-16 [&_a]:pointer-events-auto [&_button]:pointer-events-auto",
-                TONE[slide.tone]
+                "pointer-events-none absolute inset-0 z-[1] flex flex-col justify-center px-7 pt-16 pb-20 [&_a]:pointer-events-auto [&_button]:pointer-events-auto",
+                TONE[slide.tone],
               )}
             >
               {slide.content}

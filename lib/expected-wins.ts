@@ -1,7 +1,8 @@
+import type { Match } from "@/types";
+
 import { XW } from "./config";
 import { computeRatings } from "./elo";
 import { outcomeOf } from "./match-result";
-import type { Match } from "@/types";
 
 /**
  * Expected wins, or xW: every result measured against the chance the ratings
@@ -105,7 +106,7 @@ export function nightsFor(
     together,
     without = [],
     against = [],
-  }: { together: string[]; without?: string[]; against?: string[] }
+  }: { together: string[]; without?: string[]; against?: string[] },
 ): Night[] {
   if (together.length === 0) return [];
   const nights: Night[] = [];
@@ -122,8 +123,7 @@ export function nightsFor(
       if (without.some((id) => ours.has(id))) continue;
       if (!against.every((id) => theirs.has(id))) continue;
 
-      const result =
-        outcome === "draw" ? "draw" : outcome === side ? "win" : "loss";
+      const result = outcome === "draw" ? "draw" : outcome === side ? "win" : "loss";
       nights.push({
         matchId: match.id,
         date: match.date,
@@ -181,12 +181,9 @@ export function ledger(nights: Night[]): Ledger {
 }
 
 /** Every player's own ledger over the matches given: their xW, and how they did against it. */
-export function playerLedgers(
-  matches: Match[],
-  odds: Map<string, number>
-): Map<string, Ledger> {
+export function playerLedgers(matches: Match[], odds: Map<string, number>): Map<string, Ledger> {
   const ids = new Set(
-    matches.flatMap((m) => [...(m.teamA?.players ?? []), ...(m.teamB?.players ?? [])])
+    matches.flatMap((m) => [...(m.teamA?.players ?? []), ...(m.teamB?.players ?? [])]),
   );
   return new Map([...ids].map((id) => [id, ledger(nightsFor(matches, odds, { together: [id] }))]));
 }

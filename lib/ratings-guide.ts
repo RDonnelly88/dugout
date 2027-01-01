@@ -1,10 +1,10 @@
+import type { Match } from "@/types";
+
 import { ELO } from "./config";
 import { expectedScore, gameWeight, type PlayerRating } from "./elo";
 import { matchImpact } from "./match-impact";
 import { outcomeOf } from "./match-result";
 import type { Result } from "./recent-results";
-
-import type { Match } from "@/types";
 
 /**
  * A real result, taken apart, for the guide to walk through.
@@ -57,7 +57,7 @@ export interface WorkedExample {
  */
 export function workedExample(
   matches: Match[],
-  sideNames: { A: string; B: string }
+  sideNames: { A: string; B: string },
 ): WorkedExample | null {
   const played = matches
     .filter((m) => outcomeOf(m) !== null)
@@ -75,10 +75,7 @@ export function workedExample(
   const actualA = outcome === "a" ? 1 : outcome === "draw" ? 0.5 : 0;
   const settledA = ELO.k * (actualA - expectedScore(impact.A.ratingBefore, impact.B.ratingBefore));
 
-  const side = (
-    which: "A" | "B",
-    name: string
-  ): GuideSide => {
+  const side = (which: "A" | "B", name: string): GuideSide => {
     const settled = which === "A" ? settledA : -settledA;
     return {
       name,

@@ -1,15 +1,10 @@
 import { describe, expect, it } from "vitest";
+
 import { seasonWrap } from "@/lib/season-wrap";
 import type { Match } from "@/types";
 
 let counter = 0;
-function match(
-  a: string[],
-  b: string[],
-  scoreA: number,
-  scoreB: number,
-  date?: string
-): Match {
+function match(a: string[], b: string[], scoreA: number, scoreB: number, date?: string): Match {
   // The number is taken here rather than in the default date, so a caller
   // passing a date of their own still gets an id of their own. Sharing one
   // made four matches indistinguishable to anything that looks a result up
@@ -124,13 +119,9 @@ describe("seasonWrap", () => {
      */
     it("measures the climb from what they carried into the season", () => {
       // Last season: `faller` was the best of them, `riser` the worst.
-      const before = Array.from({ length: 5 }, () =>
-        match(["faller"], ["riser"], 1, 0)
-      );
+      const before = Array.from({ length: 5 }, () => match(["faller"], ["riser"], 1, 0));
       // This season: the other way round.
-      const season = Array.from({ length: 5 }, () =>
-        match(["riser"], ["faller"], 1, 0)
-      );
+      const season = Array.from({ length: 5 }, () => match(["riser"], ["faller"], 1, 0));
 
       const wrap = seasonWrap([...before, ...season], season);
 
@@ -161,9 +152,7 @@ describe("seasonWrap", () => {
     it("picks the night the table got most wrong", () => {
       const fixtures = [
         // Build a gap: `strong` beats everyone repeatedly.
-        ...Array.from({ length: 6 }, (_, i) =>
-          match(["strong"], [`weak${i}`], 1, 0)
-        ),
+        ...Array.from({ length: 6 }, (_, i) => match(["strong"], [`weak${i}`], 1, 0)),
         // A routine win, then the shock.
         match(["strong"], ["nobody"], 1, 0),
         match(["underdog"], ["strong"], 1, 0),
@@ -177,10 +166,7 @@ describe("seasonWrap", () => {
     });
 
     it("reads the sides as they stood that night, not as they finished", () => {
-      const wrap = seasonWrap([
-        match(["a"], ["b"], 1, 0),
-        match(["a"], ["b"], 1, 0),
-      ]);
+      const wrap = seasonWrap([match(["a"], ["b"], 1, 0), match(["a"], ["b"], 1, 0)]);
 
       // Both were level going into the first, so it is no upset at all; the
       // second is the mild one, `b` having been beaten already.
@@ -199,12 +185,8 @@ describe("seasonWrap", () => {
 
     it("finds the pair with the best record on the same side", () => {
       const fixtures = [
-        ...Array.from({ length: 6 }, () =>
-          match(["pal1", "pal2"], ["opp1", "opp2"], 1, 0)
-        ),
-        ...Array.from({ length: 4 }, () =>
-          match(["pal1", "opp1"], ["pal2", "opp2"], 0, 1)
-        ),
+        ...Array.from({ length: 6 }, () => match(["pal1", "pal2"], ["opp1", "opp2"], 1, 0)),
+        ...Array.from({ length: 4 }, () => match(["pal1", "opp1"], ["pal2", "opp2"], 0, 1)),
       ];
 
       const wrap = seasonWrap(fixtures, fixtures, VALUES);

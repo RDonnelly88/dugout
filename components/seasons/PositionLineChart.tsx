@@ -1,5 +1,5 @@
-import React from "react";
 import { useReducedMotion } from "motion/react";
+import React from "react";
 import {
   CartesianGrid,
   Line,
@@ -9,8 +9,10 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+
 import type { PositionLine } from "@/hooks/useSeasonPositions";
 import type { ChartTheme } from "@/lib/useChartTheme";
+
 import ChartTooltip from "./ChartTooltip";
 
 export interface ChartLine extends PositionLine {

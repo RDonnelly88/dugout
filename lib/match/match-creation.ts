@@ -1,10 +1,13 @@
-import { Match } from "@/types";
 import { supabase } from "@/lib/supabase-browser";
-import { mapMatchToSupabase, mapSupabaseMatchToMatch } from "../supabase-utils";
+import { Match } from "@/types";
+
 import { getCurrentSeason } from "../season-service";
+import { mapMatchToSupabase, mapSupabaseMatchToMatch } from "../supabase-utils";
 
 // Add a new match
-export const addMatch = async (match: Omit<Match, "id" | "createdAt" | "updatedAt">): Promise<Match> => {
+export const addMatch = async (
+  match: Omit<Match, "id" | "createdAt" | "updatedAt">,
+): Promise<Match> => {
   const now = new Date().toISOString();
 
   // The caller supplies the side names from the team's own settings. Defaulting
@@ -18,15 +21,15 @@ export const addMatch = async (match: Omit<Match, "id" | "createdAt" | "updatedA
     teamA: {
       name: match.teamA?.name,
       players: match.teamA?.players || [],
-      ...(typeof match.teamA?.score === "number" && { score: match.teamA.score })
+      ...(typeof match.teamA?.score === "number" && { score: match.teamA.score }),
     },
     teamB: {
       name: match.teamB?.name,
       players: match.teamB?.players || [],
-      ...(typeof match.teamB?.score === "number" && { score: match.teamB.score })
+      ...(typeof match.teamB?.score === "number" && { score: match.teamB.score }),
     },
     // Always ensure teamId is set
-    teamId: match.teamId || localStorage.getItem("currentTeamId") || ""
+    teamId: match.teamId || localStorage.getItem("currentTeamId") || "",
   };
 
   // If no season is specified, try to get the current season
@@ -44,14 +47,10 @@ export const addMatch = async (match: Omit<Match, "id" | "createdAt" | "updatedA
   const supabaseMatch = {
     ...mapMatchToSupabase(matchWithFormattedTeams),
     created_at: now,
-    updated_at: now
+    updated_at: now,
   };
 
-  const { data, error } = await supabase
-    .from("matches")
-    .insert(supabaseMatch)
-    .select()
-    .single();
+  const { data, error } = await supabase.from("matches").insert(supabaseMatch).select().single();
 
   // A refused write is a failed write, and the caller is told so. Returning a
   // match the database never accepted — one carrying an id minted here — sends

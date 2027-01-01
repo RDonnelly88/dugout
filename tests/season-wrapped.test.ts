@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { seasonPlayers, seasonWrapped } from "@/lib/season-wrapped";
+
 import { ELO } from "@/lib/config";
+import { seasonPlayers, seasonWrapped } from "@/lib/season-wrapped";
 import type { Match } from "@/types";
 
 let n = 0;
@@ -9,7 +10,7 @@ function night(
   b: string[],
   outcome: "a" | "b" | "draw",
   date: string,
-  seasonId = "s1"
+  seasonId = "s1",
 ): Match {
   n++;
   return {
@@ -119,7 +120,9 @@ describe("seasonWrapped", () => {
     expect(story.upset!.chance).toBeLessThan(0.5);
 
     // The favourite winning the same game is no upset.
-    expect(seasonWrapped([...before, night(["x"], ["y"], "b", day(10))], "s1", "y", VALUES)!.upset).toBeNull();
+    expect(
+      seasonWrapped([...before, night(["x"], ["y"], "b", day(10))], "s1", "y", VALUES)!.upset,
+    ).toBeNull();
   });
 
   it("names no best partner or nemesis on too few games to say", () => {
@@ -157,7 +160,7 @@ describe("seasonWrapped", () => {
       [...vs("bogey", ["b", "b", "b", "b", "b"], 0), ...vs("easy", ["a", "a", "a", "a", "a"], 5)],
       "s1",
       "x",
-      VALUES
+      VALUES,
     )!;
     expect(story.nemesis?.playerId).toBe("bogey");
 
@@ -166,7 +169,7 @@ describe("seasonWrapped", () => {
       [...vs("one", ["b", "b", "b", "b", "b"], 0), ...vs("two", ["b", "b", "b", "b", "b"], 5)],
       "s1",
       "x",
-      VALUES
+      VALUES,
     )!;
     expect(level.nemesis).toBeNull();
   });
@@ -195,8 +198,16 @@ describe("the web of a season", () => {
 
 describe("seasonPlayers", () => {
   it("lists everybody who played a completed match in the season", () => {
-    const fixture: Match = { ...night(["late"], ["y"], "a", day(9)), status: "scheduled", outcome: undefined };
-    const matches = [night(["x"], ["y"], "a", day(0)), night(["z"], ["w"], "a", day(1), "s0"), fixture];
+    const fixture: Match = {
+      ...night(["late"], ["y"], "a", day(9)),
+      status: "scheduled",
+      outcome: undefined,
+    };
+    const matches = [
+      night(["x"], ["y"], "a", day(0)),
+      night(["z"], ["w"], "a", day(1), "s0"),
+      fixture,
+    ];
 
     expect(seasonPlayers(matches, "s1").sort()).toEqual(["x", "y"]);
   });

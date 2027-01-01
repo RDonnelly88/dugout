@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { signedWins } from "@/lib/expected-wins";
-import type { PointValues } from "@/lib/season-positions";
+
+import MeasureToggle from "@/components/MeasureToggle";
+import MinGamesStepper, { MIN_GAMES } from "@/components/MinGamesStepper";
+import PlayerAvatar from "@/components/players/PlayerAvatar";
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control";
+import Verdict from "@/components/xw/Verdict";
 import { XW } from "@/lib/config";
+import { signedWins } from "@/lib/expected-wins";
 import {
   averagePointsPerGame,
   enoughGames,
@@ -14,17 +19,10 @@ import {
   tone,
   type Measure,
 } from "@/lib/measure";
-import type { SquadWeb as Web, WebLink } from "@/lib/squad-web";
-import PlayerAvatar from "@/components/players/PlayerAvatar";
-import MeasureToggle from "@/components/MeasureToggle";
-import MinGamesStepper, { MIN_GAMES } from "@/components/MinGamesStepper";
-import Verdict from "@/components/xw/Verdict";
-import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@/components/ui/segmented-control";
-import { cn } from "@/lib/utils";
+import type { PointValues } from "@/lib/season-positions";
 import { shortNames } from "@/lib/short-names";
+import type { SquadWeb as Web, WebLink } from "@/lib/squad-web";
+import { cn } from "@/lib/utils";
 import type { Player } from "@/types";
 
 /** The avatar is `xs`: 28px across. */
@@ -41,7 +39,11 @@ const LISTED = 4;
  */
 const px = (value: number) => Math.round(value * 100) / 100;
 
-const STROKE = { ahead: "stroke-win", behind: "stroke-loss", level: "stroke-border-strong" } as const;
+const STROKE = {
+  ahead: "stroke-win",
+  behind: "stroke-loss",
+  level: "stroke-border-strong",
+} as const;
 const TEXT = { ahead: "text-win", behind: "text-loss", level: "text-muted-foreground" } as const;
 
 /** Wins with a draw as a half, to one place, dropping a needless ".0". */
@@ -96,8 +98,12 @@ export default function SquadWeb({
   // The squad's own points a game over the stretch: a pair above it did
   // better together than the average game went.
   const baseline = useMemo(
-    () => averagePointsPerGame(web.players.map((p) => p.ledger), points),
-    [web, points]
+    () =>
+      averagePointsPerGame(
+        web.players.map((p) => p.ledger),
+        points,
+      ),
+    [web, points],
   );
   const toneOf = (link: WebLink) => tone(link.ledger, measure, points, baseline);
   const leanOf = (link: WebLink) => lean(link.ledger, measure, points, baseline);
@@ -125,13 +131,13 @@ export default function SquadWeb({
   // past the most games anybody has, so the ring is never emptied.
   const gamesOf = useMemo(
     () => new Map(web.players.map((p) => [p.playerId, p.ledger.played])),
-    [web]
+    [web],
   );
   const mostPlayed = Math.max(1, ...gamesOf.values());
   const threshold = Math.min(minGames, mostPlayed);
   const seated = useMemo(
     () => order.filter((id) => (gamesOf.get(id) ?? 0) >= threshold),
-    [order, gamesOf, threshold]
+    [order, gamesOf, threshold],
   );
   const kept = useMemo(() => {
     const on = new Set(seated);
@@ -162,10 +168,11 @@ export default function SquadWeb({
   const shown = kept.filter((l) => only === "all" || telling(l));
   // Faint links first, so the telling ones are drawn on top of them.
   const layered = [...shown].sort(
-    (x, y) => firmness(x.ledger, measure, most) - firmness(y.ledger, measure, most)
+    (x, y) => firmness(x.ledger, measure, most) - firmness(y.ledger, measure, most),
   );
 
-  const touches = (link: WebLink, id: string | null) => id !== null && (link.a === id || link.b === id);
+  const touches = (link: WebLink, id: string | null) =>
+    id !== null && (link.a === id || link.b === id);
   const name = (id: string) => byId.get(id)?.name ?? "Unknown";
   const shortName = useMemo(() => shortNames([...byId.values()]), [byId]);
 
@@ -223,7 +230,9 @@ export default function SquadWeb({
             {measure === "record" ? (
               <>
                 {ppg(pointsPerGame(link.ledger, points))}
-                <span className="block text-[10px] font-normal text-muted-foreground">pts a game</span>
+                <span className="block text-[10px] font-normal text-muted-foreground">
+                  pts a game
+                </span>
               </>
             ) : (
               signedWins(link.ledger.above)
@@ -251,7 +260,7 @@ export default function SquadWeb({
         {values && <MeasureToggle value={measure} onChange={setChosen} />}
         <div className="flex flex-wrap items-center gap-2">
           <MinGamesStepper value={threshold} most={mostPlayed} onChange={setMinGames} />
-          <span className="text-xs text-muted-foreground tabular">
+          <span className="tabular text-xs text-muted-foreground">
             {seated.length} of {web.players.length} players
           </span>
         </div>
@@ -272,7 +281,9 @@ export default function SquadWeb({
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
         <span className="flex items-center gap-1.5">
           <span className="h-1 w-5 rounded-full bg-win" aria-hidden />
-          {measure === "odds" ? "Beat the odds together" : `More than the squad's ${ppg(baseline)} pts a game`}
+          {measure === "odds"
+            ? "Beat the odds together"
+            : `More than the squad's ${ppg(baseline)} pts a game`}
         </span>
         <span className="flex items-center gap-1.5">
           <span className="h-1 w-5 rounded-full bg-loss" aria-hidden />
@@ -280,7 +291,9 @@ export default function SquadWeb({
         </span>
         <span className="flex items-center gap-1.5">
           <span className="h-1 w-5 rounded-full bg-border-strong opacity-40" aria-hidden />
-          {measure === "odds" ? "Faint: too early or could be luck" : `Faint: under ${XW.minGames} games together`}
+          {measure === "odds"
+            ? "Faint: too early or could be luck"
+            : `Faint: under ${XW.minGames} games together`}
         </span>
         <span>Thicker: more games</span>
       </div>
@@ -343,7 +356,9 @@ export default function SquadWeb({
             const at = seat.get(id)!;
             const player = byId.get(id);
             const ringed = picked.includes(id);
-            const dim = focus !== null && focus !== id &&
+            const dim =
+              focus !== null &&
+              focus !== id &&
               !kept.some((l) => touches(l, focus) && touches(l, id));
             const cos = Math.cos(at.angle);
             const label = name(id);
@@ -358,7 +373,7 @@ export default function SquadWeb({
                   textAnchor={cos > 0.3 ? "start" : cos < -0.3 ? "end" : "middle"}
                   className={cn(
                     "fill-foreground text-[12px]",
-                    (focus === id || ringed) && "font-semibold"
+                    (focus === id || ringed) && "font-semibold",
                   )}
                 >
                   {narrow && short.length > 9 ? `${short.slice(0, 8)}…` : short}
@@ -376,7 +391,8 @@ export default function SquadWeb({
                     onClick={() => setFocus((f) => (f === id ? null : id))}
                     className={cn(
                       "focus-ring m-[3px] block rounded-full",
-                      (focus === id || ringed) && "ring-2 ring-accent ring-offset-1 ring-offset-surface"
+                      (focus === id || ringed) &&
+                        "ring-2 ring-accent ring-offset-1 ring-offset-surface",
                     )}
                   >
                     <PlayerAvatar name={label} image={player?.image} size="xs" />
@@ -388,7 +404,7 @@ export default function SquadWeb({
         </svg>
 
         {hover && (
-          <output className="pointer-events-none absolute left-1/2 top-1/2 block w-56 -translate-x-1/2 -translate-y-1/2 rounded-lg border border-border bg-popover p-3 text-sm shadow-lg">
+          <output className="pointer-events-none absolute top-1/2 left-1/2 block w-56 -translate-x-1/2 -translate-y-1/2 rounded-lg border border-border bg-popover p-3 text-sm shadow-lg">
             <p className="font-semibold">
               {name(hover.a)} &amp; {name(hover.b)}
             </p>
@@ -431,9 +447,7 @@ export default function SquadWeb({
               </button>
             </div>
           </div>
-          <ul className="space-y-2">
-            {focusLinks.map((link) => linkButton(link, focus))}
-          </ul>
+          <ul className="space-y-2">{focusLinks.map((link) => linkButton(link, focus))}</ul>
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
@@ -444,9 +458,7 @@ export default function SquadWeb({
             {best.length === 0 ? (
               <p className="text-sm text-muted-foreground">Nobody has enough games together yet.</p>
             ) : (
-              <ul className="space-y-2">
-                {best.map((link) => linkButton(link))}
-              </ul>
+              <ul className="space-y-2">{best.map((link) => linkButton(link))}</ul>
             )}
           </div>
           <div>
@@ -456,9 +468,7 @@ export default function SquadWeb({
             {worst.length === 0 ? (
               <p className="text-sm text-muted-foreground">Nobody has enough games together yet.</p>
             ) : (
-              <ul className="space-y-2">
-                {worst.map((link) => linkButton(link))}
-              </ul>
+              <ul className="space-y-2">{worst.map((link) => linkButton(link))}</ul>
             )}
           </div>
         </div>

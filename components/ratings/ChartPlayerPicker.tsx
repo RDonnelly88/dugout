@@ -1,16 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import { Plus, X } from "lucide-react";
+import { useMemo, useState } from "react";
+
+import PlayerAvatar from "@/components/players/PlayerAvatar";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import PlayerAvatar from "@/components/players/PlayerAvatar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { Player } from "@/types";
 
 /**
@@ -35,10 +32,7 @@ export default function ChartPlayerPicker({
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
 
-  const byId = useMemo(
-    () => new Map(players.map((player) => [player.id, player])),
-    [players]
-  );
+  const byId = useMemo(() => new Map(players.map((player) => [player.id, player])), [players]);
 
   const matching = useMemo(() => {
     const needle = search.trim().toLowerCase();
@@ -66,7 +60,7 @@ export default function ChartPlayerPicker({
         return (
           <span
             key={id}
-            className="flex items-center gap-1.5 rounded-full border border-border bg-surface-2 py-0.5 pl-1 pr-1.5 text-xs"
+            className="flex items-center gap-1.5 rounded-full border border-border bg-surface-2 py-0.5 pr-1.5 pl-1 text-xs"
           >
             <PlayerAvatar name={player.name} image={player.image} size="xs" />
             <span className="max-w-[8rem] truncate">{player.name}</span>
@@ -108,9 +102,7 @@ export default function ChartPlayerPicker({
                 <li key={player.id}>
                   <label
                     className={`flex items-center gap-2 rounded-md p-1.5 text-sm ${
-                      !on && full
-                        ? "opacity-40"
-                        : "cursor-pointer hover:bg-surface-2"
+                      !on && full ? "opacity-40" : "cursor-pointer hover:bg-surface-2"
                     }`}
                   >
                     <Checkbox
@@ -118,20 +110,14 @@ export default function ChartPlayerPicker({
                       disabled={!on && full}
                       onCheckedChange={() => toggle(player.id)}
                     />
-                    <PlayerAvatar
-                      name={player.name}
-                      image={player.image}
-                      size="xs"
-                    />
+                    <PlayerAvatar name={player.name} image={player.image} size="xs" />
                     <span className="min-w-0 flex-1 truncate">{player.name}</span>
                   </label>
                 </li>
               );
             })}
             {matching.length === 0 && (
-              <li className="p-2 text-center text-xs text-muted-foreground">
-                Nobody by that name
-              </li>
+              <li className="p-2 text-center text-xs text-muted-foreground">Nobody by that name</li>
             )}
           </ul>
         </PopoverContent>

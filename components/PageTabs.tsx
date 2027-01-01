@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
+
 import { cn } from "@/lib/utils";
 
 export interface PageTab {
@@ -29,7 +30,8 @@ function ownsSideways(target: EventTarget | null): boolean {
   if (el?.closest("svg, input, textarea, select, [role='slider'], [data-no-swipe]")) return true;
   while (el && el !== document.body) {
     const { overflowX } = getComputedStyle(el);
-    if ((overflowX === "auto" || overflowX === "scroll") && el.scrollWidth > el.clientWidth) return true;
+    if ((overflowX === "auto" || overflowX === "scroll") && el.scrollWidth > el.clientWidth)
+      return true;
     el = el.parentElement;
   }
   return false;
@@ -114,8 +116,8 @@ export default function PageTabs({
 
   const cell = (active: boolean) =>
     cn(
-      "focus-ring flex w-full flex-col items-center gap-1 rounded-lg pb-2.5 pt-3 text-sm font-semibold transition-colors",
-      active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+      "focus-ring flex w-full flex-col items-center gap-1 rounded-lg pt-3 pb-2.5 text-sm font-semibold transition-colors",
+      active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
     );
 
   return (
@@ -127,10 +129,13 @@ export default function PageTabs({
           // Flush under the phone's top bar, and the top of the page on a
           // desktop, where there is no bar.
           "sticky top-[57px] z-20 -mx-4 mb-6 border-b border-border bg-background/90 px-2 backdrop-blur-md md:top-0 md:-mx-6 md:px-4",
-          atTop && "-mt-6 md:-mt-8"
+          atTop && "-mt-6 md:-mt-8",
         )}
       >
-        <ul className="relative mx-auto grid max-w-2xl" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+        <ul
+          className="relative mx-auto grid max-w-2xl"
+          style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
+        >
           {tabs.map((tab, index) => {
             const active = index === current;
             const Icon = tab.icon;
@@ -143,11 +148,20 @@ export default function PageTabs({
             return (
               <li key={tab.value}>
                 {tab.href ? (
-                  <Link href={tab.href} aria-current={active ? "page" : undefined} className={cell(active)}>
+                  <Link
+                    href={tab.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cell(active)}
+                  >
                     {body}
                   </Link>
                 ) : (
-                  <button type="button" aria-pressed={active} onClick={() => go(index)} className={cell(active)}>
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => go(index)}
+                    className={cell(active)}
+                  >
                     {body}
                   </button>
                 )}

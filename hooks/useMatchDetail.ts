@@ -1,13 +1,12 @@
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter, useParams } from "next/navigation";
-
 import { useState, useEffect } from "react";
 
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { getMatch, getPlayers, updateMatch } from "@/lib/db";
-import { useToast } from "@/hooks/use-toast";
-import { Match } from "@/types";
 import { useTeam } from "@/contexts/TeamContext";
+import { useToast } from "@/hooks/use-toast";
+import { getMatch, getPlayers, updateMatch } from "@/lib/db";
 import { outcomeOf, resolveOutcome, type Outcome } from "@/lib/match-result";
+import { Match } from "@/types";
 
 export const useMatchDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -24,35 +23,35 @@ export const useMatchDetail = () => {
   const [showConfetti, setShowConfetti] = useState(false);
 
   const { data: match, isLoading: isLoadingMatch } = useQuery({
-    queryKey: ['match', id, currentTeam?.id],
+    queryKey: ["match", id, currentTeam?.id],
     queryFn: () => getMatch(id!),
-    enabled: !!id && !!currentTeam
+    enabled: !!id && !!currentTeam,
   });
 
   const { data: players = [] } = useQuery({
-    queryKey: ['players', currentTeam?.id],
+    queryKey: ["players", currentTeam?.id],
     queryFn: getPlayers,
-    enabled: !!currentTeam
+    enabled: !!currentTeam,
   });
 
   // Update match mutation
   const updateMatchMutation = useMutation({
-    mutationFn: (data: { id: string; updates: Partial<Match> }) => 
+    mutationFn: (data: { id: string; updates: Partial<Match> }) =>
       updateMatch(data.id, data.updates),
     onSuccess: () => {
       // Invalidate all team-specific queries to ensure data is refreshed
-      queryClient.invalidateQueries({ queryKey: ['matches', currentTeam?.id] });
-      queryClient.invalidateQueries({ queryKey: ['match', id, currentTeam?.id] });
-      queryClient.invalidateQueries({ queryKey: ['players', currentTeam?.id] });
-      
+      queryClient.invalidateQueries({ queryKey: ["matches", currentTeam?.id] });
+      queryClient.invalidateQueries({ queryKey: ["match", id, currentTeam?.id] });
+      queryClient.invalidateQueries({ queryKey: ["players", currentTeam?.id] });
+
       toast({
         title: "Match updated",
         description: "The match result has been recorded successfully.",
       });
-      
+
       setIsEditing(false);
       setShowConfetti(true);
-      
+
       // Hide confetti after a few seconds
       setTimeout(() => {
         setShowConfetti(false);
@@ -64,7 +63,7 @@ export const useMatchDetail = () => {
         description: "Failed to update the match. Please try again.",
         variant: "destructive",
       });
-    }
+    },
   });
 
   // If match doesn't belong to current team, redirect to matches page
@@ -117,21 +116,21 @@ export const useMatchDetail = () => {
     const updates = {
       teamA: {
         ...match.teamA,
-        score: bothScores ? teamAScore : undefined
+        score: bothScores ? teamAScore : undefined,
       },
       teamB: {
         ...match.teamB,
-        score: bothScores ? teamBScore : undefined
+        score: bothScores ? teamBScore : undefined,
       },
       outcome: effectiveOutcome,
-      status: "completed" as const
+      status: "completed" as const,
     };
 
     updateMatchMutation.mutate({ id: match.id, updates });
   };
 
   const getPlayerName = (playerId: string) => {
-    const player = players.find(p => p.id === playerId);
+    const player = players.find((p) => p.id === playerId);
     return player ? player.name : "Unknown Player";
   };
 
@@ -166,6 +165,6 @@ export const useMatchDetail = () => {
     updateMatchMutation,
     handleSaveResult,
     getPlayerName,
-    router
+    router,
   };
 };

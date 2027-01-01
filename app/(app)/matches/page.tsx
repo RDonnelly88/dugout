@@ -1,20 +1,21 @@
 "use client";
 
-import Link from "next/link";
-import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { format, parseISO } from "date-fns";
 import { Search, Shuffle } from "lucide-react";
-import { getMatches, getPlayers, getSeasons } from "@/lib/db";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+
 import MatchListItem from "@/components/matches/MatchListItem";
-import { useTeam } from "@/contexts/TeamContext";
-import { usePermission } from "@/lib/permission-utils";
-import { outcomeOf } from "@/lib/match-result";
-import { ratingSwings } from "@/lib/match-impact";
 import PageHeader from "@/components/PageHeader";
 import PageLoading from "@/components/PageLoading";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useTeam } from "@/contexts/TeamContext";
+import { getMatches, getPlayers, getSeasons } from "@/lib/db";
+import { ratingSwings } from "@/lib/match-impact";
+import { outcomeOf } from "@/lib/match-result";
+import { usePermission } from "@/lib/permission-utils";
 import { cn } from "@/lib/utils";
 import type { Match } from "@/types";
 
@@ -22,7 +23,8 @@ import type { Match } from "@/types";
 const PAGE = 12;
 
 const time = (date: string) => new Date(date).getTime();
-const day = (value: string) => (value.includes("T") ? parseISO(value) : new Date(`${value}T12:00:00`));
+const day = (value: string) =>
+  value.includes("T") ? parseISO(value) : new Date(`${value}T12:00:00`);
 
 /**
  * Every result, newest first, under the month it was played in, with
@@ -66,7 +68,7 @@ const Results = () => {
     return matches.filter(
       (m) =>
         (season === "all" || m.seasonId === season) &&
-        (!named || [...m.teamA.players, ...m.teamB.players].some((id) => named.has(id)))
+        (!named || [...m.teamA.players, ...m.teamB.players].some((id) => named.has(id))),
     );
   }, [matches, players, search, season]);
 
@@ -113,7 +115,7 @@ const Results = () => {
 
       <div className="mb-4 space-y-3">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Nights a player was in"
             aria-label="Only the nights a player was in"
@@ -138,10 +140,10 @@ const Results = () => {
                     setShown(PAGE);
                   }}
                   className={cn(
-                    "focus-ring whitespace-nowrap rounded-full border px-3 py-1 text-sm transition-colors",
+                    "focus-ring rounded-full border px-3 py-1 text-sm whitespace-nowrap transition-colors",
                     season === s.id
                       ? "border-accent bg-accent/15 text-foreground"
-                      : "border-border text-muted-foreground hover:text-foreground"
+                      : "border-border text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {s.name}
@@ -181,7 +183,11 @@ const Results = () => {
             </section>
           ))}
           {results.length > shown && (
-            <Button variant="outline" className="w-full" onClick={() => setShown((n) => n + PAGE * 2)}>
+            <Button
+              variant="outline"
+              className="w-full"
+              onClick={() => setShown((n) => n + PAGE * 2)}
+            >
               Older results · {results.length - shown} more
             </Button>
           )}

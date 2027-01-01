@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { ChevronRight, Sparkles, Trophy } from "lucide-react";
+import Link from "next/link";
+
 import type { PlayerSeason } from "@/lib/player-seasons";
 import { MEDAL } from "@/lib/podium";
 import { cn } from "@/lib/utils";
@@ -33,13 +34,15 @@ export default function PlayerSeasonsList({
             <div
               className={cn(
                 "flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg border border-border bg-surface-2",
-                podium && "border-draw/40"
+                podium && "border-draw/40",
               )}
             >
               {podium ? (
                 <Trophy className={cn("h-5 w-5", MEDAL[place.position - 1]?.text)} />
               ) : (
-                <span className="scoreboard text-lg leading-none">{place ? place.position : "–"}</span>
+                <span className="scoreboard text-lg leading-none">
+                  {place ? place.position : "–"}
+                </span>
               )}
             </div>
             <Link href={`/seasons/${season.id}`} className="focus-ring min-w-0 flex-1 rounded">
@@ -51,9 +54,10 @@ export default function PlayerSeasonsList({
                   </span>
                 )}
               </p>
-              <p className="text-xs text-muted-foreground tabular">
+              <p className="tabular text-xs text-muted-foreground">
                 {place ? `${place.position} of ${place.of}` : "Unplaced"} · {played} played ·{" "}
-                <span className="text-win">{wins}W</span> <span className="text-draw">{draws}D</span>{" "}
+                <span className="text-win">{wins}W</span>{" "}
+                <span className="text-draw">{draws}D</span>{" "}
                 <span className="text-loss">{losses}L</span>
                 {points !== null && <> · {points} pts</>}
               </p>
