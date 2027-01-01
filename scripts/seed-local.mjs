@@ -109,13 +109,14 @@ if (!user?.id) {
 }
 
 // ── clear ─────────────────────────────────────────────────────────────────
-// Order matters: matches and players reference seasons and teams.
+// Order matters: matches and players reference seasons and teams. The demo team
+// stays, as it comes from a migration that won't run again to put it back.
+
+const DEMO_TEAM = "0d000000-0000-4000-8000-000000000001";
 
 for (const table of ["matches", "players", "seasons", "team_members", "teams"]) {
-  await fetch(`${API}/rest/v1/${table}?id=not.is.null`, {
-    method: "DELETE",
-    headers: admin,
-  });
+  const team = table === "teams" ? "id" : "team_id";
+  await rest(`${table}?${team}=neq.${DEMO_TEAM}`, { method: "DELETE" });
 }
 
 // ── squad ─────────────────────────────────────────────────────────────────
