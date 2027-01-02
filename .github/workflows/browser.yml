@@ -1,0 +1,77 @@
+name: Browser tests
+
+on:
+  # Not again on main, which gets what the pull request was checked with
+  pull_request:
+    paths-ignore:
+      - "**/*.md"
+      - e2e/screenshots/**
+  # Safari, which takes longer to install than every test takes to run
+  schedule:
+    - cron: "47 5 * * 1"
+  workflow_dispatch:
+
+# Cancel superseded runs on the same branch rather than paying for both.
+concurrency:
+  group: browser-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  BROWSER: ${{ github.event_name == 'pull_request' && '--only-shell chromium' || '--with-deps webkit' }}
+  PROJECTS: ${{ github.event_name == 'pull_request' && '--project=desktop --project=mobile' || '--project=iphone' }}
+  # The local stack's own address and key, which are the same on any machine and no use on another
+  NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54331
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The tests are shared out between this many machines
+    strategy:
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - uses: supabase/setup-cli@v3
+
+      # All at once, as most of it is waiting for downloads
+      - name: Get the browser, start a local Supabase and build
+        run: |
+          npx playwright install $BROWSER & browser=$!
+          npm run build & build=$!
+          supabase start -x studio,postgres-meta,storage-api,mailpit,imgproxy,edge-runtime,logflare,vector,realtime,supavisor
+          wait $browser
+          wait $build
+
+      - name: Seed it
+        run: npm run seed:local
+
+      - name: Who can see and change what
+        if: matrix.shard == 1
+        run: npm run test:rls
+
+      - name: Browser tests (playwright)
+        run: npm run e2e -- --grep-invert screenshots.spec $PROJECTS --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+        env:
+          E2E_BUILT: "1"
+
+      # What went wrong, step by step, to open with `npx playwright show-report`
+      - name: Keep the report if something failed
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: playwright-report
+          retention-days: 7
