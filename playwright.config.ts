@@ -59,6 +59,15 @@ export default defineConfig({
     {
       name: "mobile",
       use: {
+        ...devices["Pixel 7"],
+        storageState: ".auth/user.json",
+      },
+      dependencies: ["setup"],
+    },
+    {
+      name: "iphone",
+      testIgnore: /screenshots/,
+      use: {
         ...devices["iPhone 14 Pro"],
         storageState: ".auth/user.json",
       },
