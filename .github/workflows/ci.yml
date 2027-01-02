@@ -55,13 +55,14 @@ jobs:
 
       - run: npm ci
 
-      - run: npx playwright install --with-deps chromium webkit
-
       - uses: supabase/setup-cli@v3
 
-      - name: Start a local Supabase
+      # Both at once, as each is mostly a download
+      - name: Get the browsers and start a local Supabase
         run: |
+          npx playwright install --with-deps chromium webkit &
           supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,supavisor
+          wait $!
           supabase status -o env \
             --override-name api.url=NEXT_PUBLIC_SUPABASE_URL \
             --override-name auth.anon_key=NEXT_PUBLIC_SUPABASE_ANON_KEY |

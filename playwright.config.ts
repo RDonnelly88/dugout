@@ -4,14 +4,13 @@ import { defineConfig, devices } from "@playwright/test";
  * End-to-end tests against the LOCAL Supabase stack.
  *
  * Prerequisites: `supabase start` and `npm run seed:local`. The specs sign in
- * as the seeded account and write data, so they must never point at the hosted
- * project.
+ * as the seeded account, so they must never point at the hosted project.
  */
 
 /**
  * Its own port and its own server. Not 3000: reusing whatever dev server
  * happens to be running would point these specs at whichever database that one
- * was started against, and they write data.
+ * was started against.
  */
 const PORT = process.env.E2E_PORT ?? "3100";
 const BASE_URL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;
@@ -23,9 +22,9 @@ const LOCAL_ANON_KEY =
 
 export default defineConfig({
   testDir: "./e2e",
-  // Serial: the specs share one seeded account, so parallel writes would race.
-  fullyParallel: false,
-  workers: 1,
+  // The specs share one seeded account and only look at it. One that changed anything would need an account of its own
+  fullyParallel: true,
+  workers: process.env.CI ? "100%" : undefined,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : [["list"]],
