@@ -20,7 +20,8 @@ permissions:
   contents: read
 
 env:
-  BROWSER: ${{ github.event_name == 'pull_request' && '--only-shell chromium' || '--with-deps webkit' }}
+  # Signing in is done in Chrome, whichever the tests use
+  BROWSER: ${{ github.event_name == 'pull_request' && '--only-shell chromium' || '--with-deps --only-shell chromium webkit' }}
   PROJECTS: ${{ github.event_name == 'pull_request' && '--project=desktop --project=mobile' || '--project=iphone' }}
   # The local stack's own address and key, which are the same on any machine and no use on another
   NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54331
