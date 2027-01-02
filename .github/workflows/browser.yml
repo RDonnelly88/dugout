@@ -22,6 +22,9 @@ permissions:
 env:
   BROWSER: ${{ github.event_name == 'pull_request' && '--only-shell chromium' || '--with-deps webkit' }}
   PROJECTS: ${{ github.event_name == 'pull_request' && '--project=desktop --project=mobile' || '--project=iphone' }}
+  # The local stack's own address and key, which are the same on any machine and no use on another
+  NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54331
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0
 
 jobs:
   browser:
@@ -30,7 +33,7 @@ jobs:
     # The tests are shared out between this many machines
     strategy:
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v7
 
@@ -43,16 +46,14 @@ jobs:
 
       - uses: supabase/setup-cli@v3
 
-      # Both at once, as each is mostly a download
-      - name: Get the browser and start a local Supabase
+      # All at once, as most of it is waiting for downloads
+      - name: Get the browser, start a local Supabase and build
         run: |
-          npx playwright install $BROWSER &
-          supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,supavisor
-          wait $!
-          supabase status -o env \
-            --override-name api.url=NEXT_PUBLIC_SUPABASE_URL \
-            --override-name auth.anon_key=NEXT_PUBLIC_SUPABASE_ANON_KEY |
-            grep ^NEXT_PUBLIC_ | tr -d '"' >> "$GITHUB_ENV"
+          npx playwright install $BROWSER & browser=$!
+          npm run build & build=$!
+          supabase start -x studio,postgres-meta,imgproxy,edge-runtime,logflare,vector,realtime,supavisor
+          wait $browser
+          wait $build
 
       - name: Seed it
         run: npm run seed:local
@@ -60,9 +61,6 @@ jobs:
       - name: Who can see and change what
         if: matrix.shard == 1
         run: npm run test:rls
-
-      - name: Build
-        run: npm run build
 
       - name: Browser tests (playwright)
         run: npm run e2e -- --grep-invert screenshots.spec $PROJECTS --shard=${{ matrix.shard }}/${{ strategy.job-total }}

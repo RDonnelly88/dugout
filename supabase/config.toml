@@ -22,6 +22,10 @@ port = 54334
 [analytics]
 port = 54337
 
+# Nothing here listens for changes, and starting the database takes longer with it on
+[realtime]
+enabled = false
+
 [auth]
 enabled = true
 site_url = "http://localhost:3000"
