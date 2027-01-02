@@ -31,7 +31,8 @@ export default defineConfig({
 
   use: {
     baseURL: BASE_URL,
-    trace: "retain-on-failure",
+    // Recording every test would slow them all down, so in CI it's the second go at one that failed
+    trace: process.env.CI ? "on-first-retry" : "retain-on-failure",
     screenshot: "only-on-failure",
     locale: "en-GB",
     timezoneId: "Europe/London",
