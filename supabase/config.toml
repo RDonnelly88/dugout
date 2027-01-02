@@ -22,8 +22,11 @@ port = 54334
 [analytics]
 port = 54337
 
-# Nothing here listens for changes, and starting the database takes longer with it on
+# Nothing here listens for changes or keeps files, and starting the database takes longer with them on
 [realtime]
+enabled = false
+
+[storage]
 enabled = false
 
 [auth]

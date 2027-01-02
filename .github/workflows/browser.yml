@@ -22,8 +22,6 @@ permissions:
 env:
   BROWSER: ${{ github.event_name == 'pull_request' && '--only-shell chromium' || '--with-deps webkit' }}
   PROJECTS: ${{ github.event_name == 'pull_request' && '--project=desktop --project=mobile' || '--project=iphone' }}
-  # GitHub's own image store, which is the nearest
-  SUPABASE_INTERNAL_IMAGE_REGISTRY: ghcr.io
   # The local stack's own address and key, which are the same on any machine and no use on another
   NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54331
   NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0
