@@ -11,7 +11,7 @@ port = 54331
 port = 54332
 shadow_port = 54330
 # Match the hosted project, so a migration that works locally works there.
-major_version = 15
+major_version = 17
 
 [studio]
 port = 54333
