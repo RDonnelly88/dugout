@@ -54,9 +54,8 @@ fails with a readable message rather than surfacing later as `undefined`.
 `npm run dev` reads and writes the real database. Be careful what you click.
 
 The end-to-end specs never touch it: they run their own dev server on port 3100
-with the local stack's keys, because they write data and inheriting whichever
-database a running server was started against is how a test suite ends up
-editing real matches.
+with the local stack's keys, because inheriting whichever database a running
+server was started against is how a test suite ends up editing real matches.
 
 ## Before you push
 
